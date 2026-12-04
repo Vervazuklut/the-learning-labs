@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F08 · Clean Studio Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mat: #ECEEEB;
+      --sheet: #FFFFFF;
+      --well: #F7F8F6;
+      --ink: #18181B;
+      --muted: #5F635D;
+      --rule: #E0E3DD;
+      --green: #16A34A;
+      --orange: #EA580C;
+      --blue: #2563EB;
+      --amber: #D97706;
+      --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--mat);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: 24px 24px 80px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---- Single Centered Porcelain Work Sheet ---- */
+    .studio-sheet {
+      width: 100%;
+      max-width: 980px;
+      min-height: calc(100vh - 104px);
+      background: var(--sheet);
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--sheet);
+    }
+
+    .sheet-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .rocker {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      background: var(--well);
+      overflow: hidden;
+    }
+
+    .rocker-btn {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--rule);
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 110ms ease, color 110ms ease;
+    }
+
+    .rocker-btn:last-child {
+      border-right: 0;
+    }
+
+    .rocker-btn:hover {
+      color: var(--ink);
+      background: #EEF0EC;
+    }
+
+    .rocker-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .sheet-body {
+      flex: 1;
+      padding: 32px 32px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Buttons ---- */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--sheet);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: background 110ms ease;
+    }
+
+    .btn:hover {
+      background: var(--well);
+    }
+
+    .btn-ink {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-ink:hover {
+      background: #2C2C31;
+    }
+
+    .btn-accent {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background: #D94E07;
+    }
+
+    /* ---- SEARCH HUB (Calm <= 35 words first glance) ---- */
+    .search-calm {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+    }
+
+    .search-inner {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .headline {
+      font-size: clamp(28px, 3.4vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .search-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 16px;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      background: var(--sheet);
+    }
+
+    .search-bar:focus-within {
+      background: var(--well);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 15.5px;
+      padding: 7px 0;
+      color: var(--ink);
+    }
+
+    .search-input::placeholder {
+      color: #8A8E88;
+    }
+
+    .dot-chips {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dot-chip {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--well);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 110ms ease, background 110ms ease;
+    }
+
+    .dot-chip:hover {
+      border-color: var(--ink);
+      background: var(--sheet);
+    }
+
+    .cdot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .search-results-wrap {
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .knowledge-band {
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--orange);
+      border-radius: 5px;
+      background: var(--well);
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .k-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .k-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .k-formula {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 5px 9px;
+      border-radius: 4px;
+    }
+
+    .k-summary {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ftab {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--sheet);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .ftab.active {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--well);
+    }
+
+    .result-list {
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .result-row {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .result-row:last-child { border-bottom: 0; }
+
+    .result-title {
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    .result-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .type-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      border: 1px solid var(--rule);
+      background: var(--well);
+      border-radius: 4px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* ---- LEARN (PATH) HUB ---- */
+    .hub-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hub-title {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .hub-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .trail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .unit-cell {
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 14px;
+      background: var(--sheet);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .unit-cell.active {
+      border-color: var(--ink);
+      background: var(--well);
+    }
+
+    .unit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .unit-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .unit-cell.active .unit-num {
+      color: var(--orange);
+    }
+
+    .unit-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      min-height: 38px;
+    }
+
+    .unit-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .titration-drawer {
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 20px;
+      background: var(--well);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .drawer-bench {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ph-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ph-big {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .stage-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      background: var(--well);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    input[type="range"].rack-slider {
+      width: 100%;
+      accent-color: var(--orange);
+      cursor: pointer;
+    }
+
+    .swatch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .flask-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* ---- GROUPS HUB ---- */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .room-card {
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 18px;
+      background: var(--sheet);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .room-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .room-name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--well);
+      border: 1px solid var(--rule);
+      padding: 4px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .tag-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .status-tag {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--well);
+      border: 1px solid var(--rule);
+      padding: 4px 9px;
+      border-radius: 4px;
+    }
+
+    .room-inside {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .timer-box {
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 22px 18px;
+      background: var(--well);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: clamp(42px, 5vw, 52px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      background: var(--sheet);
+      border: 1px solid var(--ink);
+      padding: 12px 26px;
+      border-radius: 5px;
+    }
+
+    .roster-list {
+      width: 100%;
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .roster-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .roster-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .qa-box {
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 18px;
+      background: var(--sheet);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .status-edit {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--well);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+    }
+
+    .inline-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 13px;
+      padding: 4px 2px;
+    }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .qa-item {
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 11px 13px;
+      background: var(--well);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .qa-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .qa-text {
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .qa-reply {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      border-left: 2px solid var(--green);
+      padding-left: 8px;
+      margin-top: 2px;
+    }
+
+    /* ---- QUIZ HUB ---- */
+    .quiz-card {
+      width: 100%;
+      max-width: 680px;
+      margin: 18px auto 0;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 24px;
+      background: var(--sheet);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .quiz-prompt {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .opt-key {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--well);
+      padding: 12px 13px;
+      border-radius: 5px;
+      text-align: left;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 110ms ease, background 110ms ease;
+    }
+
+    .opt-key:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--sheet);
+    }
+
+    .opt-key:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid var(--rule);
+      background: var(--sheet);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .opt-key.correct {
+      border-color: var(--green);
+      background: #ECFDF5;
+    }
+
+    .opt-key.correct .opt-letter {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .opt-key.wrong {
+      border-color: var(--orange);
+      background: #FFF7ED;
+    }
+
+    .opt-key.wrong .opt-letter {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .explain-box {
+      border: 1px solid var(--rule);
+      background: var(--well);
+      border-radius: 5px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .explain-text {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* ---- LAB HUB ---- */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .lab-panel {
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 18px;
+      background: var(--well);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      background: var(--sheet);
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .check-row input {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-row.done span {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    @media (max-width: 860px) {
+      .trail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .titration-drawer, .groups-grid, .room-inside, .lab-grid, .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .sheet-header { flex-direction: column; align-items: flex-start; }
+      .sheet-body { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-sheet">
+    <header class="sheet-header">
+      <div class="sheet-brand">
+        <span class="brand-mark"></span>
+        <span>CHEM.STUDIO // F08</span>
+      </div>
+      <nav class="rocker" id="navRocker" aria-label="Main workspaces"></nav>
+    </header>
+    <main class="sheet-body" id="app"></main>
+  </div>
+
+  <script src="../shared-data.js"></script>
+  <script src="r2-kit.js"></script>
+  <script>
+    (function () {
+      var TABS = [
+        { id: 'search', label: 'Search' },
+        { id: 'path', label: 'Learn' },
+        { id: 'groups', label: 'Groups' },
+        { id: 'quiz', label: 'Quiz' },
+        { id: 'lab', label: 'Lab' }
+      ];
+
+      var SHORT_TOPICS = {
+        'atomic-structure': 'Atomic Structure',
+        'chemical-bonding': 'Chemical Bonding',
+        'stoichiometry': 'Stoichiometry',
+        'gas-laws': 'Ideal Gases',
+        'acid-base': 'Acids & Titration',
+        'equilibrium': 'Equilibrium',
+        'thermochemistry': 'Thermochemistry',
+        'organic-foundations': 'Organic Groups'
+      };
+
+      var CHIP_COLORS = {
+        Titration: '#16A34A',
+        Stoichiometry: '#EA580C',
+        Organic: '#2563EB',
+        Bonding: '#D97706'
+      };
+
+      var state = {
+        tab: ProtoKit.getInitialTab('search'),
+        searchQuery: '',
+        searchFilter: 'all',
+        openTopicId: 'acid-base',
+        titrationVol: 25,
+        activeGroupId: null,
+        myStatus: 'Grinding Organic Chem',
+        timerSeconds: 50 * 60,
+        timerRunning: false,
+        timerHandle: null,
+        customQa: {},
+        qaDraft: '',
+        quizIndex: 0,
+        quizAnswers: {},
+        quizDone: false,
+        labMode: 'strong',
+        labChecks: {}
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function firstSentence(text) {
+        var s = String(text || '').trim();
+        var idx = s.indexOf('. ');
+        return idx === -1 ? s : s.slice(0, idx + 1);
+      }
+
+      function pip(mood, size) {
+        return ProtoKit.pipSvg({
+          size: size || 48,
+          accent: '#EA580C',
+          ink: '#18181B',
+          body: '#FFFFFF',
+          trim: '#D97706',
+          mood: mood || 'idle'
+        });
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+        state.timerRunning = false;
+      }
+
+      function formatClock(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function renderNav() {
+        var nav = document.getElementById('navRocker');
+        nav.innerHTML = TABS.map(function (t) {
+          var cls = 'rocker-btn' + (state.tab === t.id ? ' active' : '');
+          return '<button type="button" class="' + cls + '" data-tab="' + t.id + '">' + esc(t.label) + '</button>';
+        }).join('');
+        nav.querySelectorAll('[data-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.tab = btn.getAttribute('data-tab');
+            try { history.replaceState(null, '', '?tab=' + state.tab); } catch (e) {}
+            render();
+          });
+        });
+      }
+
+      /* ---- 1. SEARCH HUB (<= 35 words on first glance) ---- */
+      function renderSearch(root) {
+        var hasQuery = state.searchQuery.trim().length > 0;
+        var chips = ['Titration', 'Stoichiometry', 'Organic', 'Bonding'];
+
+        if (!hasQuery) {
+          root.innerHTML =
+            '<section class="search-calm">' +
+              '<div class="search-inner">' +
+                '<div>' + pip('idle', 50) + '</div>' +
+                '<h1 class="headline">Search chemistry with clarity</h1>' +
+                '<form class="search-bar" id="searchForm">' +
+                  '<input class="search-input" id="searchInput" type="text" value="" placeholder="Topic, formula, or lab..." autocomplete="off" />' +
+                  '<button type="submit" class="btn btn-ink">Go</button>' +
+                '</form>' +
+                '<div class="dot-chips">' +
+                  chips.map(function (c) {
+                    return '<button type="button" class="dot-chip" data-chip="' + c + '">' +
+                      '<span class="cdot" style="background:' + CHIP_COLORS[c] + ';"></span>' + c +
+                    '</button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+            '</section>';
+        } else {
+          var res = ProtoData.search(state.searchQuery);
+          var filtered = res.results.filter(function (item) {
+            return state.searchFilter === 'all' || item.type === state.searchFilter;
+          }).slice(0, 5);
+
+          var kHtml = '';
+          if (res.knowledge) {
+            kHtml =
+              '<div class="knowledge-band">' +
+                '<div class="k-top">' +
+                  '<span class="k-title">' + esc(res.knowledge.title) + '</span>' +
+                  '<span class="k-formula">' + esc(res.knowledge.formula) + '</span>' +
+                '</div>' +
+                '<p class="k-summary">' + esc(firstSentence(res.knowledge.summary)) + '</p>' +
+              '</div>';
+          }
+
+          var filters = [
+            { id: 'all', label: 'All' },
+            { id: 'notes', label: 'Notes' },
+            { id: 'labs', label: 'Labs' },
+            { id: 'quizzes', label: 'Quizzes' },
+            { id: 'clips', label: 'Clips' }
+          ];
+
+          var rowsHtml = filtered.length
+            ? filtered.map(function (item) {
+                return '<div class="result-row">' +
+                  '<div>' +
+                    '<div class="result-title">' + esc(item.title) + '</div>' +
+                    '<div class="result-sub">' + esc(item.subtitle) + '</div>' +
+                  '</div>' +
+                  '<span class="type-tag">' + esc(item.type) + '</span>' +
+                '</div>';
+              }).join('')
+            : '<div class="result-row"><span class="result-sub">No matching items.</span></div>';
+
+          root.innerHTML =
+            '<section class="search-results-wrap">' +
+              '<form class="search-bar" id="searchForm">' +
+                '<input class="search-input" id="searchInput" type="text" value="' + esc(state.searchQuery) + '" placeholder="Topic, formula, or lab..." autocomplete="off" />' +
+                '<button type="submit" class="btn btn-ink">Go</button>' +
+              '</form>' +
+              kHtml +
+              '<div class="filter-bar">' +
+                '<div class="filter-tabs">' +
+                  filters.map(function (f) {
+                    return '<button type="button" class="ftab' + (state.searchFilter === f.id ? ' active' : '') + '" data-filter="' + f.id + '">' + f.label + '</button>';
+                  }).join('') +
+                '</div>' +
+                '<button type="button" class="btn" id="clearSearchBtn">Clear</button>' +
+              '</div>' +
+              '<div class="result-list">' + rowsHtml + '</div>' +
+            '</section>';
+        }
+
+        var input = document.getElementById('searchInput');
+        var form = document.getElementById('searchForm');
+        if (input) {
+          if (hasQuery) {
+            input.focus();
+            var len = input.value.length;
+            input.setSelectionRange(len, len);
+          }
+          input.addEventListener('input', function () {
+            state.searchQuery = input.value;
+            state.searchFilter = 'all';
+            renderSearch(root);
+          });
+        }
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (input) state.searchQuery = input.value;
+            renderSearch(root);
+          });
+        }
+        root.querySelectorAll('[data-chip]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.searchQuery = btn.getAttribute('data-chip');
+            state.searchFilter = 'all';
+            renderSearch(root);
+          });
+        });
+        root.querySelectorAll('[data-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.searchFilter = btn.getAttribute('data-filter');
+            renderSearch(root);
+          });
+        });
+        var clearBtn = document.getElementById('clearSearchBtn');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            state.searchQuery = '';
+            state.searchFilter = 'all';
+            renderSearch(root);
+          });
+        }
+      }
+
+      /* ---- 2. LEARN (PATH) HUB ---- */
+      function ringSvg(pct, active) {
+        var r = 13;
+        var c = 2 * Math.PI * r;
+        var offset = c * (1 - Math.max(0, Math.min(100, pct)) / 100);
+        var stroke = pct === 100 ? '#16A34A' : (active ? '#EA580C' : '#9CA3AF');
+        return '<svg width="34" height="34" viewBox="0 0 34 34" aria-label="' + pct + '%">' +
+          '<circle cx="17" cy="17" r="' + r + '" fill="none" stroke="#E0E3DD" stroke-width="3"/>' +
+          '<circle cx="17" cy="17" r="' + r + '" fill="none" stroke="' + stroke + '" stroke-width="3" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '" stroke-linecap="round" transform="rotate(-90 17 17)"/>' +
+        '</svg>';
+      }
+
+      function renderPath(root) {
+        var topics = ProtoData.TOPICS;
+        var activeTopic = topics.find(function (t) { return t.id === state.openTopicId; }) || topics[4];
+        var phData = ProtoData.calcTitrationPH(state.titrationVol);
+
+        var nodesHtml = topics.map(function (t) {
+          var isSel = activeTopic && activeTopic.id === t.id;
+          var shortTitle = SHORT_TOPICS[t.id] || t.title;
+          var isPipSpot = t.id === 'acid-base';
+          return '<div class="unit-cell' + (isSel ? ' active' : '') + '">' +
+            '<div class="unit-top">' +
+              '<span class="unit-num">' + esc(t.num) + '</span>' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                (isPipSpot ? pip('idle', 28) : '') +
+                ringSvg(t.progress, isSel) +
+              '</div>' +
+            '</div>' +
+            '<div class="unit-name">' + esc(shortTitle) + '</div>' +
+            '<div class="unit-foot">' +
+              '<span class="hub-sub">' + t.progress + '%</span>' +
+              '<button type="button" class="btn" data-open-topic="' + t.id + '" style="padding:4px 10px;font-size:12px;">Open</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        var drawerHtml = '';
+        if (state.openTopicId) {
+          var isTitration = activeTopic.id === 'acid-base';
+          drawerHtml =
+            '<div class="titration-drawer">' +
+              '<div style="display:flex;flex-direction:column;gap:10px;">' +
+                '<div style="display:flex;align-items:center;gap:10px;">' +
+                  pip(phData.phNum === 7 ? 'cheer' : 'idle', 38) +
+                  '<div>' +
+                    '<div class="hub-sub">UNIT ' + esc(activeTopic.num) + '</div>' +
+                    '<div class="hub-title">' + esc(SHORT_TOPICS[activeTopic.id] || activeTopic.title) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="k-formula">' + esc(activeTopic.formula) + '</div>' +
+                '<p class="k-summary">' + esc(firstSentence(activeTopic.summary)) + '</p>' +
+              '</div>' +
+              '<div class="drawer-bench">' +
+                '<div class="ph-row">' +
+                  '<span class="ph-big" id="phReadout">pH ' + phData.ph + '</span>' +
+                  '<span class="stage-pill" id="phStage">' + esc(phData.stage) + '</span>' +
+                '</div>' +
+                '<input type="range" class="rack-slider" id="titrationSlider" min="0" max="50" step="0.5" value="' + state.titrationVol + '" />' +
+                '<div class="swatch-bar">' +
+                  '<span id="volLabel">NaOH: ' + Number(state.titrationVol).toFixed(1) + ' mL</span>' +
+                  '<span><span class="flask-dot" id="flaskDot" style="background:' + phData.colorHex + ';"></span><span id="indicatorLabel">' + esc(phData.indicator) + '</span></span>' +
+                '</div>' +
+                (!isTitration ? '<div class="hub-sub">Live Burette Bench · Unit 05 Preview</div>' : '') +
+              '</div>' +
+            '</div>';
+        }
+
+        root.innerHTML =
+          '<section class="hub-stack">' +
+            '<div class="hub-head">' +
+              '<h1 class="hub-title">Curriculum Trail</h1>' +
+              '<span class="hub-sub">8 UNITS · CHEMISTRY</span>' +
+            '</div>' +
+            '<div class="trail-grid">' + nodesHtml + '</div>' +
+            drawerHtml +
+          '</section>';
+
+        root.querySelectorAll('[data-open-topic]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.openTopicId = btn.getAttribute('data-open-topic');
+            renderPath(root);
+          });
+        });
+
+        var slider = document.getElementById('titrationSlider');
+        if (slider) {
+          slider.addEventListener('input', function () {
+            state.titrationVol = parseFloat(slider.value);
+            var d = ProtoData.calcTitrationPH(state.titrationVol);
+            document.getElementById('phReadout').textContent = 'pH ' + d.ph;
+            document.getElementById('phStage').textContent = d.stage;
+            document.getElementById('volLabel').textContent = 'NaOH: ' + d.vol.toFixed(1) + ' mL';
+            document.getElementById('flaskDot').style.background = d.colorHex;
+            document.getElementById('indicatorLabel').textContent = d.indicator;
+          });
+        }
+      }
+
+      /* ---- 3. STUDY GROUPS HUB (2 Clean States) ---- */
+      function renderGroups(root) {
+        if (!state.activeGroupId) {
+          var cards = ProtoData.STUDY_GROUPS.map(function (g) {
+            var tags = g.members.slice(0, 2).map(function (m) {
+              return '<span class="status-tag">' + esc(m.status) + '</span>';
+            }).join('');
+            return '<div class="room-card">' +
+              '<div class="room-top">' +
+                '<div class="room-name">' + esc(g.name) + '</div>' +
+                '<span class="live-pill"><span class="cdot" style="background:var(--green);"></span>' + g.online + ' ON</span>' +
+              '</div>' +
+              '<div class="tag-pair">' + tags + '</div>' +
+              '<div><button type="button" class="btn btn-ink" data-join="' + g.id + '">Join</button></div>' +
+            '</div>';
+          }).join('');
+
+          root.innerHTML =
+            '<section class="hub-stack">' +
+              '<div class="hub-head">' +
+                '<h1 class="hub-title">Study Rooms</h1>' +
+                '<span class="hub-sub">SILENT TIMER + Q&amp;A</span>' +
+              '</div>' +
+              '<div class="groups-grid">' + cards + '</div>' +
+            '</section>';
+
+          root.querySelectorAll('[data-join]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-join');
+              var room = ProtoData.STUDY_GROUPS.find(function (r) { return r.id === id; });
+              stopTimer();
+              state.activeGroupId = id;
+              state.timerSeconds = (room ? room.cycleFocus : 25) * 60;
+              renderGroups(root);
+            });
+          });
+          return;
+        }
+
+        var room = ProtoData.STUDY_GROUPS.find(function (g) { return g.id === state.activeGroupId; }) || ProtoData.STUDY_GROUPS[0];
+        var extras = state.customQa[room.id] || [];
+        var allQa = extras.concat(room.qa);
+
+        var rosterHtml =
+          '<div class="roster-row">' +
+            '<span class="roster-name"><span class="cdot" style="background:var(--green);"></span>You</span>' +
+            '<span class="status-tag" id="myStatusBadge">' + esc(state.myStatus || 'Focusing') + '</span>' +
+          '</div>' +
+          room.members.map(function (m) {
+            return '<div class="roster-row">' +
+              '<span class="roster-name"><span class="cdot" style="background:var(--green);"></span>' + esc(m.name) + '</span>' +
+              '<span class="status-tag">' + esc(m.status) + '</span>' +
+            '</div>';
+          }).join('');
+
+        var qaHtml = allQa.map(function (q) {
+          var replyHtml = (q.replies && q.replies.length)
+            ? '<div class="qa-reply"><strong>' + esc(q.replies[0].author) + ':</strong> ' + esc(q.replies[0].text) + '</div>'
+            : '';
+          return '<div class="qa-item">' +
+            '<div class="qa-meta"><span>' + esc(q.author) + ' · ' + esc(q.tag) + '</span><span class="mono">' + esc(q.time) + '</span></div>' +
+            '<div class="qa-text">' + esc(q.text) + '</div>' +
+            replyHtml +
+          '</div>';
+        }).join('');
+
+        root.innerHTML =
+          '<section class="hub-stack">' +
+            '<div class="hub-head">' +
+              '<div style="display:flex;align-items:center;gap:12px;">' +
+                '<button type="button" class="btn" id="backLobbyBtn">&#8592; Back</button>' +
+                '<h1 class="hub-title">' + esc(room.name) + '</h1>' +
+              '</div>' +
+              '<span class="live-pill"><span class="cdot" style="background:var(--green);"></span>' + room.online + ' ON</span>' +
+            '</div>' +
+            '<div class="room-inside">' +
+              '<div class="timer-box">' +
+                '<div class="hub-sub">SHARED FOCUS TIMER</div>' +
+                '<div class="timer-display" id="timerDisplay">' + formatClock(state.timerSeconds) + '</div>' +
+                '<div style="display:flex;gap:8px;">' +
+                  '<button type="button" class="btn btn-accent" id="timerToggleBtn">' + (state.timerRunning ? 'Pause' : 'Start') + '</button>' +
+                  '<button type="button" class="btn" id="timerResetBtn">Reset</button>' +
+                '</div>' +
+                '<div class="roster-list">' + rosterHtml + '</div>' +
+              '</div>' +
+              '<div class="qa-box">' +
+                '<div class="status-edit">' +
+                  '<span class="hub-sub">Your Tag</span>' +
+                  '<input type="text" class="inline-input" id="myStatusInput" value="' + esc(state.myStatus) + '" maxlength="32" />' +
+                '</div>' +
+                '<form class="search-bar" id="qaPostForm" style="padding:5px 5px 5px 12px;">' +
+                  '<input type="text" class="inline-input" id="qaPostInput" value="' + esc(state.qaDraft) + '" placeholder="Ask a concise question..." />' +
+                  '<button type="submit" class="btn btn-ink" style="padding:6px 12px;font-size:12px;">Post</button>' +
+                '</form>' +
+                '<div class="qa-list">' + qaHtml + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>';
+
+        document.getElementById('backLobbyBtn').addEventListener('click', function () {
+          stopTimer();
+          state.activeGroupId = null;
+          renderGroups(root);
+        });
+
+        document.getElementById('timerToggleBtn').addEventListener('click', function () {
+          if (state.timerRunning) {
+            stopTimer();
+          } else {
+            state.timerRunning = true;
+            state.timerHandle = setInterval(function () {
+              if (state.timerSeconds > 0) state.timerSeconds -= 1;
+              else stopTimer();
+              var el = document.getElementById('timerDisplay');
+              if (el) el.textContent = formatClock(state.timerSeconds);
+            }, 1000);
+          }
+          renderGroups(root);
+        });
+
+        document.getElementById('timerResetBtn').addEventListener('click', function () {
+          stopTimer();
+          state.timerSeconds = room.cycleFocus * 60;
+          renderGroups(root);
+        });
+
+        var statusInput = document.getElementById('myStatusInput');
+        statusInput.addEventListener('input', function () {
+          state.myStatus = statusInput.value;
+          var badge = document.getElementById('myStatusBadge');
+          if (badge) badge.textContent = state.myStatus || 'Focusing';
+        });
+
+        var qaInput = document.getElementById('qaPostInput');
+        qaInput.addEventListener('input', function () {
+          state.qaDraft = qaInput.value;
+        });
+
+        document.getElementById('qaPostForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var txt = (state.qaDraft || '').trim();
+          if (!txt) return;
+          if (!state.customQa[room.id]) state.customQa[room.id] = [];
+          state.customQa[room.id].unshift({
+            id: 'u-' + Date.now(),
+            author: 'You',
+            tag: state.myStatus || 'Focusing',
+            time: 'now',
+            text: txt,
+            replies: []
+          });
+          state.qaDraft = '';
+          renderGroups(root);
+        });
+      }
+
+      /* ---- 4. QUIZ HUB ---- */
+      function renderQuiz(root) {
+        var qs = ProtoData.QUIZ_QUESTIONS;
+        var score = qs.reduce(function (acc, item, idx) {
+          return acc + (state.quizAnswers[idx] === item.correct ? 1 : 0);
+        }, 0);
+
+        if (state.quizDone) {
+          root.innerHTML =
+            '<section class="quiz-card" style="align-items:center;text-align:center;">' +
+              '<div>' + pip('cheer', 48) + '</div>' +
+              '<div class="hub-sub">DRILL COMPLETE</div>' +
+              '<h1 class="headline">Score ' + score + ' / ' + qs.length + '</h1>' +
+              '<button type="button" class="btn btn-ink" id="quizRestartBtn">Restart Drill</button>' +
+            '</section>';
+          document.getElementById('quizRestartBtn').addEventListener('click', function () {
+            state.quizIndex = 0;
+            state.quizAnswers = {};
+            state.quizDone = false;
+            renderQuiz(root);
+          });
+          return;
+        }
+
+        var q = qs[state.quizIndex];
+        var picked = state.quizAnswers[state.quizIndex];
+        var answered = typeof picked === 'number';
+        var isRight = answered && picked === q.correct;
+        var letters = ['A', 'B', 'C', 'D'];
+
+        var optsHtml = q.options.map(function (opt, i) {
+          var cls = 'opt-key';
+          if (answered) {
+            if (i === q.correct) cls += ' correct';
+            else if (i === picked) cls += ' wrong';
+          }
+          return '<button type="button" class="' + cls + '" data-opt="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+            '<span class="opt-letter">' + letters[i] + '</span>' +
+            '<span>' + esc(opt) + '</span>' +
+          '</button>';
+        }).join('');
+
+        var explainHtml = answered
+          ? '<div class="explain-box">' +
+              '<span class="explain-text">' + esc(firstSentence(q.explain)) + '</span>' +
+              '<button type="button" class="btn btn-ink" id="quizNextBtn">' + (state.quizIndex < qs.length - 1 ? 'Next' : 'Finish') + '</button>' +
+            '</div>'
+          : '';
+
+        root.innerHTML =
+          '<section class="quiz-card">' +
+            '<div class="quiz-meta">' +
+              '<span>' + esc(q.topic) + ' · ' + (state.quizIndex + 1) + ' / ' + qs.length + '</span>' +
+              '<div style="display:flex;align-items:center;gap:10px;">' +
+                '<span>SCORE ' + score + '/' + qs.length + '</span>' +
+                pip(isRight ? 'cheer' : 'idle', 32) +
+              '</div>' +
+            '</div>' +
+            '<h2 class="quiz-prompt">' + esc(q.prompt) + '</h2>' +
+            '<div class="k-formula">' + esc(q.formula) + '</div>' +
+            '<div class="quiz-options">' + optsHtml + '</div>' +
+            explainHtml +
+          '</section>';
+
+        root.querySelectorAll('[data-opt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (typeof state.quizAnswers[state.quizIndex] === 'number') return;
+            state.quizAnswers[state.quizIndex] = parseInt(btn.getAttribute('data-opt'), 10);
+            renderQuiz(root);
+          });
+        });
+
+        var nextBtn = document.getElementById('quizNextBtn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            if (state.quizIndex < qs.length - 1) state.quizIndex += 1;
+            else state.quizDone = true;
+            renderQuiz(root);
+          });
+        }
+      }
+
+      /* ---- 5. LAB HUB ---- */
+      function renderLab(root) {
+        var lab = ProtoData.LAB_SIM;
+        var doneCount = lab.checklist.filter(function (c) { return !!state.labChecks[c.id]; }).length;
+        var isStrong = state.labMode === 'strong';
+        var phTxt = isStrong ? 'pH 2.00' : 'pH 3.38';
+
+        root.innerHTML =
+          '<section class="hub-stack">' +
+            '<div class="hub-head">' +
+              '<h1 class="hub-title">' + esc(lab.title) + '</h1>' +
+              '<a class="btn btn-ink" href="' + esc(lab.url) + '" target="_blank" rel="noopener">Open PhET</a>' +
+            '</div>' +
+            '<div class="lab-grid">' +
+              '<div class="lab-panel">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+                  '<div style="display:flex;gap:6px;">' +
+                    '<button type="button" class="ftab' + (isStrong ? ' active' : '') + '" data-labmode="strong">Strong Acid</button>' +
+                    '<button type="button" class="ftab' + (!isStrong ? ' active' : '') + '" data-labmode="weak">Weak Acid</button>' +
+                  '</div>' +
+                  '<span class="mono" style="font-size:15px;font-weight:600;color:var(--green);">' + phTxt + '</span>' +
+                '</div>' +
+                '<svg viewBox="0 0 360 150" width="100%" height="150" aria-label="Acid-Base bench preview">' +
+                  '<rect x="1" y="1" width="358" height="148" rx="4" fill="#FFFFFF" stroke="#18181B"/>' +
+                  '<rect x="36" y="42" width="90" height="86" rx="4" fill="none" stroke="#18181B" stroke-width="2"/>' +
+                  '<rect x="38" y="72" width="86" height="54" fill="' + (isStrong ? '#EA580C' : '#D97706') + '" fill-opacity="0.22"/>' +
+                  '<line x1="81" y1="22" x2="81" y2="96" stroke="#18181B" stroke-width="2.5"/>' +
+                  '<rect x="148" y="34" width="84" height="36" rx="4" fill="#F7F8F6" stroke="#18181B"/>' +
+                  '<text x="190" y="57" text-anchor="middle" fill="#16A34A" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">' + phTxt + '</text>' +
+                  '<circle cx="295" cy="58" r="20" fill="' + (isStrong ? '#F59E0B' : '#E5E7EB') + '" stroke="#18181B" stroke-width="2"/>' +
+                  '<rect x="285" y="78" width="20" height="12" rx="2" fill="#18181B"/>' +
+                  '<text x="295" y="114" text-anchor="middle" fill="#5F635D" font-family="JetBrains Mono, monospace" font-size="11">' + (isStrong ? 'HIGH IONS' : 'LOW IONS') + '</text>' +
+                '</svg>' +
+                '<p class="k-summary">' + esc(lab.objective) + '</p>' +
+              '</div>' +
+              '<div class="lab-panel">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+                  '<span class="hub-title" style="font-size:16px;">Bench Checklist</span>' +
+                  '<span class="hub-sub">' + doneCount + ' / ' + lab.checklist.length + '</span>' +
+                '</div>' +
+                lab.checklist.map(function (c) {
+                  var checked = !!state.labChecks[c.id];
+                  return '<label class="check-row' + (checked ? ' done' : '') + '">' +
+                    '<input type="checkbox" data-check="' + c.id + '"' + (checked ? ' checked' : '') + ' />' +
+                    '<span>' + esc(c.text) + '</span>' +
+                  '</label>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</section>';
+
+        root.querySelectorAll('[data-labmode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.labMode = btn.getAttribute('data-labmode');
+            renderLab(root);
+          });
+        });
+
+        root.querySelectorAll('[data-check]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            state.labChecks[cb.getAttribute('data-check')] = cb.checked;
+            renderLab(root);
+          });
+        });
+      }
+
+      function render() {
+        renderNav();
+        var root = document.getElementById('app');
+        if (state.tab === 'search') renderSearch(root);
+        else if (state.tab === 'path') renderPath(root);
+        else if (state.tab === 'groups') renderGroups(root);
+        else if (state.tab === 'quiz') renderQuiz(root);
+        else if (state.tab === 'lab') renderLab(root);
+      }
+
+      render();
+      R2Kit.mountBar('F08');
+    })();
+  </script>
+</body>
+</html>

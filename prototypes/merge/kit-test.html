@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ToonKit style test</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#8edccb}#c{position:fixed;inset:0}</style></head>
+<body><div id="c"></div>
+<script src="../../vendor/three.min.js"></script>
+<script src="toon-kit.js"></script>
+<script>
+var K = ToonKit, T = K.THREE;
+var v = K.setup(document.getElementById('c'), { fov: 42 });
+K.sky(v.scene); K.lights(v.scene); K.clouds(v.scene, 9, 120, 34);
+var cp = K.campus(); v.scene.add(cp.group);
+var me = K.courier(); me.position.set(Math.cos(0.4) * 22, 0, Math.sin(0.4) * 22); me.lookAt(cp.hubs.lab.door); v.scene.add(me);
+var p = K.pip(); p.position.copy(me.position).add(new T.Vector3(1.1, 1.9, 0.4)); v.scene.add(p);
+var mode = (location.search.match(/view=(\w+)/) || [])[1] || 'street';
+var look = cp.hubs.lab.door.clone().setY(3);
+if (mode === 'street') { v.camera.position.copy(me.position).add(new T.Vector3(-4.5, 3.4, -5.5)); }
+else { v.camera.position.set(38, 46, 52); look.set(0, 0, 0); }
+v.camera.lookAt(look);
+v.onFrame(function (dt, t) { p.userData.flap(t); p.position.y = 1.9 + Math.sin(t * 3) * 0.15; me.userData.walk(t, 0.6); });
+</script></body></html>

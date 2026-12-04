@@ -1,0 +1,2293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V2 — F01 Split Toy Stage // CHEM DECK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F5F2;
+      --surface: #FFFFFF;
+      --recess: #ECECE7;
+      --ink: #141416;
+      --muted: #6B6B73;
+      --line: #E2E2E6;
+      --lip: #D0D0D6;
+      --ochre: #E89B1C;
+      --cobalt: #1E6BFF;
+      --vermilion: #FF4D2E;
+      --mint: #19B87A;
+      --sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 18px 24px 72px;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Top Sleek F01 Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 3px solid var(--lip);
+      border-radius: 16px;
+      padding: 8px 12px 8px 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .encoder-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .edot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .brand-code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    .nav-tray {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 3px;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease, transform 0.06s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-tab.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 2px 0 #000000;
+    }
+
+    .nav-tab:active {
+      transform: translateY(1px);
+    }
+
+    .live-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-bottom: 2px solid var(--lip);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.06s ease, border-color 0.12s ease;
+    }
+
+    .live-pill:hover {
+      border-color: var(--ink);
+    }
+
+    .live-pill:active {
+      transform: translateY(1px);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(25, 184, 122, 0.22);
+    }
+
+    /* Ceramic Primitives */
+    .ceramic {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 3px solid var(--lip);
+      border-radius: 16px;
+    }
+
+    .keycap {
+      appearance: none;
+      border: 1px solid var(--ink);
+      border-bottom: 3px solid #000000;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.06s ease, background 0.12s ease;
+    }
+
+    .keycap:hover {
+      background: #27272B;
+    }
+
+    .keycap:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .keycap-light {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-bottom: 3px solid var(--lip);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.06s ease, border-color 0.12s ease;
+    }
+
+    .keycap-light:hover {
+      border-color: #B8B8C0;
+    }
+
+    .keycap-light:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .mono-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ============================================================
+       HUB 1: SEARCH (54% / 46% Split Toy Stage)
+       ============================================================ */
+    .split-stage {
+      display: grid;
+      grid-template-columns: 54fr 46fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .hero-head {
+      margin: 4px 0 12px;
+      font-size: 40px;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 3px solid var(--lip);
+      border-radius: 16px;
+      padding: 7px 8px 7px 14px;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--ink);
+    }
+
+    .search-icon {
+      flex-shrink: 0;
+      color: var(--muted);
+      display: inline-flex;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .search-input::placeholder {
+      color: #9898A0;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .enc-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 2px solid var(--lip);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.06s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .enc-chip:hover {
+      border-color: var(--ink);
+    }
+
+    .enc-chip.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .enc-chip:active {
+      transform: translateY(1px);
+    }
+
+    /* Quick Launch Ceramic Strips */
+    .quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .quick-strip {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 3px solid var(--lip);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.06s ease, border-color 0.12s ease;
+    }
+
+    .quick-strip:hover {
+      border-color: var(--ink);
+    }
+
+    .quick-strip:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .qs-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .qs-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .qs-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .qs-badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .qs-arrow {
+      color: var(--muted);
+      display: inline-flex;
+    }
+
+    /* Active Search Knowledge + Results */
+    .search-results-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .knowledge-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 3px solid var(--lip);
+      border-left: 4px solid var(--cobalt);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .k-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .k-formula {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    .res-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 232px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .res-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 2px solid var(--lip);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .res-item:hover {
+      border-color: var(--ink);
+    }
+
+    .res-main {
+      min-width: 0;
+    }
+
+    .res-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .res-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .res-type {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    /* Right Column: TITRATION PLAYGROUND */
+    .toy-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .toy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toy-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ind-badge {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .toy-bay {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 14px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .svg-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .telemetry-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ph-readout-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 2px solid var(--lip);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .ph-value {
+      font-family: var(--mono);
+      font-size: 36px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+
+    .vol-readout {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+    }
+
+    .pip-well {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 2px solid var(--lip);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pip-status {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    /* OP-1 Fader Slider */
+    .fader-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fader-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .op1-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--recess);
+      border: 1px solid var(--line);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .op1-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--ink);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 0 #000000, 0 0 0 1px var(--ink);
+      cursor: grab;
+    }
+
+    .op1-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--ink);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 0 #000000, 0 0 0 1px var(--ink);
+      cursor: grab;
+    }
+
+    .fader-scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .scale-snap {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 2px 4px;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .scale-snap:hover {
+      color: var(--ink);
+      background: var(--recess);
+    }
+
+    /* ============================================================
+       HUB 2: LEARN (Path)
+       ============================================================ */
+    .learn-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .trail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .unit-tile {
+      appearance: none;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 3px solid var(--lip);
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.06s ease, border-color 0.12s ease;
+    }
+
+    .unit-tile:hover {
+      border-color: var(--ink);
+    }
+
+    .unit-tile.is-selected {
+      border-color: var(--ink);
+      border-bottom-color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .unit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .unit-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .unit-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .prog-track {
+      height: 5px;
+      background: var(--recess);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .inspector-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .oled-well {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      overflow-x: auto;
+    }
+
+    .inspector-summary {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .inspector-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       HUB 3: GROUPS (4-Room Lobby -> Inside Room)
+       ============================================================ */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .room-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .room-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .room-name {
+      margin: 4px 0 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .room-topic {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .member-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .m-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .inside-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .console-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pomo-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pomo-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .pomo-time {
+      font-family: var(--mono);
+      font-size: 42px;
+      line-height: 1;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    .pomo-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-editor {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .tag-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .tag-input:focus {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .roster-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+
+    .avatar-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .qa-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qa-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 330px;
+      overflow-y: auto;
+    }
+
+    .qa-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .qa-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .qa-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+
+    .qa-text {
+      font-size: 13.5px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .qa-reply {
+      border-left: 3px solid var(--mint);
+      padding-left: 9px;
+      font-size: 12.5px;
+      color: #3F3F46;
+      line-height: 1.38;
+    }
+
+    /* ============================================================
+       HUB 4: QUIZ
+       ============================================================ */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quiz-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quiz-prompt {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .opt-keycap {
+      appearance: none;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: 3px solid var(--lip);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.06s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .opt-keycap:hover:not(:disabled) {
+      border-color: var(--ink);
+    }
+
+    .opt-keycap:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-keycap.is-correct {
+      background: rgba(25, 184, 122, 0.12);
+      border-color: var(--mint);
+      border-bottom-color: var(--mint);
+    }
+
+    .opt-keycap.is-correct .opt-letter {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #FFFFFF;
+    }
+
+    .opt-keycap.is-wrong {
+      background: rgba(255, 77, 46, 0.1);
+      border-color: var(--vermilion);
+      border-bottom-color: var(--vermilion);
+    }
+
+    .opt-keycap.is-wrong .opt-letter {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #FFFFFF;
+    }
+
+    .explain-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--ink);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .quiz-side {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .led-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .led {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--recess);
+      border: 1px solid var(--line);
+    }
+
+    .led.ok { background: var(--mint); border-color: var(--mint); }
+    .led.bad { background: var(--vermilion); border-color: var(--vermilion); }
+    .led.cur { background: var(--ochre); border-color: var(--ochre); }
+
+    /* ============================================================
+       HUB 5: LAB
+       ============================================================ */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .lab-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bench-stage {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-bottom: 2px solid var(--lip);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .check-row.is-done {
+      background: var(--surface);
+      border-color: var(--mint);
+    }
+
+    .chk-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .check-row.is-done .chk-box {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 940px) {
+      .split-stage, .learn-grid, .inside-grid, .quiz-grid, .lab-grid, .lobby-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        flex-wrap: wrap;
+      }
+      .hero-head {
+        font-size: 32px;
+      }
+      .options-grid, .trail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Sleek F01 Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="encoder-dots" aria-hidden="true">
+          <span class="edot" style="background:#E89B1C"></span>
+          <span class="edot" style="background:#1E6BFF"></span>
+          <span class="edot" style="background:#FF4D2E"></span>
+          <span class="edot" style="background:#19B87A"></span>
+        </div>
+        <span class="brand-code">CHEM // DECK</span>
+      </div>
+
+      <nav class="nav-tray" aria-label="Primary hubs">
+        <button type="button" class="nav-tab" data-tab="search">Search</button>
+        <button type="button" class="nav-tab" data-tab="path">Learn</button>
+        <button type="button" class="nav-tab" data-tab="groups">Groups</button>
+        <button type="button" class="nav-tab" data-tab="quiz">Quiz</button>
+        <button type="button" class="nav-tab" data-tab="lab">Lab</button>
+      </nav>
+
+      <button type="button" class="live-pill" id="liveCounterBtn" title="Open Study Groups">
+        <span class="pulse-dot"></span>
+        <span id="liveCountLabel">14 LIVE</span>
+      </button>
+    </header>
+
+    <!-- HUB 1: SEARCH (54% / 46% Split Toy Stage) -->
+    <section id="panel-search" class="hub-panel">
+      <div class="split-stage">
+        <!-- Left Column (54%): Search + Quick Launch -->
+        <div class="left-col">
+          <div>
+            <h1 class="hero-head">Search Chemistry.</h1>
+            <form class="search-bar" id="searchForm" autocomplete="off">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+              </span>
+              <input id="searchInput" class="search-input" type="text" placeholder="Titration, stoichiometry, VSEPR, organic..." />
+              <button type="button" id="searchClearBtn" class="keycap-light hidden">Clear</button>
+              <button type="submit" class="keycap">Find</button>
+            </form>
+
+            <div class="chip-row" id="chipRow">
+              <button type="button" class="enc-chip" data-query="titration">
+                <span class="edot" style="background:#E89B1C"></span>Titration
+              </button>
+              <button type="button" class="enc-chip" data-query="stoichiometry">
+                <span class="edot" style="background:#1E6BFF"></span>Stoichiometry
+              </button>
+              <button type="button" class="enc-chip" data-query="organic">
+                <span class="edot" style="background:#FF4D2E"></span>Organic
+              </button>
+              <button type="button" class="enc-chip" data-query="bonding">
+                <span class="edot" style="background:#19B87A"></span>Bonding
+              </button>
+            </div>
+          </div>
+
+          <!-- State A: Quick Launch Ceramic Strips -->
+          <div class="quick-list" id="quickLaunchList">
+            <button type="button" class="quick-strip" data-go-tab="path">
+              <div class="qs-left">
+                <span class="edot" style="background:#E89B1C"></span>
+                <span class="qs-title">Unit 05 · Acids &amp; Titration</span>
+              </div>
+              <div class="qs-right">
+                <span class="qs-badge">65%</span>
+                <span class="qs-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="quick-strip" data-go-tab="groups" data-room="organic-grind">
+              <div class="qs-left">
+                <span class="edot" style="background:#19B87A"></span>
+                <span class="qs-title">Study Hall · 14 online</span>
+              </div>
+              <div class="qs-right">
+                <span class="qs-badge">50:00</span>
+                <span class="qs-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </button>
+
+            <button type="button" class="quick-strip" data-go-tab="quiz">
+              <div class="qs-left">
+                <span class="edot" style="background:#1E6BFF"></span>
+                <span class="qs-title">Quick Quiz · 3 questions</span>
+              </div>
+              <div class="qs-right">
+                <span class="qs-badge" id="qsQuizBadge">0/3</span>
+                <span class="qs-arrow" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+            </button>
+          </div>
+
+          <!-- State B: Active Search Results -->
+          <div class="search-results-box hidden" id="searchResultsBox"></div>
+        </div>
+
+        <!-- Right Column (46%): Live Interactive F01 Toy Stage -->
+        <div class="ceramic toy-card">
+          <div class="toy-head">
+            <div class="toy-title-wrap">
+              <span class="edot" style="background:#E89B1C"></span>
+              <span class="mono-label">TITRATION PLAYGROUND</span>
+            </div>
+            <span class="ind-badge" id="toyIndicatorBadge">Faint Pink</span>
+          </div>
+
+          <div class="toy-bay">
+            <!-- Geometric SVG Burette + Erlenmeyer Flask -->
+            <div class="svg-stage">
+              <svg width="206" height="214" viewBox="0 0 206 214" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive titration burette and Erlenmeyer flask">
+                <defs>
+                  <clipPath id="flaskInterior">
+                    <path d="M75 127 L95 127 L95 138 L127 193 Q130 199 123 199 L47 199 Q40 199 43 193 L75 138 Z" />
+                  </clipPath>
+                </defs>
+
+                <!-- Stand Vertical Pole & Base -->
+                <rect x="24" y="10" width="6" height="196" rx="3" fill="#D0D0D6" />
+                <rect x="16" y="200" width="154" height="8" rx="4" fill="#141416" />
+
+                <!-- Stir Plate -->
+                <rect x="44" y="196" width="82" height="6" rx="2" fill="#3F3F46" />
+
+                <!-- Clamp Arm -->
+                <rect x="28" y="42" width="44" height="5" rx="2.5" fill="#141416" />
+                <rect x="70" y="38" width="16" height="13" rx="3" fill="#FFFFFF" stroke="#141416" stroke-width="2" />
+
+                <!-- Burette Liquid Column (drains as vol increases) -->
+                <rect id="buretteFluid" x="78" y="40" width="14" height="52" fill="#DCEBFF" />
+
+                <!-- Burette Glass Tube -->
+                <rect x="76" y="14" width="18" height="80" rx="3" stroke="#141416" stroke-width="2.2" fill="none" />
+                <!-- Graduations -->
+                <line x1="77" y1="24" x2="84" y2="24" stroke="#141416" stroke-width="1.5" />
+                <line x1="77" y1="38" x2="82" y2="38" stroke="#141416" stroke-width="1.5" />
+                <line x1="77" y1="52" x2="84" y2="52" stroke="#141416" stroke-width="1.5" />
+                <line x1="77" y1="66" x2="82" y2="66" stroke="#141416" stroke-width="1.5" />
+                <line x1="77" y1="80" x2="84" y2="80" stroke="#141416" stroke-width="1.5" />
+
+                <!-- Stopcock + Tip -->
+                <path d="M81 94 L89 94 L87 110 L83 110 Z" fill="#FFFFFF" stroke="#141416" stroke-width="2" />
+                <rect x="71" y="97" width="28" height="5" rx="2.5" fill="#E89B1C" stroke="#141416" stroke-width="1.8" />
+
+                <!-- Falling Droplet -->
+                <circle id="titrationDrop" cx="85" cy="119" r="3.5" fill="#1E6BFF" opacity="0.85" />
+
+                <!-- Flask Liquid (clipped to Erlenmeyer interior) -->
+                <g clip-path="url(#flaskInterior)">
+                  <rect id="flaskLiquidRect" x="34" y="160" width="104" height="44" fill="#FBD5E5" />
+                  <line id="flaskMeniscus" x1="34" y1="160" x2="138" y2="160" stroke="#141416" stroke-width="1.5" stroke-opacity="0.28" />
+                </g>
+
+                <!-- Magnetic Stir Bar -->
+                <rect x="76" y="191" width="18" height="4.5" rx="2.25" fill="#FFFFFF" stroke="#141416" stroke-width="1.4" />
+
+                <!-- Erlenmeyer Flask Outline -->
+                <path d="M74 126 L96 126 L96 138 L128 193 Q132 200 124 200 L46 200 Q38 200 42 193 L74 138 Z" stroke="#141416" stroke-width="2.4" stroke-linejoin="round" fill="none" />
+                <rect x="71" y="122" width="28" height="5" rx="2.5" fill="#FFFFFF" stroke="#141416" stroke-width="2" />
+              </svg>
+            </div>
+
+            <!-- Readouts + Pip -->
+            <div class="telemetry-col">
+              <div class="ph-readout-box">
+                <div class="mono-label">METER READOUT</div>
+                <div class="ph-value" id="toyPhVal">pH 7.00</div>
+                <div class="vol-readout" id="toyVolVal">25.0 mL NaOH</div>
+              </div>
+
+              <div class="pip-well">
+                <div id="toyPipSlot"></div>
+                <div class="pip-status" id="toyStageText">EQUIVALENCE<br>ENDPOINT</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tactile OP-1 Fader -->
+          <div class="fader-wrap">
+            <div class="fader-top">
+              <span class="mono-label">NAOH BURETTE FADER (0 - 50 ML)</span>
+              <span class="mono-label" id="toyStageShort">NEUTRAL</span>
+            </div>
+            <input id="titrationSlider" class="op1-slider" type="range" min="0" max="50" step="0.5" value="25" aria-label="Volume of NaOH added in milliliters" />
+            <div class="fader-scale">
+              <button type="button" class="scale-snap" data-vol="0">0 mL</button>
+              <button type="button" class="scale-snap" data-vol="25">25.0 EQ</button>
+              <button type="button" class="scale-snap" data-vol="50">50 mL</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUB 2: LEARN (Path) -->
+    <section id="panel-path" class="hub-panel hidden">
+      <div class="learn-grid">
+        <div class="trail-grid" id="topicsGrid"></div>
+        <div class="ceramic inspector-card" id="topicInspector"></div>
+      </div>
+    </section>
+
+    <!-- HUB 3: GROUPS (4-Room Lobby -> Inside Room) -->
+    <section id="panel-groups" class="hub-panel hidden">
+      <div id="groupsLobbyView" class="lobby-grid"></div>
+      <div id="groupsRoomView" class="hidden"></div>
+    </section>
+
+    <!-- HUB 4: QUIZ -->
+    <section id="panel-quiz" class="hub-panel hidden">
+      <div class="quiz-grid">
+        <div class="ceramic quiz-card" id="quizMainCard"></div>
+        <div class="ceramic quiz-side" id="quizSideCard"></div>
+      </div>
+    </section>
+
+    <!-- HUB 5: LAB -->
+    <section id="panel-lab" class="hub-panel hidden">
+      <div class="lab-grid">
+        <div class="ceramic lab-card" id="labSimCard"></div>
+        <div class="ceramic lab-card" id="labCheckCard"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../shared-data.js"></script>
+  <script src="r3-kit.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var D = window.ProtoData;
+      var K = window.ProtoKit;
+
+      /* ---- Global State ---- */
+      var state = {
+        tab: K.getInitialTab('search'),
+        searchQuery: '',
+        titrationVol: 25,
+        selectedTopicId: 'acid-base',
+        topicProgress: {},
+        activeRoomId: null,
+        userTag: 'Grinding Organic Chem',
+        timers: {},
+        quizIndex: 0,
+        quizAnswers: [null, null, null],
+        labMode: 'strong',
+        labChecked: { c1: false, c2: false, c3: false }
+      };
+
+      D.TOPICS.forEach(function (t) {
+        state.topicProgress[t.id] = { status: t.status, progress: t.progress };
+      });
+
+      D.STUDY_GROUPS.forEach(function (g) {
+        state.timers[g.id] = {
+          mode: 'focus',
+          seconds: g.cycleFocus * 60,
+          running: false
+        };
+      });
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ---- Navigation ---- */
+      var navTabs = Array.prototype.slice.call(document.querySelectorAll('.nav-tab'));
+      var panels = {
+        search: document.getElementById('panel-search'),
+        path: document.getElementById('panel-path'),
+        groups: document.getElementById('panel-groups'),
+        quiz: document.getElementById('panel-quiz'),
+        lab: document.getElementById('panel-lab')
+      };
+
+      function switchTab(tab, opts) {
+        if (!panels[tab]) tab = 'search';
+        state.tab = tab;
+        navTabs.forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-tab') === tab);
+        });
+        Object.keys(panels).forEach(function (k) {
+          panels[k].classList.toggle('hidden', k !== tab);
+        });
+        if (opts && opts.roomId) {
+          state.activeRoomId = opts.roomId;
+        }
+        if (tab === 'path') renderLearn();
+        if (tab === 'groups') renderGroups();
+        if (tab === 'quiz') renderQuiz();
+        if (tab === 'lab') renderLab();
+      }
+
+      navTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.getAttribute('data-tab');
+          if (t === 'groups' && state.tab !== 'groups') {
+            state.activeRoomId = null;
+          }
+          switchTab(t);
+        });
+      });
+
+      document.getElementById('liveCounterBtn').addEventListener('click', function () {
+        state.activeRoomId = null;
+        switchTab('groups');
+      });
+
+      /* ---- HUB 1: Search & Quick Launch ---- */
+      var searchForm = document.getElementById('searchForm');
+      var searchInput = document.getElementById('searchInput');
+      var searchClearBtn = document.getElementById('searchClearBtn');
+      var quickLaunchList = document.getElementById('quickLaunchList');
+      var searchResultsBox = document.getElementById('searchResultsBox');
+      var chipBtns = Array.prototype.slice.call(document.querySelectorAll('.enc-chip'));
+
+      function routeFromSearchItem(item) {
+        if (!item) return;
+        if (item.type === 'labs') {
+          switchTab('lab');
+        } else if (item.type === 'quizzes') {
+          switchTab('quiz');
+        } else {
+          var match = D.TOPICS.find(function (t) {
+            return item.tags.some(function (tag) { return t.keywords.indexOf(tag) !== -1; });
+          });
+          if (match) state.selectedTopicId = match.id;
+          switchTab('path');
+        }
+      }
+
+      function renderSearchState() {
+        var q = state.searchQuery.trim();
+        searchInput.value = state.searchQuery;
+        searchClearBtn.classList.toggle('hidden', !q);
+
+        chipBtns.forEach(function (c) {
+          c.classList.toggle('is-active', c.getAttribute('data-query') === q.toLowerCase());
+        });
+
+        if (!q) {
+          quickLaunchList.classList.remove('hidden');
+          searchResultsBox.classList.add('hidden');
+          searchResultsBox.innerHTML = '';
+          return;
+        }
+
+        quickLaunchList.classList.add('hidden');
+        searchResultsBox.classList.remove('hidden');
+
+        var res = D.search(q);
+        var html = '';
+
+        if (res.knowledge) {
+          html +=
+            '<div class="knowledge-strip">' +
+              '<div>' +
+                '<div class="k-title">' + esc(res.knowledge.title) + '</div>' +
+                '<div class="k-formula">' + esc(res.knowledge.formula) + '</div>' +
+              '</div>' +
+              '<button type="button" class="keycap-light" id="inlineClearBtn">Clear</button>' +
+            '</div>';
+        } else {
+          html +=
+            '<div class="knowledge-strip">' +
+              '<div>' +
+                '<div class="k-title">Search: "' + esc(q) + '"</div>' +
+                '<div class="k-formula">' + res.results.length + ' matching modules</div>' +
+              '</div>' +
+              '<button type="button" class="keycap-light" id="inlineClearBtn">Clear</button>' +
+            '</div>';
+        }
+
+        html += '<div class="res-list">';
+        if (!res.results.length) {
+          html += '<div class="res-item"><div class="res-main"><div class="res-title">No direct match</div><div class="res-meta">Try titration, mole, organic, or bonding</div></div></div>';
+        } else {
+          res.results.slice(0, 5).forEach(function (item) {
+            html +=
+              '<button type="button" class="res-item" data-res-id="' + esc(item.id) + '">' +
+                '<div class="res-main">' +
+                  '<div class="res-title">' + esc(item.title) + '</div>' +
+                  '<div class="res-meta">' + esc(item.meta) + '</div>' +
+                '</div>' +
+                '<span class="res-type">' + esc(item.type) + '</span>' +
+              '</button>';
+          });
+        }
+        html += '</div>';
+
+        searchResultsBox.innerHTML = html;
+
+        var inlineClear = document.getElementById('inlineClearBtn');
+        if (inlineClear) {
+          inlineClear.addEventListener('click', function () {
+            state.searchQuery = '';
+            renderSearchState();
+            searchInput.focus();
+          });
+        }
+
+        Array.prototype.slice.call(searchResultsBox.querySelectorAll('[data-res-id]')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-res-id');
+            var found = res.results.find(function (r) { return r.id === id; });
+            routeFromSearchItem(found);
+          });
+        });
+      }
+
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = searchInput.value;
+        renderSearchState();
+      });
+
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.searchQuery = searchInput.value;
+        renderSearchState();
+      });
+
+      searchClearBtn.addEventListener('click', function () {
+        state.searchQuery = '';
+        renderSearchState();
+        searchInput.focus();
+      });
+
+      chipBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var q = btn.getAttribute('data-query');
+          state.searchQuery = (state.searchQuery.toLowerCase().trim() === q) ? '' : q;
+          renderSearchState();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-go-tab]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.getAttribute('data-go-tab');
+          var r = btn.getAttribute('data-room');
+          switchTab(t, r ? { roomId: r } : null);
+        });
+      });
+
+      /* ---- Live Titration Playground Toy ---- */
+      var titrationSlider = document.getElementById('titrationSlider');
+      var toyPhVal = document.getElementById('toyPhVal');
+      var toyVolVal = document.getElementById('toyVolVal');
+      var toyIndicatorBadge = document.getElementById('toyIndicatorBadge');
+      var toyStageText = document.getElementById('toyStageText');
+      var toyStageShort = document.getElementById('toyStageShort');
+      var toyPipSlot = document.getElementById('toyPipSlot');
+      var buretteFluid = document.getElementById('buretteFluid');
+      var flaskLiquidRect = document.getElementById('flaskLiquidRect');
+      var flaskMeniscus = document.getElementById('flaskMeniscus');
+      var titrationDrop = document.getElementById('titrationDrop');
+
+      function updateTitrationToy(vol) {
+        var v = Math.max(0, Math.min(50, Number(vol) || 0));
+        state.titrationVol = v;
+        titrationSlider.value = v;
+
+        var info = D.calcTitrationPH(v);
+        toyPhVal.textContent = 'pH ' + info.ph;
+        toyVolVal.textContent = v.toFixed(1) + ' mL NaOH';
+
+        var shortBadge = info.phNum < 7.0 ? 'Colorless' : (info.phNum < 8.4 ? 'Faint Pink' : 'Magenta');
+        toyIndicatorBadge.textContent = shortBadge;
+        toyIndicatorBadge.style.background = info.colorHex;
+        toyIndicatorBadge.style.color = info.phNum >= 8.4 ? '#FFFFFF' : '#141416';
+        toyIndicatorBadge.style.borderColor = info.phNum >= 7.0 ? '#E4A8C2' : '#D0D0D6';
+
+        var isEq = info.phNum >= 6.5 && info.phNum <= 8.4;
+        var stageLabel = info.phNum < 6.5 ? 'ADD BASE\nACIDIC' : (isEq ? 'EQUIVALENCE\nENDPOINT' : 'OVERSHOOT\nBASIC');
+        toyStageText.innerHTML = stageLabel.replace('\n', '<br>');
+        toyStageShort.textContent = info.phNum < 6.5 ? 'ACIDIC' : (isEq ? 'EQUIVALENCE' : 'BASIC');
+
+        /* Burette fluid drains from y=22..92 (max h=70) down to y=84..92 */
+        var frac = v / 50;
+        var burH = Math.round(70 * (1 - frac * 0.88));
+        var burY = 92 - burH;
+        buretteFluid.setAttribute('y', String(burY));
+        buretteFluid.setAttribute('height', String(burH));
+
+        /* Flask liquid rises from y=174 (0mL) up to y=148 (50mL) */
+        var liqY = Math.round(174 - frac * 26);
+        var liqH = 204 - liqY;
+        flaskLiquidRect.setAttribute('y', String(liqY));
+        flaskLiquidRect.setAttribute('height', String(liqH));
+        flaskLiquidRect.setAttribute('fill', info.colorHex);
+        flaskMeniscus.setAttribute('y1', String(liqY));
+        flaskMeniscus.setAttribute('y2', String(liqY));
+
+        titrationDrop.setAttribute('opacity', v > 0 && v < 50 ? '0.9' : '0.15');
+        titrationDrop.setAttribute('fill', info.phNum >= 7 ? '#EE5A9A' : '#1E6BFF');
+
+        var pipAccent = isEq ? '#19B87A' : (info.phNum >= 8.4 ? '#FF4D2E' : '#1E6BFF');
+        toyPipSlot.innerHTML = K.pipSvg({
+          size: 46,
+          accent: pipAccent,
+          ink: '#141416',
+          trim: '#E89B1C',
+          mood: isEq ? 'cheer' : 'idle'
+        });
+      }
+
+      titrationSlider.addEventListener('input', function () {
+        updateTitrationToy(titrationSlider.value);
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('.scale-snap')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          updateTitrationToy(Number(btn.getAttribute('data-vol')));
+        });
+      });
+
+      /* ---- HUB 2: LEARN (ProtoData.TOPICS) ---- */
+      var topicsGrid = document.getElementById('topicsGrid');
+      var topicInspector = document.getElementById('topicInspector');
+
+      function renderLearn() {
+        var gridHtml = '';
+        D.TOPICS.forEach(function (t) {
+          var st = state.topicProgress[t.id];
+          var isSel = state.selectedTopicId === t.id;
+          var fillCol = st.status === 'done' ? '#19B87A' : (st.status === 'active' ? '#E89B1C' : '#A1A1AA');
+          var badgeText = st.status === 'done' ? 'DONE' : (st.status === 'active' ? st.progress + '%' : 'LOCKED');
+
+          gridHtml +=
+            '<button type="button" class="unit-tile' + (isSel ? ' is-selected' : '') + '" data-topic-id="' + esc(t.id) + '">' +
+              '<div class="unit-top">' +
+                '<span class="unit-num">UNIT ' + esc(t.num) + ' // ' + esc(t.unit).toUpperCase() + '</span>' +
+                '<span class="status-pill" style="color:' + (st.status === 'done' ? '#138A5C' : '#141416') + '">' + esc(badgeText) + '</span>' +
+              '</div>' +
+              '<div class="unit-name">' + esc(t.title) + '</div>' +
+              '<div class="prog-track"><div class="prog-fill" style="width:' + st.progress + '%;background:' + fillCol + '"></div></div>' +
+            '</button>';
+        });
+        topicsGrid.innerHTML = gridHtml;
+
+        Array.prototype.slice.call(topicsGrid.querySelectorAll('[data-topic-id]')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.selectedTopicId = btn.getAttribute('data-topic-id');
+            renderLearn();
+          });
+        });
+
+        var sel = D.TOPICS.find(function (t) { return t.id === state.selectedTopicId; }) || D.TOPICS[0];
+        var selProg = state.topicProgress[sel.id];
+        var isDone = selProg.status === 'done';
+        var pipMood = isDone ? 'cheer' : 'idle';
+        var pipAccent = isDone ? '#19B87A' : '#E89B1C';
+
+        var extraTitration = '';
+        if (sel.id === 'acid-base') {
+          var tp = D.calcTitrationPH(state.titrationVol);
+          extraTitration =
+            '<div class="pip-well" style="justify-content:space-between;">' +
+              '<div><span class="mono-label">LIVE PLAYGROUND LINK</span><div class="vol-readout" style="margin-top:2px;">' +
+              state.titrationVol.toFixed(1) + ' mL NaOH -> pH ' + tp.ph + ' (' + esc(tp.indicator) + ')</div></div>' +
+              '<button type="button" class="keycap-light" id="learnToPlaygroundBtn">Tune</button>' +
+            '</div>';
+        }
+
+        topicInspector.innerHTML =
+          '<div class="toy-head">' +
+            '<span class="mono-label">UNIT ' + esc(sel.num) + ' // ' + esc(sel.unit).toUpperCase() + '</span>' +
+            '<span class="qs-badge">' + selProg.progress + '% · ' + sel.xp + ' XP</span>' +
+          '</div>' +
+          '<h2 style="margin:0;font-size:22px;letter-spacing:-0.02em;">' + esc(sel.title) + '</h2>' +
+          '<div class="oled-well">' + esc(sel.formula) + '</div>' +
+          '<p class="inspector-summary">' + esc(sel.summary) + '</p>' +
+          extraTitration +
+          '<div class="pip-well">' +
+            K.pipSvg({ size: 46, accent: pipAccent, ink: '#141416', trim: '#E89B1C', mood: pipMood }) +
+            '<div class="pip-status">' + (isDone ? 'UNIT MASTERED<br>READY FOR QUIZ' : 'ACTIVE MODULE<br>CHECK OFF TO ADVANCE') + '</div>' +
+          '</div>' +
+          '<div class="inspector-actions">' +
+            '<button type="button" class="keycap" id="toggleTopicDoneBtn">' + (isDone ? 'Completed (Undo)' : 'Mark Unit Complete') + '</button>' +
+            '<button type="button" class="keycap-light" id="learnToQuizBtn">Quiz Drill -></button>' +
+          '</div>';
+
+        document.getElementById('toggleTopicDoneBtn').addEventListener('click', function () {
+          if (selProg.status === 'done') {
+            selProg.status = 'active';
+            selProg.progress = 65;
+          } else {
+            selProg.status = 'done';
+            selProg.progress = 100;
+          }
+          renderLearn();
+        });
+
+        document.getElementById('learnToQuizBtn').addEventListener('click', function () {
+          switchTab('quiz');
+        });
+
+        var playBtn = document.getElementById('learnToPlaygroundBtn');
+        if (playBtn) {
+          playBtn.addEventListener('click', function () { switchTab('search'); });
+        }
+      }
+
+      /* ---- HUB 3: GROUPS (4-Room Lobby -> Inside Room) ---- */
+      var groupsLobbyView = document.getElementById('groupsLobbyView');
+      var groupsRoomView = document.getElementById('groupsRoomView');
+
+      function formatClock(totalSec) {
+        var s = Math.max(0, Math.floor(totalSec));
+        var m = Math.floor(s / 60);
+        var rem = s % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (rem < 10 ? '0' : '') + rem;
+      }
+
+      function renderGroups() {
+        if (!state.activeRoomId) {
+          groupsLobbyView.classList.remove('hidden');
+          groupsRoomView.classList.add('hidden');
+
+          var html = '';
+          D.STUDY_GROUPS.forEach(function (room) {
+            var tm = state.timers[room.id];
+            var memberChips = room.members.map(function (m) {
+              return '<span class="m-chip"><span class="edot" style="background:' + esc(m.color) + '"></span>' + esc(m.name.split(' ')[0]) + '</span>';
+            }).join('');
+
+            html +=
+              '<div class="ceramic room-card">' +
+                '<div class="room-head">' +
+                  '<div>' +
+                    '<div class="mono-label">' + esc(room.roomStatus) + '</div>' +
+                    '<h3 class="room-name">' + esc(room.name) + '</h3>' +
+                  '</div>' +
+                  '<span class="qs-badge" style="display:inline-flex;align-items:center;gap:6px;">' +
+                    '<span class="edot" style="background:#19B87A"></span>' + room.online + ' ON' +
+                  '</span>' +
+                '</div>' +
+                '<div class="room-topic">' + esc(room.topic) + '</div>' +
+                '<div class="member-chips">' + memberChips + '</div>' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px;">' +
+                  '<span class="mono-label">TIMER ' + formatClock(tm.seconds) + '</span>' +
+                  '<button type="button" class="keycap" data-enter-room="' + esc(room.id) + '">Enter Room</button>' +
+                '</div>' +
+              '</div>';
+          });
+          groupsLobbyView.innerHTML = html;
+
+          Array.prototype.slice.call(groupsLobbyView.querySelectorAll('[data-enter-room]')).forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.activeRoomId = btn.getAttribute('data-enter-room');
+              renderGroups();
+            });
+          });
+          return;
+        }
+
+        groupsLobbyView.classList.add('hidden');
+        groupsRoomView.classList.remove('hidden');
+
+        var room = D.STUDY_GROUPS.find(function (g) { return g.id === state.activeRoomId; }) || D.STUDY_GROUPS[0];
+        var timer = state.timers[room.id];
+
+        var rosterHtml =
+          '<div class="roster-row" style="border-color:#141416;background:#FFFFFF;">' +
+            '<div style="display:flex;align-items:center;gap:9px;">' +
+              '<span class="avatar-dot" style="background:#141416;">YOU</span>' +
+              '<div><div style="font-size:13px;font-weight:700;">You</div>' +
+              '<div class="mono-label" style="font-size:10px;text-transform:none;color:#141416;">' + esc(state.userTag) + '</div></div>' +
+            '</div>' +
+            '<span class="edot" style="background:#19B87A"></span>' +
+          '</div>';
+
+        room.members.forEach(function (m) {
+          rosterHtml +=
+            '<div class="roster-row">' +
+              '<div style="display:flex;align-items:center;gap:9px;min-width:0;">' +
+                '<span class="avatar-dot" style="background:' + esc(m.color) + ';">' + esc(m.initials) + '</span>' +
+                '<div style="min-width:0;"><div style="font-size:13px;font-weight:600;">' + esc(m.name) + '</div>' +
+                '<div style="font-size:11.5px;color:#6B6B73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(m.status) + '</div></div>' +
+              '</div>' +
+              '<span class="status-pill">' + esc(m.state) + '</span>' +
+            '</div>';
+        });
+
+        var qaHtml = '';
+        room.qa.forEach(function (q) {
+          var repHtml = (q.replies || []).map(function (r) {
+            return '<div class="qa-reply"><strong>' + esc(r.author) + ':</strong> ' + esc(r.text) + '</div>';
+          }).join('');
+
+          qaHtml +=
+            '<div class="qa-item">' +
+              '<div class="qa-meta">' +
+                '<div><strong>' + esc(q.author) + '</strong> <span class="qa-tag">' + esc(q.tag) + '</span></div>' +
+                '<span class="mono-label">' + esc(q.time) + '</span>' +
+              '</div>' +
+              '<div class="qa-text">' + esc(q.text) + '</div>' +
+              repHtml +
+            '</div>';
+        });
+
+        groupsRoomView.innerHTML =
+          '<div class="inside-grid">' +
+            '<div class="console-col">' +
+              '<div class="ceramic pomo-card">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+                  '<button type="button" class="keycap-light" id="backToLobbyBtn">&lt;- 4 Rooms</button>' +
+                  '<span class="qs-badge">' + (room.online + 1) + ' LIVE</span>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="mono-label">' + esc(room.topic) + '</div>' +
+                  '<h2 style="margin:3px 0 0;font-size:20px;letter-spacing:-0.02em;">' + esc(room.name) + '</h2>' +
+                '</div>' +
+                '<div class="pomo-display">' +
+                  '<div>' +
+                    '<div class="mono-label" style="color:#A1A1AA;">' + (timer.mode === 'focus' ? 'FOCUS SPRINT' : 'BREAK CYCLE') + '</div>' +
+                    '<div class="pomo-time" id="pomoClockReadout">' + formatClock(timer.seconds) + '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;flex-direction:column;gap:6px;">' +
+                    '<button type="button" class="keycap-light" id="pomoModeBtn" style="padding:5px 10px;font-size:11.5px;">' + (timer.mode === 'focus' ? 'Switch Break' : 'Switch Focus') + '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="pomo-controls">' +
+                  '<button type="button" class="keycap" id="pomoToggleBtn">' + (timer.running ? 'Pause' : 'Start') + '</button>' +
+                  '<button type="button" class="keycap-light" id="pomoResetBtn">Reset</button>' +
+                  '<span class="mono-label" style="margin-left:auto;">' + room.cycleFocus + '/' + room.cycleBreak + ' MIN</span>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="ceramic pomo-card">' +
+                '<div class="mono-label">YOUR STATUS TAG &amp; PRESENCE</div>' +
+                '<form class="tag-editor" id="tagForm">' +
+                  '<input class="tag-input" id="userTagInput" type="text" maxlength="36" value="' + esc(state.userTag) + '" />' +
+                  '<button type="submit" class="keycap" style="padding:8px 14px;">Set</button>' +
+                '</form>' +
+                '<div class="roster-list">' + rosterHtml + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="ceramic qa-card">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+                '<span class="mono-label">LIVE Q&amp;A BOARD</span>' +
+                '<span class="qs-badge">' + room.qa.length + ' POSTS</span>' +
+              '</div>' +
+              '<div class="qa-feed">' + qaHtml + '</div>' +
+              '<form class="tag-editor" id="qaPostForm">' +
+                '<input class="tag-input" id="qaPostInput" type="text" placeholder="Post concise chemistry question..." />' +
+                '<button type="submit" class="keycap" style="padding:8px 14px;">Post</button>' +
+              '</form>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('backToLobbyBtn').addEventListener('click', function () {
+          state.activeRoomId = null;
+          renderGroups();
+        });
+
+        document.getElementById('pomoToggleBtn').addEventListener('click', function () {
+          timer.running = !timer.running;
+          renderGroups();
+        });
+
+        document.getElementById('pomoResetBtn').addEventListener('click', function () {
+          timer.running = false;
+          timer.seconds = (timer.mode === 'focus' ? room.cycleFocus : room.cycleBreak) * 60;
+          renderGroups();
+        });
+
+        document.getElementById('pomoModeBtn').addEventListener('click', function () {
+          timer.running = false;
+          timer.mode = timer.mode === 'focus' ? 'break' : 'focus';
+          timer.seconds = (timer.mode === 'focus' ? room.cycleFocus : room.cycleBreak) * 60;
+          renderGroups();
+        });
+
+        document.getElementById('tagForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var v = document.getElementById('userTagInput').value.trim();
+          if (v) state.userTag = v;
+          renderGroups();
+        });
+
+        document.getElementById('qaPostForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var inp = document.getElementById('qaPostInput');
+          var txt = inp.value.trim();
+          if (!txt) return;
+          room.qa.unshift({
+            id: 'qa-' + Date.now(),
+            author: 'You',
+            tag: state.userTag,
+            time: 'just now',
+            text: txt,
+            replies: []
+          });
+          renderGroups();
+        });
+      }
+
+      setInterval(function () {
+        var anyTicked = false;
+        Object.keys(state.timers).forEach(function (rid) {
+          var t = state.timers[rid];
+          if (t.running && t.seconds > 0) {
+            t.seconds -= 1;
+            if (t.seconds === 0) t.running = false;
+            anyTicked = true;
+          }
+        });
+        if (anyTicked && state.tab === 'groups' && state.activeRoomId) {
+          var el = document.getElementById('pomoClockReadout');
+          if (el) el.textContent = formatClock(state.timers[state.activeRoomId].seconds);
+        }
+      }, 1000);
+
+      /* ---- HUB 4: QUIZ (ProtoData.QUIZ_QUESTIONS) ---- */
+      var quizMainCard = document.getElementById('quizMainCard');
+      var quizSideCard = document.getElementById('quizSideCard');
+      var qsQuizBadge = document.getElementById('qsQuizBadge');
+
+      function computeScore() {
+        var score = 0;
+        D.QUIZ_QUESTIONS.forEach(function (q, i) {
+          if (state.quizAnswers[i] === q.correct) score += 1;
+        });
+        return score;
+      }
+
+      function renderQuiz() {
+        var idx = state.quizIndex;
+        var q = D.QUIZ_QUESTIONS[idx];
+        var chosen = state.quizAnswers[idx];
+        var answered = chosen !== null;
+        var score = computeScore();
+        var letters = ['A', 'B', 'C', 'D'];
+
+        qsQuizBadge.textContent = score + '/3';
+
+        var optsHtml = '';
+        q.options.forEach(function (opt, i) {
+          var cls = 'opt-keycap';
+          if (answered) {
+            if (i === q.correct) cls += ' is-correct';
+            else if (i === chosen) cls += ' is-wrong';
+          }
+          optsHtml +=
+            '<button type="button" class="' + cls + '" data-opt-idx="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+              '<span class="opt-letter">' + letters[i] + '</span>' +
+              '<span>' + esc(opt) + '</span>' +
+            '</button>';
+        });
+
+        var explainHtml = '';
+        if (answered) {
+          var isRight = chosen === q.correct;
+          explainHtml =
+            '<div class="explain-box" style="border-left-color:' + (isRight ? '#19B87A' : '#FF4D2E') + ';">' +
+              '<strong>' + (isRight ? 'Correct.' : 'Not quite.') + '</strong> ' + esc(q.explain) +
+            '</div>' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+              '<button type="button" class="keycap" id="quizNextBtn">' +
+                (idx < D.QUIZ_QUESTIONS.length - 1 ? 'Next Question ->' : 'Restart Drill') +
+              '</button>' +
+            '</div>';
+        }
+
+        quizMainCard.innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+            '<span class="mono-label">Q 0' + (idx + 1) + ' / 0' + D.QUIZ_QUESTIONS.length + ' · ' + esc(q.topic) + '</span>' +
+            '<span class="qs-badge">SCORE ' + score + ' / 3</span>' +
+          '</div>' +
+          '<h2 class="quiz-prompt">' + esc(q.prompt) + '</h2>' +
+          '<div class="oled-well">' + esc(q.formula) + '</div>' +
+          '<div class="options-grid">' + optsHtml + '</div>' +
+          explainHtml;
+
+        Array.prototype.slice.call(quizMainCard.querySelectorAll('[data-opt-idx]')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.quizAnswers[idx] = Number(btn.getAttribute('data-opt-idx'));
+            renderQuiz();
+          });
+        });
+
+        var nextBtn = document.getElementById('quizNextBtn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            if (idx < D.QUIZ_QUESTIONS.length - 1) {
+              state.quizIndex += 1;
+            } else {
+              state.quizIndex = 0;
+              state.quizAnswers = [null, null, null];
+            }
+            renderQuiz();
+          });
+        }
+
+        var ledsHtml = D.QUIZ_QUESTIONS.map(function (qq, i) {
+          var ans = state.quizAnswers[i];
+          var cls = 'led';
+          if (ans === qq.correct) cls += ' ok';
+          else if (ans !== null) cls += ' bad';
+          else if (i === idx) cls += ' cur';
+          return '<span class="' + cls + '"></span>';
+        }).join('');
+
+        var pipCheer = answered ? (chosen === q.correct) : (score === 3);
+        var pipTxt = !answered
+          ? 'PICK A-D\nKEYCAP'
+          : (chosen === q.correct ? 'CORRECT +1\nNICE WORK' : 'CHECK WORKED\nEXPLANATION');
+
+        quizSideCard.innerHTML =
+          '<div class="mono-label">DRILL TELEMETRY</div>' +
+          '<div class="ph-readout-box">' +
+            '<div class="mono-label">ACCURACY</div>' +
+            '<div class="ph-value">' + score + ' / 3</div>' +
+            '<div class="led-row" style="margin-top:10px;">' + ledsHtml + '</div>' +
+          '</div>' +
+          '<div class="pip-well">' +
+            K.pipSvg({
+              size: 48,
+              accent: pipCheer ? '#19B87A' : (answered ? '#FF4D2E' : '#1E6BFF'),
+              ink: '#141416',
+              trim: '#E89B1C',
+              mood: pipCheer ? 'cheer' : 'idle'
+            }) +
+            '<div class="pip-status">' + pipTxt.replace('\n', '<br>') + '</div>' +
+          '</div>' +
+          '<button type="button" class="keycap-light" id="quizResetSideBtn">Reset Drill</button>';
+
+        document.getElementById('quizResetSideBtn').addEventListener('click', function () {
+          state.quizIndex = 0;
+          state.quizAnswers = [null, null, null];
+          renderQuiz();
+        });
+      }
+
+      /* ---- HUB 5: LAB (ProtoData.LAB_SIM + 3-Step Checklist) ---- */
+      var labSimCard = document.getElementById('labSimCard');
+      var labCheckCard = document.getElementById('labCheckCard');
+
+      function renderLab() {
+        var sim = D.LAB_SIM;
+        var isStrong = state.labMode === 'strong';
+        var phStr = isStrong ? 'pH 2.00' : 'pH 3.38';
+        var glowOpacity = isStrong ? '0.95' : '0.32';
+        var glowFill = isStrong ? '#FDE047' : '#FEF08A';
+        var ionsLabel = isStrong ? '100% DISSOCIATED (H3O+ / A-)' : '~4% DISSOCIATED (HA + H3O+)';
+
+        labSimCard.innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+            '<span class="mono-label">VIRTUAL LAB // PHET BENCH</span>' +
+            '<span class="qs-badge">0.010 M</span>' +
+          '</div>' +
+          '<h2 style="margin:0;font-size:20px;letter-spacing:-0.02em;">' + esc(sim.title) + '</h2>' +
+          '<p class="inspector-summary">' + esc(sim.objective) + '</p>' +
+          '<div class="bench-stage">' +
+            '<svg width="168" height="128" viewBox="0 0 168 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Conductivity bulb and pH beaker preview">' +
+              '<rect x="18" y="54" width="66" height="62" rx="6" stroke="#141416" stroke-width="2.2" fill="#FFFFFF" />' +
+              '<rect x="20" y="76" width="62" height="38" rx="4" fill="' + (isStrong ? '#DCEBFF' : '#F3F4F6') + '" />' +
+              '<rect x="36" y="42" width="6" height="44" rx="2" fill="#141416" />' +
+              '<rect x="58" y="42" width="6" height="44" rx="2" fill="#141416" />' +
+              '<path d="M39 42 V24 H116 V34" stroke="#141416" stroke-width="2" />' +
+              '<path d="M61 42 V16 H124 V34" stroke="#141416" stroke-width="2" />' +
+              '<circle cx="120" cy="48" r="18" fill="' + glowFill + '" fill-opacity="' + glowOpacity + '" stroke="#141416" stroke-width="2.2" />' +
+              '<rect x="112" y="64" width="16" height="10" rx="2" fill="#D0D0D6" stroke="#141416" stroke-width="1.8" />' +
+              '<rect x="96" y="88" width="56" height="28" rx="6" fill="#141416" />' +
+              '<text x="124" y="106" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">' + phStr + '</text>' +
+            '</svg>' +
+            '<div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:0;">' +
+              '<div class="mono-label">' + ionsLabel + '</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<button type="button" class="' + (isStrong ? 'keycap' : 'keycap-light') + '" id="labStrongBtn">Strong Acid</button>' +
+                '<button type="button" class="' + (!isStrong ? 'keycap' : 'keycap-light') + '" id="labWeakBtn">Weak Acid</button>' +
+              '</div>' +
+              '<a href="' + esc(sim.url) + '" target="_blank" rel="noopener" class="keycap-light" style="text-decoration:none;width:fit-content;">Launch PhET Sim -&gt;</a>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('labStrongBtn').addEventListener('click', function () {
+          state.labMode = 'strong';
+          renderLab();
+        });
+        document.getElementById('labWeakBtn').addEventListener('click', function () {
+          state.labMode = 'weak';
+          renderLab();
+        });
+
+        var doneCount = sim.checklist.filter(function (c) { return state.labChecked[c.id]; }).length;
+        var pct = Math.round((doneCount / sim.checklist.length) * 100);
+        var checksHtml = sim.checklist.map(function (c) {
+          var on = !!state.labChecked[c.id];
+          return (
+            '<button type="button" class="check-row' + (on ? ' is-done' : '') + '" data-chk-id="' + esc(c.id) + '">' +
+              '<span class="chk-box">' +
+                (on ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' : '') +
+              '</span>' +
+              '<span>' + esc(c.text) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        labCheckCard.innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+            '<span class="mono-label">3-STEP BENCH CHECKLIST</span>' +
+            '<span class="qs-badge">' + doneCount + ' / ' + sim.checklist.length + '</span>' +
+          '</div>' +
+          '<div class="prog-track"><div class="prog-fill" style="width:' + pct + '%;background:#19B87A;"></div></div>' +
+          '<div class="check-list">' + checksHtml + '</div>' +
+          '<div class="pip-well">' +
+            K.pipSvg({
+              size: 46,
+              accent: doneCount === 3 ? '#19B87A' : '#1E6BFF',
+              ink: '#141416',
+              trim: '#E89B1C',
+              mood: doneCount === 3 ? 'cheer' : 'idle'
+            }) +
+            '<div class="pip-status">' + (doneCount === 3 ? 'BENCH COMPLETE<br>ALL 3 VERIFIED' : 'COMPLETE STEPS<br>ON PHET BENCH') + '</div>' +
+          '</div>';
+
+        Array.prototype.slice.call(labCheckCard.querySelectorAll('[data-chk-id]')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var cid = btn.getAttribute('data-chk-id');
+            state.labChecked[cid] = !state.labChecked[cid];
+            renderLab();
+          });
+        });
+      }
+
+      /* ---- Boot ---- */
+      updateTitrationToy(25);
+      renderSearchState();
+      switchTab(state.tab);
+      R3Kit.mountBar('V2');
+    })();
+  </script>
+</body>
+</html>

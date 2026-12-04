@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Learning Labs — Chemistry Campus</title>
+  <meta name="description" content="A free, interactive 3D Chemistry campus: structured lessons, PhET labs, adaptive quizzes, focus timers and study groups." />
+  <meta name="theme-color" content="#0E2148" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E2148'/%3E%3Cpath d='M26 14h12M28 14v14L17 47a4 4 0 0 0 3.5 6h23a4 4 0 0 0 3.5-6L36 28V14' fill='none' stroke='%2314C2A3' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='44' r='3' fill='%23F2A93B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = (location.search.match(/theme=(dark|light)/) || [])[1] || localStorage.getItem('tll.theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-mode="world" data-world-mode="title">
+  <!-- ============ 3D CAMPUS HOME WORLD ============ -->
+  <section id="worldStage" class="world-stage" aria-label="Interactive 3D Chemistry Campus">
+    <div id="worldCanvas" class="world-canvas"></div>
+
+    <div id="titleOverlay" class="title-overlay">
+      <div class="title-masthead lc-plate">
+        <span class="lc-badge lc-badge--teal">Draftsman's Edition · Chemistry Campus</span>
+        <h1>The Learning Labs</h1>
+        <p>Explore the miniature planet with Pip, or step straight into any study hall.</p>
+      </div>
+      <div class="title-actions">
+        <button id="beginBtn" class="lc-btn lc-btn--primary title-begin-btn" type="button">BEGIN</button>
+      </div>
+    </div>
+
+    <aside id="worldHud" class="world-hud" aria-label="Campus controls">
+      <button id="hudMapBtn" class="world-hud-btn" type="button" aria-label="Campus map and rooms" title="Campus Map (M)">
+        <i data-icon="map"></i>
+      </button>
+      <button id="hudTimerBtn" class="world-hud-btn" type="button" aria-label="Open focus timer" title="Focus Timer (T)">
+        <i data-icon="clock"></i>
+      </button>
+      <button id="hudSearchBtn" class="world-hud-btn" type="button" aria-label="Search chemistry topics" title="Search (/)">
+        <i data-icon="search"></i>
+      </button>
+      <button id="hudThemeBtn" class="world-hud-btn" type="button" aria-label="Toggle day and night mode" title="Day / Night">
+        <i data-icon="dayNight"></i>
+      </button>
+    </aside>
+
+    <nav id="mapDrawer" class="map-drawer lc-plate" aria-label="Campus directory" hidden>
+      <div class="map-drawer-head">
+        <span class="mini-label">Campus Directory</span>
+        <button id="mapDrawerClose" class="icon-btn sm" type="button" aria-label="Close directory">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div class="map-drawer-list">
+        <a href="#/classroom" data-room="classroom">
+          <span class="md-num mono">01</span>
+          <i data-icon="book"></i>
+          <span class="md-copy"><strong>The Classroom</strong><small>8 cached chemistry units</small></span>
+          <i data-icon="chevronRight"></i>
+        </a>
+        <a href="#/lab" data-room="lab">
+          <span class="md-num mono">02</span>
+          <i data-icon="flask"></i>
+          <span class="md-copy"><strong>Laboratorium</strong><small>9 PhET simulations &amp; demos</small></span>
+          <i data-icon="chevronRight"></i>
+        </a>
+        <a href="#/quiz" data-room="quiz">
+          <span class="md-num mono">03</span>
+          <i data-icon="target"></i>
+          <span class="md-copy"><strong>Quiz Room</strong><small>Adaptive mastery drills</small></span>
+          <i data-icon="chevronRight"></i>
+        </a>
+        <a href="#/groups" data-room="groups">
+          <span class="md-num mono">04</span>
+          <i data-icon="users"></i>
+          <span class="md-copy"><strong>The Auditorium</strong><small>Quiet reading halls &amp; Q&amp;A</small></span>
+          <i data-icon="chevronRight"></i>
+        </a>
+        <a href="#/cafe" data-room="cafe">
+          <span class="md-num mono">05</span>
+          <i data-icon="coffee"></i>
+          <span class="md-copy"><strong>Boardgame Café</strong><small>Element Match &amp; 5-min tea</small></span>
+          <i data-icon="chevronRight"></i>
+        </a>
+      </div>
+      <hr class="lc-divider map-drawer-sep" />
+      <div class="map-drawer-meta">
+        <a href="#/profile"><i data-icon="grid"></i><span>Heatmap</span></a>
+        <a href="#/search"><i data-icon="search"></i><span>Search</span></a>
+        <a href="#/about"><i data-icon="heart"></i><span>About · Free forever</span></a>
+      </div>
+      <div class="map-controls-hint">
+        <span><kbd class="keycap">WASD</kbd> walk</span>
+        <span><kbd class="keycap">Space</kbd> hop</span>
+        <span><kbd class="keycap">M</kbd> map</span>
+        <span><kbd class="keycap">E</kbd> enter</span>
+      </div>
+    </nav>
+
+    <button id="proximityPrompt" class="proximity-prompt" type="button" hidden>
+      <span id="nearText">THE CLASSROOM</span>
+      <span aria-hidden="true">—</span>
+      <span>PRESS <kbd class="keycap">E</kbd> TO ENTER</span>
+    </button>
+  </section>
+
+  <!-- ============ 2D STUDY ROOM SHELL ============ -->
+  <div id="roomShell" class="room-shell" hidden>
+    <header id="roomTopbar" class="topbar room-topbar">
+      <div class="tb-left">
+        <a href="#/" class="lc-btn campus-back-btn">
+          <i data-icon="arrowLeft"></i>
+          <span>Campus</span>
+        </a>
+        <nav class="room-tabs" aria-label="Campus rooms">
+          <a href="#/classroom" data-nav="classroom"><i data-icon="book"></i><span>Classroom</span></a>
+          <a href="#/lab" data-nav="lab"><i data-icon="flask"></i><span>Lab</span></a>
+          <a href="#/quiz" data-nav="quiz"><i data-icon="target"></i><span>Quiz</span></a>
+          <a href="#/groups" data-nav="groups"><i data-icon="users"></i><span>Auditorium</span></a>
+          <a href="#/cafe" data-nav="cafe"><i data-icon="coffee"></i><span>Café</span></a>
+          <a href="#/profile" data-nav="profile"><i data-icon="grid"></i><span>Heatmap</span></a>
+        </nav>
+      </div>
+
+      <form class="search topbar-search" id="searchForm" role="search" autocomplete="off">
+        <i data-icon="search"></i>
+        <input id="searchInput" type="search" placeholder="Search topic — Stoichiometry, Titration..." aria-label="Search topics" />
+        <kbd class="search-kbd">/</kbd>
+        <div class="search-suggest" id="searchSuggest" role="listbox"></div>
+      </form>
+
+      <div class="topbar-actions">
+        <button class="timer-pill" id="timerPill" type="button" aria-label="Open focus timer">
+          <span class="tp-time mono">25:00</span>
+          <span class="tp-dot" aria-hidden="true"></span>
+        </button>
+        <button class="lc-btn icon-only" id="themeToggle" type="button" aria-label="Toggle day and night mode" title="Toggle day / night mode">
+          <i data-icon="dayNight"></i>
+        </button>
+        <div id="authSlot"><button id="authBtn" class="lc-btn" type="button">Sign in</button></div>
+      </div>
+    </header>
+
+    <main id="roomContent" class="view room-content" tabindex="-1"></main>
+
+    <div id="petDock" class="pip-dock">
+      <div id="petRoot"></div>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Primary">
+      <a href="#/" data-nav="home"><i data-icon="map"></i><span>Campus</span></a>
+      <a href="#/classroom" data-nav="classroom"><i data-icon="book"></i><span>Learn</span></a>
+      <a href="#/lab" data-nav="lab"><i data-icon="flask"></i><span>Lab</span></a>
+      <a href="#/quiz" data-nav="quiz"><i data-icon="target"></i><span>Quiz</span></a>
+      <a href="#/groups" data-nav="groups"><i data-icon="users"></i><span>Groups</span></a>
+    </nav>
+  </div>
+
+  <!-- ============ POCKET CHRONOMETER & GLOBAL HOSTS ============ -->
+  <section class="timer chrono-drawer" id="timer" aria-label="Focus timer" data-open="false"></section>
+
+  <div id="authModal"></div>
+  <div id="toastHost" class="toasts" aria-live="polite"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/diagrams.js"></script>
+  <script src="js/sobel.js"></script>
+  <script src="js/pip3d.js"></script>
+  <script src="js/world3d.js"></script>
+  <script src="js/pet.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/views-study.js"></script>
+  <script src="js/views-campus.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

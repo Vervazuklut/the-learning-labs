@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F04 · Nothing Minimal Studio — ChemLab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F6F4;
+      --surface: #FFFFFF;
+      --black: #121212;
+      --ink: #121212;
+      --muted: #6E6E6A;
+      --rule: #E2E2DE;
+      --rule-strong: #C9C9C3;
+      --crimson: #E52521;
+      --green: #169C54;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-dot: 'Silkscreen', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button, input { font-family: inherit; }
+
+    /* Top Bar */
+    .topbar {
+      height: 58px;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-dot);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .active-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      display: inline-block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .nav-btn:hover { color: var(--ink); }
+
+    .nav-btn.active {
+      background: var(--black);
+      color: #FFFFFF;
+    }
+
+    .stage {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 36px 28px 96px;
+    }
+
+    /* ---------------- SEARCH ---------------- */
+    .search-hero {
+      min-height: calc(100vh - 200px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .search-hero.queried {
+      min-height: auto;
+      justify-content: flex-start;
+      align-items: stretch;
+      text-align: left;
+      max-width: 740px;
+      padding-top: 8px;
+    }
+
+    .pip-slot {
+      margin-bottom: 16px;
+      display: inline-flex;
+      justify-content: center;
+    }
+
+    .hero-title {
+      margin: 0 0 26px;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    /* High-contrast jet-black centerpiece search bar */
+    .search-bar-black {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--black);
+      border: 1px solid var(--black);
+      border-radius: 999px;
+      padding: 7px 8px 7px 24px;
+      box-shadow: 0 10px 26px rgba(18, 18, 18, 0.12);
+    }
+
+    .search-input-dark {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 16px;
+      min-width: 0;
+    }
+
+    .search-input-dark::placeholder { color: #8E8E89; }
+
+    .btn-white {
+      border: 0;
+      background: #FFFFFF;
+      color: var(--black);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }
+
+    .btn-white:hover { opacity: 0.9; }
+
+    .btn-dark-ghost {
+      border: 1px solid #383836;
+      background: transparent;
+      color: #D4D4CE;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-dark-ghost:hover { border-color: #FFFFFF; color: #FFFFFF; }
+
+    .btn-black {
+      border: 1px solid var(--black);
+      background: var(--black);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-black:hover { background: #262624; }
+
+    .btn-outline {
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--black); }
+
+    .pill-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .min-pill {
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .min-pill:hover {
+      border-color: var(--black);
+      background: var(--black);
+      color: #FFFFFF;
+    }
+
+    /* Search Results */
+    .results-wrap { margin-top: 24px; }
+
+    .knowledge-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .k-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .k-formula {
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .k-summary {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: var(--black);
+      color: #FFFFFF;
+    }
+
+    .result-list {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .result-row {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      background: transparent;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .result-row:last-child { border-bottom: 0; }
+    .result-row:hover { background: var(--bg); }
+
+    .result-title { font-size: 14.5px; font-weight: 500; }
+
+    .result-tag {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* ---------------- LEARN ---------------- */
+    .path-wrap { max-width: 720px; margin: 0 auto; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topic-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .topic-row.is-active {
+      border-color: var(--black);
+    }
+
+    .topic-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      width: 28px;
+      flex-shrink: 0;
+    }
+
+    .topic-name {
+      font-size: 15px;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    .topic-prog {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 110px;
+      flex-shrink: 0;
+    }
+
+    .prog-track {
+      flex: 1;
+      height: 5px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: var(--black);
+    }
+
+    .prog-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rule-strong);
+    }
+    .prog-dot.done { background: var(--black); }
+    .prog-dot.active { background: var(--crimson); }
+
+    .bench-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .bench-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .flask-box {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-dot-readout {
+      font-family: var(--font-dot);
+      font-size: 36px;
+      line-height: 1.1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .readout-slab {
+      background: var(--black);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 22px 24px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .readout-slab .hero-dot-readout { color: #FFFFFF; }
+
+    .readout-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #A1A19B;
+    }
+
+    .slider-wrap { width: 100%; margin-top: 18px; }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input[type="range"].nothing-range {
+      width: 100%;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      margin-top: 12px;
+    }
+
+    /* ---------------- STUDY GROUPS ---------------- */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .group-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .group-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .group-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--green);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .tag-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-tag {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    /* Room State B */
+    .room-wrap { max-width: 780px; margin: 0 auto; }
+
+    .room-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .timer-panel {
+      background: var(--black);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .timer-hero {
+      font-family: var(--font-dot);
+      font-size: 52px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .peers-strip {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .peers-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .peer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+    }
+
+    .peer-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .peer-status { color: var(--muted); }
+
+    .status-edit {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+    }
+
+    .line-input {
+      flex: 1;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: var(--ink);
+      outline: 0;
+    }
+    .line-input:focus { border-color: var(--black); background: var(--surface); }
+
+    .qa-panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .qa-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .qa-item {
+      border-top: 1px solid var(--rule);
+      padding: 12px 0;
+    }
+
+    .qa-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .qa-author { font-weight: 600; color: var(--ink); }
+    .qa-text { margin: 0; font-size: 14px; line-height: 1.45; }
+
+    .qa-reply {
+      margin: 8px 0 0 14px;
+      padding-left: 10px;
+      border-left: 2px solid var(--rule-strong);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ---------------- QUIZ ---------------- */
+    .quiz-card {
+      max-width: 640px;
+      margin: 12px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .quiz-prompt {
+      margin: 0 0 10px;
+      font-size: 17.5px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      padding: 13px 16px;
+      border: 1px solid var(--rule-strong);
+      background: var(--bg);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14.5px;
+      color: var(--ink);
+      transition: all 0.12s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface);
+      border-color: var(--black);
+    }
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct { border-color: var(--green); background: #EDF8F1; }
+    .opt-btn.correct .opt-key { background: var(--green); color: #FFF; border-color: var(--green); }
+
+    .opt-btn.wrong { border-color: var(--crimson); background: #FDF0F0; }
+    .opt-btn.wrong .opt-key { background: var(--crimson); color: #FFF; border-color: var(--crimson); }
+
+    .quiz-explain {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    /* ---------------- LAB ---------------- */
+    .lab-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .lab-bench {
+      margin: 18px 0 22px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .lab-toggle {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .lab-toggle button {
+      border: 0;
+      background: transparent;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .lab-toggle button.active {
+      background: var(--black);
+      color: #FFFFFF;
+    }
+
+    .lab-readout {
+      font-family: var(--font-dot);
+      font-size: 30px;
+      margin: 14px 0 4px;
+      color: var(--ink);
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--black);
+      cursor: pointer;
+    }
+
+    .check-row.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .topbar { padding: 0 16px; }
+      .nav-btn { padding: 6px 10px; font-size: 12.5px; }
+      .lobby-grid, .bench-grid, .lab-bench { grid-template-columns: 1fr; }
+      .timer-hero { font-size: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="active-dot" aria-hidden="true"></span>
+      <span>CHEM.04</span>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <button type="button" class="nav-btn" data-tab="search">Search</button>
+      <button type="button" class="nav-btn" data-tab="path">Learn</button>
+      <button type="button" class="nav-btn" data-tab="groups">Groups</button>
+      <button type="button" class="nav-btn" data-tab="quiz">Quiz</button>
+      <button type="button" class="nav-btn" data-tab="lab">Lab</button>
+    </nav>
+  </header>
+
+  <main id="app" class="stage"></main>
+
+  <script src="../shared-data.js"></script>
+  <script src="r2-kit.js"></script>
+  <script>
+    (function () {
+      var SHORT_TOPICS = {
+        'atomic-structure': 'Atomic Structure',
+        'chemical-bonding': 'Chemical Bonding',
+        'stoichiometry': 'Stoichiometry',
+        'gas-laws': 'Ideal Gases',
+        'acid-base': 'Acids & Titration',
+        'equilibrium': 'Equilibrium',
+        'thermochemistry': 'Thermochemistry',
+        'organic-foundations': 'Organic Groups'
+      };
+
+      var state = {
+        tab: ProtoKit.getInitialTab('search'),
+        query: '',
+        filter: 'all',
+        activeTopicId: null,
+        titrationVol: 25.0,
+        roomId: null,
+        timerSec: 50 * 60,
+        timerTotal: 50 * 60,
+        timerRunning: false,
+        timerHandle: null,
+        myStatus: 'Grinding Organic Chem',
+        qaByRoom: {},
+        quizIdx: 0,
+        quizChosen: null,
+        quizScore: 0,
+        quizDone: false,
+        labAcid: 'strong',
+        labChecked: {}
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function firstSentence(text) {
+        var s = String(text || '').trim();
+        var idx = s.indexOf('. ');
+        return idx === -1 ? s : s.slice(0, idx + 1);
+      }
+
+      function pip(mood, size) {
+        return ProtoKit.pipSvg({
+          size: size || 48,
+          accent: '#E52521',
+          ink: '#121212',
+          body: '#FFFFFF',
+          trim: '#737373',
+          mood: mood || 'idle'
+        });
+      }
+
+      function setTab(nextTab) {
+        state.tab = nextTab;
+        if (nextTab !== 'groups' && state.timerRunning) pauseTimer();
+        render();
+      }
+
+      function formatClock(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function pauseTimer() {
+        state.timerRunning = false;
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+      }
+
+      function startTimer() {
+        if (state.timerRunning) return;
+        state.timerRunning = true;
+        state.timerHandle = setInterval(function () {
+          if (state.timerSec > 0) {
+            state.timerSec -= 1;
+            var clk = document.getElementById('timerDigits');
+            if (clk) clk.textContent = formatClock(state.timerSec);
+          } else {
+            pauseTimer();
+            render();
+          }
+        }, 1000);
+        render();
+      }
+
+      function resetTimer(minutes) {
+        pauseTimer();
+        state.timerTotal = (minutes || 50) * 60;
+        state.timerSec = state.timerTotal;
+        render();
+      }
+
+      function renderSearch() {
+        var q = state.query.trim();
+        if (!q) {
+          return (
+            '<section class="search-hero">' +
+              '<div class="pip-slot">' + pip('idle', 50) + '</div>' +
+              '<h1 class="hero-title">Search anything in chemistry.</h1>' +
+              '<form id="searchForm" class="search-bar-black">' +
+                '<input id="searchInput" class="search-input-dark" type="text" placeholder="Ask or search..." autocomplete="off" />' +
+                '<button type="submit" class="btn-white">Go</button>' +
+              '</form>' +
+              '<div class="pill-row">' +
+                '<button type="button" class="min-pill" data-chip="Titration">Titration</button>' +
+                '<button type="button" class="min-pill" data-chip="Stoichiometry">Stoichiometry</button>' +
+                '<button type="button" class="min-pill" data-chip="Organic">Organic</button>' +
+                '<button type="button" class="min-pill" data-chip="Bonding">Bonding</button>' +
+              '</div>' +
+            '</section>'
+          );
+        }
+
+        var res = ProtoData.search(q);
+        var filtered = res.results.filter(function (item) {
+          return state.filter === 'all' || item.type === state.filter;
+        }).slice(0, 5);
+
+        var kHtml = '';
+        if (res.knowledge) {
+          kHtml = (
+            '<div class="knowledge-card">' +
+              '<div class="k-title">' + esc(res.knowledge.title) + '</div>' +
+              '<div class="k-formula">' + esc(res.knowledge.formula) + '</div>' +
+              '<p class="k-summary">' + esc(firstSentence(res.knowledge.summary)) + '</p>' +
+            '</div>'
+          );
+        }
+
+        var filters = ['all', 'notes', 'labs', 'quizzes', 'clips'].map(function (f) {
+          var label = f.charAt(0).toUpperCase() + f.slice(1);
+          return '<button type="button" class="filter-tab' + (state.filter === f ? ' active' : '') + '" data-filter="' + f + '">' + label + '</button>';
+        }).join('');
+
+        var rowsHtml = filtered.length ? filtered.map(function (item) {
+          return (
+            '<button type="button" class="result-row" data-result-type="' + esc(item.type) + '">' +
+              '<span class="result-title">' + esc(item.title) + '</span>' +
+              '<span class="result-tag">' + esc(item.type) + '</span>' +
+            '</button>'
+          );
+        }).join('') : '<div style="padding:18px;color:#6E6E6A;font-size:14px;">No matches found.</div>';
+
+        return (
+          '<section class="search-hero queried">' +
+            '<form id="searchForm" class="search-bar-black">' +
+              '<input id="searchInput" class="search-input-dark" type="text" value="' + esc(state.query) + '" placeholder="Ask or search..." autocomplete="off" />' +
+              '<button type="button" id="clearSearchBtn" class="btn-dark-ghost">Clear</button>' +
+              '<button type="submit" class="btn-white">Go</button>' +
+            '</form>' +
+            '<div class="results-wrap">' +
+              kHtml +
+              '<div class="filter-tabs">' + filters + '</div>' +
+              '<div class="result-list">' + rowsHtml + '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderPath() {
+        if (state.activeTopicId) {
+          var topic = ProtoData.TOPICS.find(function (t) { return t.id === state.activeTopicId; }) || ProtoData.TOPICS[4];
+          var tit = ProtoData.calcTitrationPH(state.titrationVol);
+          var liquidY = 98 - Math.round((state.titrationVol / 50) * 32);
+
+          return (
+            '<section class="bench-card">' +
+              '<div class="section-head" style="margin-bottom:10px;">' +
+                '<button type="button" id="backTopicsBtn" class="btn-outline">&#8592; Topics</button>' +
+                '<span class="status-tag">' + esc(topic.num + ' · ' + (SHORT_TOPICS[topic.id] || topic.title)) + '</span>' +
+              '</div>' +
+              '<div class="k-formula" style="margin:14px 0 0;">' + esc(topic.formula) + '</div>' +
+              '<div class="bench-grid">' +
+                '<div class="flask-box">' +
+                  '<svg width="160" height="164" viewBox="0 0 160 164" aria-label="Titration flask">' +
+                    '<rect x="74" y="4" width="12" height="30" rx="2" fill="#FFFFFF" stroke="#121212" stroke-width="2"/>' +
+                    '<line x1="80" y1="34" x2="80" y2="52" stroke="#121212" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+                    '<path d="M64 46 L64 70 L32 134 C29 140 33 148 40 148 L120 148 C127 148 131 140 128 134 L96 70 L96 46 Z" fill="#FFFFFF" stroke="#121212" stroke-width="2.4"/>' +
+                    '<clipPath id="flaskClipF04"><path d="M65 48 L65 70 L34 134 C31 139 34 146 40 146 L120 146 C126 146 129 139 126 134 L95 70 L95 48 Z"/></clipPath>' +
+                    '<rect id="flaskLiquid" x="26" y="' + liquidY + '" width="108" height="90" fill="' + tit.colorHex + '" clip-path="url(#flaskClipF04)"/>' +
+                    '<path d="M60 46 L100 46" stroke="#121212" stroke-width="3" stroke-linecap="round"/>' +
+                  '</svg>' +
+                  '<div id="titIndicator" class="stage-pill">' + esc(tit.indicator) + '</div>' +
+                '</div>' +
+                '<div style="display:flex;flex-direction:column;align-items:center;">' +
+                  '<div class="readout-slab">' +
+                    '<div id="phHero" class="hero-dot-readout">pH ' + esc(tit.ph) + '</div>' +
+                    '<div id="phSub" class="readout-sub">' + tit.vol.toFixed(1) + ' mL NaOH added</div>' +
+                  '</div>' +
+                  '<div class="slider-wrap">' +
+                    '<div class="slider-label"><span>0.0 mL</span><span>25.0 mL eq.</span><span>50.0 mL</span></div>' +
+                    '<input id="titrationSlider" class="nothing-range" type="range" min="0" max="50" step="0.5" value="' + state.titrationVol + '" />' +
+                  '</div>' +
+                  '<div id="titStage" class="stage-pill">' + esc(tit.stage) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</section>'
+          );
+        }
+
+        var rows = ProtoData.TOPICS.map(function (t) {
+          var dotCls = t.status === 'done' ? 'done' : (t.status === 'active' ? 'active' : '');
+          var isPrimary = t.id === 'acid-base';
+          return (
+            '<div class="topic-row' + (isPrimary ? ' is-active' : '') + '">' +
+              '<span class="topic-num">' + esc(t.num) + '</span>' +
+              '<span class="topic-name">' + esc(SHORT_TOPICS[t.id] || t.title) + '</span>' +
+              (isPrimary ? '<div style="display:flex;align-items:center;">' + pip('idle', 36) + '</div>' : '') +
+              '<div class="topic-prog">' +
+                '<span class="prog-dot ' + dotCls + '"></span>' +
+                '<div class="prog-track"><div class="prog-fill" style="width:' + t.progress + '%;"></div></div>' +
+              '</div>' +
+              '<button type="button" class="btn-outline" data-open-topic="' + esc(t.id) + '">Open</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<section class="path-wrap">' +
+            '<div class="section-head">' +
+              '<h1 class="section-title">Curriculum Path</h1>' +
+            '</div>' +
+            '<div class="topic-list">' + rows + '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderGroups() {
+        if (!state.roomId) {
+          var cards = ProtoData.STUDY_GROUPS.map(function (g) {
+            var tags = g.members.slice(0, 2).map(function (m) {
+              return '<span class="status-tag">' + esc(m.status) + '</span>';
+            }).join('');
+            return (
+              '<article class="group-card">' +
+                '<div class="group-top">' +
+                  '<h2 class="group-name">' + esc(g.name) + '</h2>' +
+                  '<span class="live-badge"><span class="live-dot"></span>' + g.online + ' live</span>' +
+                '</div>' +
+                '<div class="tag-pair">' + tags + '</div>' +
+                '<div style="margin-top:auto;">' +
+                  '<button type="button" class="btn-black" data-join-room="' + esc(g.id) + '">Join</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+          return '<section class="lobby-grid">' + cards + '</section>';
+        }
+
+        var room = ProtoData.STUDY_GROUPS.find(function (g) { return g.id === state.roomId; }) || ProtoData.STUDY_GROUPS[0];
+        var qaList = state.qaByRoom[room.id] || room.qa;
+
+        var peers = '<span class="peer-pill"><span class="peer-dot" style="background:#E52521;"></span><strong>You</strong><span class="peer-status">' + esc(state.myStatus) + '</span></span>' +
+          room.members.map(function (m) {
+            return '<span class="peer-pill"><span class="peer-dot" style="background:' + esc(m.color) + ';"></span><span>' + esc(m.name) + '</span><span class="peer-status">' + esc(m.status) + '</span></span>';
+          }).join('');
+
+        var qaHtml = qaList.map(function (item) {
+          var replies = (item.replies || []).map(function (r) {
+            return '<div class="qa-reply"><strong>' + esc(r.author) + ':</strong> ' + esc(r.text) + '</div>';
+          }).join('');
+          return (
+            '<div class="qa-item">' +
+              '<div class="qa-meta"><span class="qa-author">' + esc(item.author) + '</span><span>' + esc(item.tag) + '</span><span>' + esc(item.time) + '</span></div>' +
+              '<p class="qa-text">' + esc(item.text) + '</p>' +
+              replies +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<section class="room-wrap">' +
+            '<div class="room-bar">' +
+              '<button type="button" id="leaveRoomBtn" class="btn-outline">&#8592; Rooms</button>' +
+              '<span style="font-weight:600;font-size:15.5px;">' + esc(room.name) + '</span>' +
+              '<span class="live-badge"><span class="live-dot"></span>' + (room.online + 1) + ' live</span>' +
+            '</div>' +
+            '<div class="timer-panel">' +
+              '<div class="timer-hero">' +
+                '<span class="active-dot" style="opacity:' + (state.timerRunning ? '1' : '0.35') + ';"></span>' +
+                '<span id="timerDigits">' + formatClock(state.timerSec) + '</span>' +
+              '</div>' +
+              '<div class="timer-controls">' +
+                (state.timerRunning
+                  ? '<button type="button" id="pauseTimerBtn" class="btn-white">Pause</button>'
+                  : '<button type="button" id="startTimerBtn" class="btn-white">Start</button>') +
+                '<button type="button" id="resetTimerBtn" class="btn-dark-ghost">Reset</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="peers-strip">' +
+              '<div class="peers-row">' + peers + '</div>' +
+              '<form id="statusForm" class="status-edit">' +
+                '<input id="statusInput" class="line-input" type="text" value="' + esc(state.myStatus) + '" placeholder="Your status tag..." maxlength="40" />' +
+                '<button type="submit" class="btn-outline">Set Tag</button>' +
+              '</form>' +
+            '</div>' +
+            '<div class="qa-panel">' +
+              '<form id="qaForm" class="qa-form">' +
+                '<input id="qaInput" class="line-input" type="text" placeholder="Ask a concise question..." />' +
+                '<button type="submit" class="btn-black">Post</button>' +
+              '</form>' +
+              qaHtml +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderQuiz() {
+        var qs = ProtoData.QUIZ_QUESTIONS;
+        if (state.quizDone) {
+          return (
+            '<section class="quiz-card" style="text-align:center;">' +
+              '<div class="pip-slot">' + pip('cheer', 56) + '</div>' +
+              '<h2 class="section-title" style="margin-bottom:8px;">Drill Complete</h2>' +
+              '<p style="font-size:20px;font-weight:600;margin:0 0 20px;">Score: ' + state.quizScore + ' / ' + qs.length + '</p>' +
+              '<button type="button" id="restartQuizBtn" class="btn-black">Restart Drill</button>' +
+            '</section>'
+          );
+        }
+
+        var q = qs[state.quizIdx];
+        var letters = ['A', 'B', 'C', 'D'];
+        var answered = state.quizChosen !== null;
+        var isRight = answered && state.quizChosen === q.correct;
+
+        var opts = q.options.map(function (opt, idx) {
+          var cls = 'opt-btn';
+          if (answered) {
+            if (idx === q.correct) cls += ' correct';
+            else if (idx === state.quizChosen) cls += ' wrong';
+          }
+          return (
+            '<button type="button" class="' + cls + '" data-opt="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
+              '<span class="opt-key">' + letters[idx] + '</span>' +
+              '<span>' + esc(opt) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        return (
+          '<section class="quiz-card">' +
+            '<div class="quiz-meta">' +
+              '<span>' + (state.quizIdx + 1) + ' / ' + qs.length + ' · ' + esc(q.topic) + '</span>' +
+              '<div style="display:flex;align-items:center;gap:10px;">' +
+                '<span>Score ' + state.quizScore + '/' + qs.length + '</span>' +
+                pip(isRight ? 'cheer' : 'idle', 36) +
+              '</div>' +
+            '</div>' +
+            '<p class="quiz-prompt">' + esc(q.prompt) + '</p>' +
+            '<div class="quiz-options">' + opts + '</div>' +
+            (answered
+              ? '<div class="quiz-explain">' + esc(firstSentence(q.explain)) + '</div>' +
+                '<div style="margin-top:16px;display:flex;justify-content:flex-end;">' +
+                  '<button type="button" id="nextQuizBtn" class="btn-black">' + (state.quizIdx + 1 < qs.length ? 'Next' : 'Finish') + '</button>' +
+                '</div>'
+              : '') +
+          '</section>'
+        );
+      }
+
+      function renderLab() {
+        var sim = ProtoData.LAB_SIM;
+        var isStrong = state.labAcid === 'strong';
+        var phText = isStrong ? 'pH 2.00' : 'pH 3.38';
+        var bulbFill = isStrong ? '#E52521' : '#DFDFDA';
+        var bulbLabel = isStrong ? 'Bright (100% ionized)' : 'Dim (partial ionization)';
+
+        var checks = sim.checklist.map(function (c) {
+          var checked = !!state.labChecked[c.id];
+          return (
+            '<label class="check-row' + (checked ? ' done' : '') + '">' +
+              '<input type="checkbox" data-lab-check="' + esc(c.id) + '"' + (checked ? ' checked' : '') + ' />' +
+              '<span>' + esc(c.text) + '</span>' +
+            '</label>'
+          );
+        }).join('');
+
+        return (
+          '<section class="lab-card">' +
+            '<div class="section-head" style="margin-bottom:8px;">' +
+              '<h1 class="section-title">' + esc(sim.title) + '</h1>' +
+              '<a href="' + esc(sim.url) + '" target="_blank" rel="noopener" class="btn-outline" style="text-decoration:none;">Open PhET</a>' +
+            '</div>' +
+            '<div class="lab-bench">' +
+              '<div>' +
+                '<div class="lab-toggle">' +
+                  '<button type="button" data-acid="strong" class="' + (isStrong ? 'active' : '') + '">Strong Acid (0.010 M)</button>' +
+                  '<button type="button" data-acid="weak" class="' + (!isStrong ? 'active' : '') + '">Weak Acid (0.010 M)</button>' +
+                '</div>' +
+                '<div class="lab-readout">' + phText + '</div>' +
+                '<div style="font-size:13px;color:var(--muted);">Conductivity: ' + bulbLabel + '</div>' +
+              '</div>' +
+              '<svg width="120" height="110" viewBox="0 0 120 110" aria-label="Conductivity bench">' +
+                '<rect x="24" y="42" width="72" height="56" rx="8" fill="#FFFFFF" stroke="#121212" stroke-width="2"/>' +
+                '<rect x="26" y="64" width="68" height="32" rx="6" fill="' + (isStrong ? '#FCE4E4' : '#ECECE8') + '"/>' +
+                '<line x1="46" y1="22" x2="46" y2="82" stroke="#121212" stroke-width="2.5"/>' +
+                '<line x1="74" y1="22" x2="74" y2="82" stroke="#121212" stroke-width="2.5"/>' +
+                '<circle cx="60" cy="20" r="11" fill="' + bulbFill + '" stroke="#121212" stroke-width="2"/>' +
+              '</svg>' +
+            '</div>' +
+            '<div class="check-list">' + checks + '</div>' +
+          '</section>'
+        );
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === state.tab);
+          btn.onclick = function () { setTab(btn.getAttribute('data-tab')); };
+        });
+
+        var sForm = document.getElementById('searchForm');
+        if (sForm) {
+          sForm.onsubmit = function (e) {
+            e.preventDefault();
+            var inp = document.getElementById('searchInput');
+            state.query = inp ? inp.value.trim() : '';
+            state.filter = 'all';
+            render();
+          };
+        }
+
+        var clearBtn = document.getElementById('clearSearchBtn');
+        if (clearBtn) {
+          clearBtn.onclick = function () {
+            state.query = '';
+            state.filter = 'all';
+            render();
+          };
+        }
+
+        document.querySelectorAll('[data-chip]').forEach(function (btn) {
+          btn.onclick = function () {
+            state.query = btn.getAttribute('data-chip');
+            state.filter = 'all';
+            render();
+          };
+        });
+
+        document.querySelectorAll('[data-filter]').forEach(function (btn) {
+          btn.onclick = function () {
+            state.filter = btn.getAttribute('data-filter');
+            render();
+          };
+        });
+
+        document.querySelectorAll('[data-result-type]').forEach(function (btn) {
+          btn.onclick = function () {
+            var t = btn.getAttribute('data-result-type');
+            if (t === 'labs') setTab('lab');
+            else if (t === 'quizzes') setTab('quiz');
+            else setTab('path');
+          };
+        });
+
+        document.querySelectorAll('[data-open-topic]').forEach(function (btn) {
+          btn.onclick = function () {
+            state.activeTopicId = btn.getAttribute('data-open-topic');
+            render();
+          };
+        });
+
+        var backBtn = document.getElementById('backTopicsBtn');
+        if (backBtn) {
+          backBtn.onclick = function () {
+            state.activeTopicId = null;
+            render();
+          };
+        }
+
+        var slider = document.getElementById('titrationSlider');
+        if (slider) {
+          slider.oninput = function () {
+            state.titrationVol = parseFloat(slider.value);
+            var tit = ProtoData.calcTitrationPH(state.titrationVol);
+            var liquidY = 98 - Math.round((state.titrationVol / 50) * 32);
+            var liq = document.getElementById('flaskLiquid');
+            var hero = document.getElementById('phHero');
+            var sub = document.getElementById('phSub');
+            var ind = document.getElementById('titIndicator');
+            var stg = document.getElementById('titStage');
+            if (liq) {
+              liq.setAttribute('y', String(liquidY));
+              liq.setAttribute('fill', tit.colorHex);
+            }
+            if (hero) hero.textContent = 'pH ' + tit.ph;
+            if (sub) sub.textContent = tit.vol.toFixed(1) + ' mL NaOH added';
+            if (ind) ind.textContent = tit.indicator;
+            if (stg) stg.textContent = tit.stage;
+          };
+        }
+
+        document.querySelectorAll('[data-join-room]').forEach(function (btn) {
+          btn.onclick = function () {
+            var id = btn.getAttribute('data-join-room');
+            var g = ProtoData.STUDY_GROUPS.find(function (x) { return x.id === id; });
+            state.roomId = id;
+            resetTimer(g ? g.cycleFocus : 50);
+          };
+        });
+
+        var leaveBtn = document.getElementById('leaveRoomBtn');
+        if (leaveBtn) {
+          leaveBtn.onclick = function () {
+            pauseTimer();
+            state.roomId = null;
+            render();
+          };
+        }
+
+        var startBtn = document.getElementById('startTimerBtn');
+        if (startBtn) startBtn.onclick = startTimer;
+        var pauseBtn = document.getElementById('pauseTimerBtn');
+        if (pauseBtn) pauseBtn.onclick = function () { pauseTimer(); render(); };
+        var resetBtn = document.getElementById('resetTimerBtn');
+        if (resetBtn) {
+          resetBtn.onclick = function () {
+            var g = ProtoData.STUDY_GROUPS.find(function (x) { return x.id === state.roomId; });
+            resetTimer(g ? g.cycleFocus : 50);
+          };
+        }
+
+        var stForm = document.getElementById('statusForm');
+        if (stForm) {
+          stForm.onsubmit = function (e) {
+            e.preventDefault();
+            var val = document.getElementById('statusInput').value.trim();
+            if (val) state.myStatus = val;
+            render();
+          };
+        }
+
+        var qaForm = document.getElementById('qaForm');
+        if (qaForm) {
+          qaForm.onsubmit = function (e) {
+            e.preventDefault();
+            var inp = document.getElementById('qaInput');
+            var text = inp.value.trim();
+            if (!text || !state.roomId) return;
+            var room = ProtoData.STUDY_GROUPS.find(function (x) { return x.id === state.roomId; });
+            if (!state.qaByRoom[state.roomId]) {
+              state.qaByRoom[state.roomId] = room ? room.qa.slice() : [];
+            }
+            state.qaByRoom[state.roomId].unshift({
+              id: 'u-' + Date.now(),
+              author: 'You',
+              tag: state.myStatus,
+              time: 'Just now',
+              text: text,
+              replies: []
+            });
+            render();
+          };
+        }
+
+        document.querySelectorAll('[data-opt]').forEach(function (btn) {
+          btn.onclick = function () {
+            if (state.quizChosen !== null) return;
+            var idx = parseInt(btn.getAttribute('data-opt'), 10);
+            state.quizChosen = idx;
+            if (idx === ProtoData.QUIZ_QUESTIONS[state.quizIdx].correct) state.quizScore += 1;
+            render();
+          };
+        });
+
+        var nextQ = document.getElementById('nextQuizBtn');
+        if (nextQ) {
+          nextQ.onclick = function () {
+            if (state.quizIdx + 1 < ProtoData.QUIZ_QUESTIONS.length) {
+              state.quizIdx += 1;
+              state.quizChosen = null;
+            } else {
+              state.quizDone = true;
+            }
+            render();
+          };
+        }
+
+        var restartQ = document.getElementById('restartQuizBtn');
+        if (restartQ) {
+          restartQ.onclick = function () {
+            state.quizIdx = 0;
+            state.quizChosen = null;
+            state.quizScore = 0;
+            state.quizDone = false;
+            render();
+          };
+        }
+
+        document.querySelectorAll('[data-acid]').forEach(function (btn) {
+          btn.onclick = function () {
+            state.labAcid = btn.getAttribute('data-acid');
+            render();
+          };
+        });
+
+        document.querySelectorAll('[data-lab-check]').forEach(function (box) {
+          box.onchange = function () {
+            state.labChecked[box.getAttribute('data-lab-check')] = box.checked;
+            render();
+          };
+        });
+      }
+
+      function render() {
+        var app = document.getElementById('app');
+        if (state.tab === 'search') app.innerHTML = renderSearch();
+        else if (state.tab === 'path') app.innerHTML = renderPath();
+        else if (state.tab === 'groups') app.innerHTML = renderGroups();
+        else if (state.tab === 'quiz') app.innerHTML = renderQuiz();
+        else if (state.tab === 'lab') app.innerHTML = renderLab();
+        bindEvents();
+      }
+
+      render();
+      R2Kit.mountBar('F04');
+    })();
+  </script>
+</body>
+</html>

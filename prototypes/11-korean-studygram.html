@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Learning Labs — Korean Mildliner Studygram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface-soft: #F7F8FA;
+      --surface-hover: #F1F3F7;
+      --ink: #242933;
+      --ink-muted: #687385;
+      --ink-light: #949FB0;
+      --line: #E8ECF2;
+      --line-strong: #D5DCE6;
+
+      /* Zebra Mildliner Pastel Palette */
+      --ml-butter: #FFF0A8;
+      --ml-mint: #C6F1E2;
+      --ml-peach: #FFD8C8;
+      --ml-sky: #D6EBFF;
+      --ml-lavender: #EAE0FF;
+
+      --accent-mint: #2D937B;
+      --accent-sky: #3478C6;
+      --accent-peach: #C86042;
+      --accent-amber: #B37E14;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Ultra-airy canvas with subtle faint notebook dot grid in background */
+    body {
+      background-image: radial-gradient(#E5E9F0 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-color: #FFFFFF;
+      padding-bottom: 96px;
+    }
+
+    .study-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 28px 60px;
+      background: rgba(255, 255, 255, 0.92);
+      min-height: 100vh;
+    }
+
+    /* Mildliner Chisel-Tip Marker Utility */
+    .mildliner {
+      display: inline;
+      padding: 0 6px 1px;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .ml-butter {
+      background: linear-gradient(180deg, transparent 42%, var(--ml-butter) 42%, var(--ml-butter) 94%, transparent 94%);
+    }
+    .ml-mint {
+      background: linear-gradient(180deg, transparent 42%, var(--ml-mint) 42%, var(--ml-mint) 94%, transparent 94%);
+    }
+    .ml-peach {
+      background: linear-gradient(180deg, transparent 42%, var(--ml-peach) 42%, var(--ml-peach) 94%, transparent 94%);
+    }
+    .ml-sky {
+      background: linear-gradient(180deg, transparent 42%, var(--ml-sky) 42%, var(--ml-sky) 94%, transparent 94%);
+    }
+
+    /* Top Studygram Header */
+    .study-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .date-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .date-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .study-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .study-pill.mint { background: #F1FBF7; border-color: #B7E8D8; color: #1E6B58; }
+    .study-pill.butter { background: #FFFBEB; border-color: #F6E28D; color: #8A610C; }
+    .study-pill.sky { background: #F0F7FF; border-color: #C4DFFB; color: #245B9E; }
+
+    /* Calm Horizontal Navigation */
+    .hub-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 0 28px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hub-nav::-webkit-scrollbar { display: none; }
+
+    .hub-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .hub-tab:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .hub-tab.active {
+      color: var(--ink);
+      background: var(--bg);
+      border-color: var(--line-strong);
+      font-weight: 700;
+    }
+
+    .hub-tab.active .tab-label {
+      background: linear-gradient(180deg, transparent 46%, var(--tab-hl, var(--ml-butter)) 46%, var(--tab-hl, var(--ml-butter)) 96%, transparent 96%);
+      padding: 0 3px;
+    }
+
+    .hub-tab[data-tab="search"].active { --tab-hl: var(--ml-sky); }
+    .hub-tab[data-tab="path"].active { --tab-hl: var(--ml-mint); }
+    .hub-tab[data-tab="groups"].active { --tab-hl: var(--ml-peach); }
+    .hub-tab[data-tab="quiz"].active { --tab-hl: var(--ml-butter); }
+    .hub-tab[data-tab="lab"].active { --tab-hl: var(--ml-lavender); }
+
+    .hub-panel {
+      display: none;
+      animation: gentleFade 0.2s ease;
+    }
+    .hub-panel.active {
+      display: block;
+    }
+
+    @keyframes gentleFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+
+    /* ============ HUB 1: SEARCH ENGINE ============ */
+    .search-hero {
+      max-width: 720px;
+      margin: 12px auto 32px;
+      text-align: center;
+    }
+
+    .search-hero h2 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .search-hero p {
+      margin: 0 0 24px;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-pill);
+      padding: 6px 8px 6px 18px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-box-wrap:focus-within {
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 0 4px rgba(214, 235, 255, 0.55);
+    }
+
+    .search-icon {
+      color: var(--ink-light);
+      flex-shrink: 0;
+      margin-right: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 15.5px;
+      font-weight: 500;
+      padding: 8px 4px;
+      min-width: 0;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-light);
+    }
+
+    .search-clear {
+      border: 0;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .search-clear:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      border-radius: var(--radius-pill);
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--ml-butter);
+      border-color: #EAD87E;
+      color: var(--ink);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-muted);
+      border-radius: var(--radius-pill);
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--ml-sky);
+      border-color: #B4D7FA;
+      color: var(--ink);
+    }
+
+    .result-count {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .knowledge-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-left: 5px solid #8CDAC0;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .knowledge-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--ml-mint);
+      color: #1D6452;
+      margin-bottom: 8px;
+    }
+
+    .knowledge-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .formula-box {
+      display: inline-block;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .knowledge-card p {
+      margin: 0 0 14px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .soft-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .soft-link-btn:hover {
+      background: var(--ml-butter);
+      border-color: #E8D474;
+    }
+
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .result-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .result-item:hover {
+      border-color: var(--line-strong);
+      background: #FCFDFE;
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .type-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      color: var(--ink);
+    }
+    .type-notes { background: var(--ml-sky); }
+    .type-labs { background: var(--ml-mint); }
+    .type-quizzes { background: var(--ml-butter); }
+    .type-clips { background: var(--ml-peach); }
+
+    .result-sub {
+      font-size: 12px;
+      color: var(--ink-light);
+      font-weight: 600;
+    }
+
+    .result-title {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .result-snippet {
+      margin: 0 0 10px;
+      font-size: 13.8px;
+      color: var(--ink-muted);
+    }
+
+    .result-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* ============ HUB 2: LEARNING PATH & TITRATION ============ */
+    .path-top-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .pip-study-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+
+    .pip-avatar-box {
+      flex-shrink: 0;
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pip-note h4 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .pip-note p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .goal-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .goal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #9EE6CD, #44B497);
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    .path-workspace {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .skill-trail {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-left: 18px;
+      border-left: 2px dashed var(--line-strong);
+    }
+
+    .skill-node {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .skill-node:hover {
+      border-color: var(--line-strong);
+      transform: translateX(3px);
+    }
+
+    .skill-node.selected {
+      border-color: #7CCFB8;
+      background: #FAFDFC;
+    }
+
+    .skill-node::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2.5px solid var(--line-strong);
+    }
+
+    .skill-node.done::before {
+      background: #44B497;
+      border-color: #44B497;
+    }
+
+    .skill-node.active::before {
+      background: var(--ml-butter);
+      border-color: #D99B16;
+    }
+
+    .node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .node-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .node-status-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .st-done { background: var(--ml-mint); color: #195E4D; }
+    .st-active { background: var(--ml-butter); color: #7C5808; }
+    .st-locked { background: var(--surface-soft); color: var(--ink-light); }
+
+    .node-title {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .node-summary {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .node-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Titration Lab Card */
+    .titration-panel {
+      position: sticky;
+      top: 20px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .titration-panel h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .titration-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .flask-stage {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .flask-swatch {
+      width: 68px;
+      height: 82px;
+      border-radius: 12px 12px 24px 24px;
+      border: 2px solid var(--ink);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+
+    .flask-liquid {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      transition: height 0.2s ease, background-color 0.25s ease;
+    }
+
+    .ph-readout-num {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .ph-stage-label {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .indicator-pill {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .slider-wrap {
+      margin-bottom: 14px;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"].mild-slider {
+      width: 100%;
+      accent-color: #2D937B;
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* ============ HUB 3: STUDY GROUPS (CO-WORKING) ============ */
+    .room-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .room-pill.active {
+      background: var(--ml-peach);
+      border-color: #F4B9A1;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2EB88A;
+      box-shadow: 0 0 0 3px rgba(46, 184, 138, 0.2);
+      flex-shrink: 0;
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .study-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .study-card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-bottom: 8px;
+    }
+
+    .status-editor-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .soft-input {
+      flex: 1;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      outline: none;
+      min-width: 0;
+    }
+    .soft-input:focus {
+      border-color: var(--accent-mint);
+      box-shadow: 0 0 0 3px rgba(198, 241, 226, 0.6);
+    }
+
+    .soft-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .soft-btn:hover { background: var(--surface-hover); }
+    .soft-btn.primary {
+      background: var(--ml-mint);
+      border-color: #96DEC6;
+      color: #165545;
+    }
+    .soft-btn.primary:hover {
+      background: #B4EBD8;
+    }
+
+    .pomo-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 10px 0 14px;
+    }
+
+    .pomo-time {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .pomo-mode {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--ml-butter);
+      color: #7D590A;
+    }
+
+    .pomo-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .roster-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .roster-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .roster-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .qa-compose {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qa-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--bg);
+    }
+
+    .qa-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .qa-author {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .qa-tag-pill {
+      padding: 1px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--ml-sky);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .qa-time {
+      color: var(--ink-light);
+      margin-left: auto;
+    }
+
+    .qa-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .qa-replies {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .qa-reply {
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding-left: 10px;
+      border-left: 3px solid var(--ml-mint);
+    }
+
+    /* ============ HUB 4: QUIZ ============ */
+    .quiz-shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .quiz-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .q-dot {
+      width: 28px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+    .q-dot.done { background: var(--ml-mint); border-color: #91DBC2; }
+    .q-dot.current { background: var(--ml-butter); border-color: #E7CE6B; }
+
+    .quiz-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+    }
+
+    .quiz-prompt {
+      margin: 10px 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .options-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .option-btn.correct {
+      background: #EFFBF6;
+      border-color: #68C8AC;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: #FFF3EF;
+      border-color: #EFAA96;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .explain-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border-left: 4px solid #68C8AC;
+      font-size: 13.8px;
+    }
+
+    .quiz-footer {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ============ HUB 5: VIRTUAL LAB ============ */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .lab-frame-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .lab-frame-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .lab-preview-stage {
+      padding: 24px;
+      background: #FCFDFE;
+    }
+
+    .lab-bench-svg-wrap {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .lab-toggle-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .checklist-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .step-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .step-pill.checked {
+      background: #F4FCF9;
+      border-color: #9EE2CC;
+    }
+
+    .step-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: var(--bg);
+    }
+
+    .step-pill.checked .step-box {
+      background: #3AA68D;
+      border-color: #3AA68D;
+      color: #FFFFFF;
+    }
+
+    .step-text {
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .step-pill.checked .step-text {
+      background: linear-gradient(180deg, transparent 52%, var(--ml-mint) 52%, var(--ml-mint) 92%, transparent 92%);
+    }
+
+    @media (max-width: 820px) {
+      .study-shell { padding: 24px 16px 50px; }
+      .path-top-grid, .path-workspace, .groups-grid, .lab-grid {
+        grid-template-columns: 1fr;
+      }
+      .titration-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="study-shell">
+    <!-- Top Studygram Header -->
+    <header class="study-header">
+      <div class="brand-block">
+        <div class="date-stamp">
+          <span class="date-dot"></span>
+          <span>Study Log · Chem 101 Notebook</span>
+        </div>
+        <h1 class="brand-title">
+          <span class="mildliner ml-butter">The Learning Labs</span>
+        </h1>
+      </div>
+      <div class="header-meta">
+        <span class="study-pill mint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          7-Day Streak
+        </span>
+        <span class="study-pill butter" id="headerXpPill">790 XP</span>
+        <span class="study-pill sky" id="headerStatusPill">Grinding Organic Chem</span>
+      </div>
+    </header>
+
+    <!-- Mildliner Tab Strip -->
+    <nav class="hub-nav" aria-label="Study hubs">
+      <button type="button" class="hub-tab active" data-tab="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="tab-label">Search</span>
+      </button>
+      <button type="button" class="hub-tab" data-tab="path">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="tab-label">Learning Path</span>
+      </button>
+      <button type="button" class="hub-tab" data-tab="groups">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="tab-label">Study Groups</span>
+      </button>
+      <button type="button" class="hub-tab" data-tab="quiz">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span class="tab-label">Quiz Drill</span>
+      </button>
+      <button type="button" class="hub-tab" data-tab="lab">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+        <span class="tab-label">Virtual Lab</span>
+      </button>
+    </nav>
+
+    <!-- ================= HUB 1: SEARCH ENGINE ================= -->
+    <section id="panel-search" class="hub-panel active">
+      <div class="search-hero">
+        <h2>Find any <span class="mildliner ml-sky">chemistry note</span>, lab or drill</h2>
+        <p>Instant search across unit monographs, PhET benches, curated lab clips, and adaptive quizzes.</p>
+        <div class="search-box-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="Try: titration, stoichiometry, organic, bonding, equilibrium..." autocomplete="off" />
+          <button type="button" id="searchClearBtn" class="search-clear" style="display:none;">Clear</button>
+        </div>
+        <div class="quick-chips" id="quickChips">
+          <button type="button" class="chip-btn" data-q="titration">titration</button>
+          <button type="button" class="chip-btn" data-q="stoichiometry">stoichiometry</button>
+          <button type="button" class="chip-btn" data-q="organic">organic</button>
+          <button type="button" class="chip-btn" data-q="bonding">bonding</button>
+          <button type="button" class="chip-btn" data-q="equilibrium">equilibrium</button>
+        </div>
+      </div>
+
+      <div id="knowledgeSlot"></div>
+
+      <div class="filter-row">
+        <div class="filter-pills" id="searchFilters">
+          <button type="button" class="filter-pill active" data-type="all">All</button>
+          <button type="button" class="filter-pill" data-type="notes">Notes</button>
+          <button type="button" class="filter-pill" data-type="labs">Virtual Labs</button>
+          <button type="button" class="filter-pill" data-type="quizzes">Quizzes</button>
+          <button type="button" class="filter-pill" data-type="clips">Lab Clips</button>
+        </div>
+        <div class="result-count" id="searchCount">11 resources</div>
+      </div>
+
+      <div class="results-list" id="searchResults"></div>
+    </section>
+
+    <!-- ================= HUB 2: LEARNING PATH ================= -->
+    <section id="panel-path" class="hub-panel">
+      <div class="section-head">
+        <div class="section-kicker">Classroom Roadmap</div>
+        <h2 class="section-title"><span class="mildliner ml-mint">Chemistry Skill Checklist</span></h2>
+        <p class="section-sub">Work gently through each unit node and test neutralization curves live on the right.</p>
+      </div>
+
+      <div class="path-top-grid">
+        <div class="pip-study-card">
+          <div class="pip-avatar-box" id="pathPipBox"></div>
+          <div class="pip-note">
+            <h4>Pip's Study Margin</h4>
+            <p id="pathPipQuote">Unit 05 Titration is highlighted for today. Drag the NaOH slider to watch the endpoint turn faint pink at 25.0 mL.</p>
+          </div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-row">
+            <span>Course Mastery</span>
+            <span id="masteryPctText">4.9 / 8 Units</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:62%;"></div>
+          </div>
+          <div style="font-size:12.5px; color:var(--ink-muted);">Next milestone: Complete Acid-Base Titration (+50 XP)</div>
+        </div>
+      </div>
+
+      <div class="path-workspace">
+        <div class="skill-trail" id="skillTrail"></div>
+
+        <aside class="titration-panel">
+          <div class="section-kicker">Interactive Margin Lab</div>
+          <h3><span class="mildliner ml-peach">Acid-Base Titration</span></h3>
+          <p class="titration-sub">25.0 mL of 0.10 M HCl + 0.10 M NaOH titrant</p>
+
+          <div class="flask-stage">
+            <div class="flask-swatch">
+              <div class="flask-liquid" id="titrationLiquid" style="height: 55%; background: #E8F4FA;"></div>
+            </div>
+            <div>
+              <div class="ph-readout-num">pH <span id="titrationPhVal">1.00</span></div>
+              <div class="ph-stage-label" id="titrationStage">Acidic (excess H+)</div>
+              <span class="indicator-pill" id="titrationIndicator">Colorless</span>
+            </div>
+          </div>
+
+          <div class="slider-wrap">
+            <div class="slider-label-row">
+              <span>NaOH Added</span>
+              <span><span id="titrationVolVal">0.0</span> mL</span>
+            </div>
+            <input type="range" id="titrationSlider" class="mild-slider" min="0" max="50" step="0.5" value="0" />
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="chip-btn titration-preset" data-vol="0">0 mL</button>
+            <button type="button" class="chip-btn titration-preset" data-vol="12.5">12.5 mL</button>
+            <button type="button" class="chip-btn titration-preset" data-vol="25">25.0 mL (Eq)</button>
+            <button type="button" class="chip-btn titration-preset" data-vol="35">35.0 mL</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= HUB 3: VIRTUAL STUDY GROUPS ================= -->
+    <section id="panel-groups" class="hub-panel">
+      <div class="section-head">
+        <div class="section-kicker">Zero-Video Co-Working</div>
+        <h2 class="section-title"><span class="mildliner ml-peach">Study Check-In Rooms</span></h2>
+        <p class="section-sub">Quiet accountability with shared Pomodoro sprints, live status pills, and calm text Q&amp;A.</p>
+      </div>
+
+      <div class="room-tabs" id="roomTabs"></div>
+
+      <div class="groups-grid">
+        <div>
+          <div class="study-card-soft">
+            <div class="card-kicker">Your Check-In Tag</div>
+            <div style="font-size:13px; color:var(--ink-muted);">Visible next to your seat &amp; Q&amp;A notes</div>
+            <div class="status-editor-row">
+              <input type="text" id="userStatusInput" class="soft-input" value="Grinding Organic Chem" maxlength="36" />
+              <button type="button" id="saveStatusBtn" class="soft-btn primary">Update</button>
+            </div>
+          </div>
+
+          <div class="study-card">
+            <div class="card-kicker">Shared Room Timer</div>
+            <div style="font-size:13.5px; font-weight:700;" id="roomCycleTitle">Deep Focus · 50/10 Sprint</div>
+            <div class="pomo-display">
+              <div class="pomo-time" id="pomoTimeDisplay">50:00</div>
+              <span class="pomo-mode" id="pomoModeLabel">Focus Block</span>
+            </div>
+            <div class="pomo-controls">
+              <button type="button" id="pomoStartBtn" class="soft-btn primary">Start</button>
+              <button type="button" id="pomoPauseBtn" class="soft-btn">Pause</button>
+              <button type="button" id="pomoResetBtn" class="soft-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="study-card">
+            <div class="card-kicker" id="rosterTitle">Quiet Desk Roster (14 online)</div>
+            <div class="roster-list" id="rosterList"></div>
+          </div>
+        </div>
+
+        <div class="study-card">
+          <div class="card-kicker">Room Margin Q&amp;A Board</div>
+          <div class="qa-compose">
+            <textarea id="qaInput" class="soft-input" rows="2" placeholder="Ask a chemistry question or post a quiet check-in note..."></textarea>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <span style="font-size:12px; color:var(--ink-muted);">Posting as <strong id="qaPostingAs">You · Grinding Organic Chem</strong></span>
+              <button type="button" id="qaPostBtn" class="soft-btn primary">Post Note</button>
+            </div>
+          </div>
+          <div class="qa-list" id="qaList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HUB 4: QUIZ DRILL ================= -->
+    <section id="panel-quiz" class="hub-panel">
+      <div class="quiz-shell">
+        <div class="section-head">
+          <div class="section-kicker">Adaptive Practice</div>
+          <h2 class="section-title"><span class="mildliner ml-butter">3-Question Quick Drill</span></h2>
+          <p class="section-sub">Check your intuition with instant worked explanations.</p>
+        </div>
+
+        <div class="quiz-top-bar">
+          <div class="quiz-dots" id="quizDots"></div>
+          <div class="study-pill mint" id="quizScorePill">Score: 0 / 3</div>
+        </div>
+
+        <div id="quizStage"></div>
+      </div>
+    </section>
+
+    <!-- ================= HUB 5: VIRTUAL LAB ================= -->
+    <section id="panel-lab" class="hub-panel">
+      <div class="section-head">
+        <div class="section-kicker">Interactive Apparatus</div>
+        <h2 class="section-title"><span class="mildliner ml-sky">Virtual Chemistry Bench</span></h2>
+        <p class="section-sub" id="labObjectiveText"></p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-frame-card">
+          <div class="lab-frame-bar">
+            <span id="labFrameTitle">PhET Bench: Acid-Base Solutions &amp; Titration</span>
+            <a id="labExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="soft-link-btn" style="padding:4px 10px; font-size:11.5px; text-decoration:none;">Open PhET Fullscreen</a>
+          </div>
+          <div class="lab-preview-stage" id="labPreviewStage">
+            <div class="lab-bench-svg-wrap" id="labVisualMount"></div>
+            <div class="lab-toggle-row">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="soft-btn primary" id="labModeStrong">Strong Acid (0.010 M)</button>
+                <button type="button" class="soft-btn" id="labModeWeak">Weak Acid (0.010 M)</button>
+              </div>
+              <button type="button" class="soft-btn" id="labToggleIframeBtn">Load Live PhET Frame</button>
+            </div>
+            <div id="labIframeWrap" style="display:none; margin-top:14px;">
+              <iframe id="labIframe" title="PhET Acid-Base Simulation" style="width:100%; height:360px; border:1px solid var(--line); border-radius:10px; background:#fff;"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <aside class="checklist-card">
+          <div class="card-kicker">3-Step Lab Procedure</div>
+          <h3 style="margin:0 0 4px; font-size:16.5px; font-weight:800;">Bench Checklist</h3>
+          <div style="font-size:12.5px; color:var(--ink-muted);" id="labStepProgress">0 of 3 steps completed</div>
+          <div class="step-list" id="labStepList"></div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script src="shared-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var state = {
+        activeTab: window.ProtoKit ? ProtoKit.getInitialTab('search') : 'search',
+        searchQuery: '',
+        searchType: 'all',
+        selectedTopicId: 'acid-base',
+        titrationVol: 0,
+        activeRoomId: ProtoData.STUDY_GROUPS[0].id,
+        userStatus: 'Grinding Organic Chem',
+        pomoSeconds: ProtoData.STUDY_GROUPS[0].cycleFocus * 60,
+        pomoRunning: false,
+        pomoTimerId: null,
+        qaPosts: {},
+        quizIndex: 0,
+        quizAnswers: {},
+        quizDone: false,
+        labMode: 'strong',
+        labChecked: {},
+        iframeLoaded: false
+      };
+
+      // Clone initial Q&A per room so posting updates live without mutating ProtoData
+      ProtoData.STUDY_GROUPS.forEach(function (g) {
+        state.qaPosts[g.id] = g.qa.map(function (item) {
+          return {
+            id: item.id,
+            author: item.author,
+            tag: item.tag,
+            time: item.time,
+            text: item.text,
+            replies: (item.replies || []).slice()
+          };
+        });
+      });
+
+      function escHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ---- Tab Routing ---- */
+      var tabBtns = document.querySelectorAll('.hub-tab');
+      var panels = document.querySelectorAll('.hub-panel');
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        tabBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'panel-' + tabId);
+        });
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      /* ---- HUB 1: SEARCH ENGINE ---- */
+      var searchInput = document.getElementById('searchInput');
+      var searchClearBtn = document.getElementById('searchClearBtn');
+      var knowledgeSlot = document.getElementById('knowledgeSlot');
+      var searchResults = document.getElementById('searchResults');
+      var searchCount = document.getElementById('searchCount');
+
+      function renderSearch() {
+        var res = ProtoData.search(state.searchQuery);
+        var filtered = res.results.filter(function (item) {
+          return state.searchType === 'all' || item.type === state.searchType;
+        });
+
+        searchClearBtn.style.display = state.searchQuery ? 'inline-block' : 'none';
+        searchCount.textContent = filtered.length + (filtered.length === 1 ? ' resource' : ' resources');
+
+        if (res.knowledge) {
+          var k = res.knowledge;
+          knowledgeSlot.innerHTML =
+            '<div class="knowledge-card">' +
+              '<span class="knowledge-label">Knowledge Note</span>' +
+              '<h3>' + escHtml(k.title) + '</h3>' +
+              '<div class="formula-box">' + escHtml(k.formula) + '</div>' +
+              '<p>' + escHtml(k.summary) + '</p>' +
+              '<button type="button" class="soft-link-btn" data-jump-unit="' + escHtml(k.unitId) + '">Open in Learning Path &#8594;</button>' +
+            '</div>';
+          var jumpBtn = knowledgeSlot.querySelector('[data-jump-unit]');
+          if (jumpBtn) {
+            jumpBtn.addEventListener('click', function () {
+              state.selectedTopicId = jumpBtn.getAttribute('data-jump-unit');
+              renderPath();
+              switchTab('path');
+            });
+          }
+        } else {
+          knowledgeSlot.innerHTML = '';
+        }
+
+        if (!filtered.length) {
+          searchResults.innerHTML =
+            '<div class="result-item" style="text-align:center; padding:32px;">' +
+              '<div style="font-weight:700; margin-bottom:4px;">No matching notes found</div>' +
+              '<div style="font-size:13px; color:var(--ink-muted);">Try clearing your filter or searching "titration", "mole", or "bonding".</div>' +
+            '</div>';
+          return;
+        }
+
+        searchResults.innerHTML = filtered.map(function (item) {
+          var badgeClass = 'type-' + item.type;
+          var tagsHtml = item.tags.slice(0, 4).map(function (t) {
+            return '<span class="mini-tag">#' + escHtml(t) + '</span>';
+          }).join('');
+          return (
+            '<article class="result-item">' +
+              '<div class="result-top">' +
+                '<span class="type-badge ' + badgeClass + '">' + escHtml(item.type) + '</span>' +
+                '<span class="result-sub">' + escHtml(item.subtitle) + '</span>' +
+              '</div>' +
+              '<h4 class="result-title">' + escHtml(item.title) + '</h4>' +
+              '<p class="result-snippet">' + escHtml(item.snippet) + '</p>' +
+              '<div class="result-foot">' +
+                '<span>' + escHtml(item.meta) + '</span>' +
+                '<div class="tag-row">' + tagsHtml + '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      searchInput.addEventListener('input', function () {
+        state.searchQuery = searchInput.value;
+        renderSearch();
+      });
+
+      searchClearBtn.addEventListener('click', function () {
+        state.searchQuery = '';
+        searchInput.value = '';
+        renderSearch();
+        searchInput.focus();
+      });
+
+      document.querySelectorAll('#quickChips .chip-btn').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var q = chip.getAttribute('data-q');
+          state.searchQuery = q;
+          searchInput.value = q;
+          renderSearch();
+        });
+      });
+
+      document.querySelectorAll('#searchFilters .filter-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          state.searchType = pill.getAttribute('data-type');
+          document.querySelectorAll('#searchFilters .filter-pill').forEach(function (p) {
+            p.classList.toggle('active', p === pill);
+          });
+          renderSearch();
+        });
+      });
+
+      /* ---- HUB 2: LEARNING PATH & TITRATION ---- */
+      var pathPipBox = document.getElementById('pathPipBox');
+      var pathPipQuote = document.getElementById('pathPipQuote');
+      var skillTrail = document.getElementById('skillTrail');
+      var titrationSlider = document.getElementById('titrationSlider');
+      var titrationVolVal = document.getElementById('titrationVolVal');
+      var titrationPhVal = document.getElementById('titrationPhVal');
+      var titrationStage = document.getElementById('titrationStage');
+      var titrationIndicator = document.getElementById('titrationIndicator');
+      var titrationLiquid = document.getElementById('titrationLiquid');
+
+      function renderPath() {
+        pathPipBox.innerHTML = ProtoKit.pipSvg({
+          size: 56,
+          accent: '#3AA68D',
+          ink: '#242933',
+          body: '#FFFFFF',
+          trim: '#F5B841',
+          mood: state.selectedTopicId === 'acid-base' ? 'cheer' : 'idle'
+        });
+
+        skillTrail.innerHTML = ProtoData.TOPICS.map(function (t) {
+          var stLabel = t.status === 'done' ? 'Completed' : (t.status === 'active' ? 'In Progress' : 'Up Next');
+          var stClass = 'st-' + t.status;
+          var selClass = t.id === state.selectedTopicId ? ' selected' : '';
+          return (
+            '<div class="skill-node ' + t.status + selClass + '" data-topic="' + escHtml(t.id) + '">' +
+              '<div class="node-head">' +
+                '<span class="node-num">UNIT ' + escHtml(t.num) + ' · ' + escHtml(t.unit.toUpperCase()) + '</span>' +
+                '<span class="node-status-tag ' + stClass + '">' + stLabel + '</span>' +
+              '</div>' +
+              '<h4 class="node-title">' + escHtml(t.title) + '</h4>' +
+              '<p class="node-summary">' + escHtml(t.summary) + '</p>' +
+              '<div class="node-foot">' +
+                '<span style="font-family:ui-monospace,monospace;">' + escHtml(t.formula) + '</span>' +
+                '<span>' + t.progress + '% · ' + t.xp + ' XP</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        skillTrail.querySelectorAll('.skill-node').forEach(function (node) {
+          node.addEventListener('click', function () {
+            state.selectedTopicId = node.getAttribute('data-topic');
+            var found = ProtoData.TOPICS.find(function (x) { return x.id === state.selectedTopicId; });
+            if (found) {
+              pathPipQuote.textContent = 'Unit ' + found.num + ': ' + found.title + ' — Key formula: ' + found.formula;
+            }
+            renderPath();
+          });
+        });
+      }
+
+      function renderTitration(vol) {
+        state.titrationVol = Number(vol);
+        titrationSlider.value = state.titrationVol;
+        var res = ProtoData.calcTitrationPH(state.titrationVol);
+        titrationVolVal.textContent = res.vol.toFixed(1);
+        titrationPhVal.textContent = res.ph;
+        titrationStage.textContent = res.stage;
+        titrationIndicator.textContent = res.indicator;
+        titrationLiquid.style.backgroundColor = res.colorHex;
+        var fillPct = Math.min(88, 36 + (res.vol / 50) * 50);
+        titrationLiquid.style.height = fillPct + '%';
+
+        if (res.phNum >= 6.8 && res.phNum <= 7.4) {
+          titrationIndicator.style.background = 'var(--ml-peach)';
+        } else if (res.phNum >= 8.4) {
+          titrationIndicator.style.background = '#FBD5E5';
+        } else {
+          titrationIndicator.style.background = 'var(--surface-soft)';
+        }
+      }
+
+      titrationSlider.addEventListener('input', function () {
+        renderTitration(titrationSlider.value);
+      });
+
+      document.querySelectorAll('.titration-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderTitration(btn.getAttribute('data-vol'));
+        });
+      });
+
+      /* ---- HUB 3: VIRTUAL STUDY GROUPS ---- */
+      var roomTabs = document.getElementById('roomTabs');
+      var userStatusInput = document.getElementById('userStatusInput');
+      var saveStatusBtn = document.getElementById('saveStatusBtn');
+      var headerStatusPill = document.getElementById('headerStatusPill');
+      var qaPostingAs = document.getElementById('qaPostingAs');
+      var roomCycleTitle = document.getElementById('roomCycleTitle');
+      var pomoTimeDisplay = document.getElementById('pomoTimeDisplay');
+      var pomoModeLabel = document.getElementById('pomoModeLabel');
+      var rosterTitle = document.getElementById('rosterTitle');
+      var rosterList = document.getElementById('rosterList');
+      var qaInput = document.getElementById('qaInput');
+      var qaPostBtn = document.getElementById('qaPostBtn');
+      var qaList = document.getElementById('qaList');
+
+      function getCurrentRoom() {
+        return ProtoData.STUDY_GROUPS.find(function (g) { return g.id === state.activeRoomId; }) || ProtoData.STUDY_GROUPS[0];
+      }
+
+      function formatClock(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function stopPomo() {
+        if (state.pomoTimerId) {
+          clearInterval(state.pomoTimerId);
+          state.pomoTimerId = null;
+        }
+        state.pomoRunning = false;
+      }
+
+      function renderTimer() {
+        pomoTimeDisplay.textContent = formatClock(state.pomoSeconds);
+        pomoModeLabel.textContent = state.pomoRunning ? 'Timer Running' : 'Focus Ready';
+      }
+
+      function renderGroups() {
+        var room = getCurrentRoom();
+        roomTabs.innerHTML = ProtoData.STUDY_GROUPS.map(function (g) {
+          var active = g.id === room.id ? ' active' : '';
+          return (
+            '<button type="button" class="room-pill' + active + '" data-room="' + escHtml(g.id) + '">' +
+              '<span class="live-dot"></span>' +
+              '<span>' + escHtml(g.name) + '</span>' +
+              '<span style="opacity:0.7;">(' + g.online + ')</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        roomTabs.querySelectorAll('.room-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeRoomId = btn.getAttribute('data-room');
+            var r = getCurrentRoom();
+            stopPomo();
+            state.pomoSeconds = r.cycleFocus * 60;
+            renderGroups();
+          });
+        });
+
+        roomCycleTitle.textContent = room.roomStatus + ' · ' + room.topic;
+        rosterTitle.textContent = 'Quiet Desk Roster (' + room.online + ' online)';
+
+        var membersHtml =
+          '<div class="roster-item" style="background:#F3FCF8; border-color:#B5E8D6;">' +
+            '<div class="roster-left">' +
+              '<span class="live-dot"></span>' +
+              '<div class="avatar-dot" style="background:#2D937B;">YOU</div>' +
+              '<span class="roster-name">You (Seated)</span>' +
+            '</div>' +
+            '<span class="roster-tag">' + escHtml(state.userStatus) + '</span>' +
+          '</div>';
+
+        membersHtml += room.members.map(function (m) {
+          return (
+            '<div class="roster-item">' +
+              '<div class="roster-left">' +
+                '<span class="live-dot" style="background:' + (m.state === 'helper' ? '#3478C6' : '#2EB88A') + ';"></span>' +
+                '<div class="avatar-dot" style="background:' + escHtml(m.color) + ';">' + escHtml(m.initials) + '</div>' +
+                '<span class="roster-name">' + escHtml(m.name) + '</span>' +
+              '</div>' +
+              '<span class="roster-tag">' + escHtml(m.status) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        rosterList.innerHTML = membersHtml;
+        renderTimer();
+
+        var posts = state.qaPosts[room.id] || [];
+        qaList.innerHTML = posts.map(function (q) {
+          var repliesHtml = (q.replies && q.replies.length)
+            ? '<div class="qa-replies">' + q.replies.map(function (r) {
+                return '<div class="qa-reply"><strong>' + escHtml(r.author) + ':</strong> ' + escHtml(r.text) + '</div>';
+              }).join('') + '</div>'
+            : '';
+          return (
+            '<div class="qa-card">' +
+              '<div class="qa-meta">' +
+                '<span class="qa-author">' + escHtml(q.author) + '</span>' +
+                '<span class="qa-tag-pill">' + escHtml(q.tag) + '</span>' +
+                '<span class="qa-time">' + escHtml(q.time) + '</span>' +
+              '</div>' +
+              '<p class="qa-text">' + escHtml(q.text) + '</p>' +
+              repliesHtml +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function applyUserStatus() {
+        var val = userStatusInput.value.trim() || 'Grinding Organic Chem';
+        state.userStatus = val;
+        userStatusInput.value = val;
+        headerStatusPill.textContent = val;
+        qaPostingAs.textContent = 'You · ' + val;
+        renderGroups();
+      }
+
+      saveStatusBtn.addEventListener('click', applyUserStatus);
+      userStatusInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') applyUserStatus();
+      });
+
+      document.getElementById('pomoStartBtn').addEventListener('click', function () {
+        if (state.pomoRunning) return;
+        state.pomoRunning = true;
+        renderTimer();
+        state.pomoTimerId = setInterval(function () {
+          if (state.pomoSeconds > 0) {
+            state.pomoSeconds -= 1;
+            renderTimer();
+          } else {
+            stopPomo();
+            renderTimer();
+          }
+        }, 1000);
+      });
+
+      document.getElementById('pomoPauseBtn').addEventListener('click', function () {
+        stopPomo();
+        renderTimer();
+      });
+
+      document.getElementById('pomoResetBtn').addEventListener('click', function () {
+        stopPomo();
+        state.pomoSeconds = getCurrentRoom().cycleFocus * 60;
+        renderTimer();
+      });
+
+      function postQaNote() {
+        var txt = qaInput.value.trim();
+        if (!txt) return;
+        var room = getCurrentRoom();
+        state.qaPosts[room.id].unshift({
+          id: 'qa-' + Date.now(),
+          author: 'You',
+          tag: state.userStatus,
+          time: 'Just now',
+          text: txt,
+          replies: []
+        });
+        qaInput.value = '';
+        renderGroups();
+      }
+
+      qaPostBtn.addEventListener('click', postQaNote);
+      qaInput.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') postQaNote();
+      });
+
+      /* ---- HUB 4: QUIZ DRILL ---- */
+      var quizDots = document.getElementById('quizDots');
+      var quizScorePill = document.getElementById('quizScorePill');
+      var quizStage = document.getElementById('quizStage');
+
+      function computeQuizScore() {
+        var score = 0;
+        ProtoData.QUIZ_QUESTIONS.forEach(function (q, i) {
+          if (state.quizAnswers[i] === q.correct) score += 1;
+        });
+        return score;
+      }
+
+      function renderQuiz() {
+        var qs = ProtoData.QUIZ_QUESTIONS;
+        var score = computeQuizScore();
+        quizScorePill.textContent = 'Score: ' + score + ' / ' + qs.length;
+
+        quizDots.innerHTML = qs.map(function (q, idx) {
+          var cls = 'q-dot';
+          if (typeof state.quizAnswers[idx] === 'number') cls += ' done';
+          else if (!state.quizDone && idx === state.quizIndex) cls += ' current';
+          return '<span class="' + cls + '"></span>';
+        }).join('');
+
+        if (state.quizDone) {
+          var pipCheer = ProtoKit.pipSvg({ size: 64, accent: '#3AA68D', ink: '#242933', body: '#FFFFFF', trim: '#F5B841', mood: 'cheer' });
+          quizStage.innerHTML =
+            '<div class="quiz-card" style="text-align:center;">' +
+              '<div style="margin-bottom:10px;">' + pipCheer + '</div>' +
+              '<span class="mildliner ml-mint" style="font-size:20px; font-weight:800;">Drill Complete!</span>' +
+              '<p style="margin:10px 0 18px; color:var(--ink-muted);">You scored <strong>' + score + ' out of ' + qs.length + '</strong>. Clean work!</p>' +
+              '<button type="button" id="quizRetryBtn" class="soft-btn primary">Practice Again</button>' +
+            '</div>';
+          document.getElementById('quizRetryBtn').addEventListener('click', function () {
+            state.quizIndex = 0;
+            state.quizAnswers = {};
+            state.quizDone = false;
+            renderQuiz();
+          });
+          return;
+        }
+
+        var q = qs[state.quizIndex];
+        var chosen = state.quizAnswers[state.quizIndex];
+        var answered = typeof chosen === 'number';
+        var letters = ['A', 'B', 'C', 'D'];
+
+        var optsHtml = q.options.map(function (opt, idx) {
+          var cls = 'option-btn';
+          if (answered) {
+            if (idx === q.correct) cls += ' correct';
+            else if (idx === chosen) cls += ' wrong';
+          }
+          return (
+            '<button type="button" class="' + cls + '" data-opt="' + idx + '" ' + (answered ? 'disabled' : '') + '>' +
+              '<span class="option-key">' + letters[idx] + '</span>' +
+              '<span>' + escHtml(opt) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var explainHtml = '';
+        if (answered) {
+          var isRight = chosen === q.correct;
+          var pipReact = ProtoKit.pipSvg({ size: 46, accent: '#3AA68D', ink: '#242933', body: '#FFFFFF', trim: '#F5B841', mood: isRight ? 'cheer' : 'idle' });
+          explainHtml =
+            '<div class="explain-box" style="border-left-color:' + (isRight ? '#44B497' : '#E07A5F') + ';">' +
+              '<div style="display:flex; align-items:center; gap:12px;">' +
+                pipReact +
+                '<div>' +
+                  '<div style="font-weight:800; margin-bottom:2px;">' + (isRight ? 'Correct! (+30 XP)' : 'Not quite — review this step:') + '</div>' +
+                  '<div>' + escHtml(q.explain) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        quizStage.innerHTML =
+          '<div class="quiz-card">' +
+            '<div class="card-kicker">Question ' + (state.quizIndex + 1) + ' of ' + qs.length + ' · ' + escHtml(q.topic) + '</div>' +
+            '<div class="quiz-prompt">' + escHtml(q.prompt) + '</div>' +
+            '<div class="formula-box">' + escHtml(q.formula) + '</div>' +
+            '<div class="options-col">' + optsHtml + '</div>' +
+            explainHtml +
+            '<div class="quiz-footer">' +
+              '<span style="font-size:12.5px; color:var(--ink-muted);">Select an option to check your reasoning</span>' +
+              (answered
+                ? '<button type="button" id="quizNextBtn" class="soft-btn primary">' + (state.quizIndex < qs.length - 1 ? 'Next Question &#8594;' : 'See Summary &#8594;') + '</button>'
+                : '') +
+            '</div>' +
+          '</div>';
+
+        quizStage.querySelectorAll('.option-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.quizAnswers[state.quizIndex] = Number(btn.getAttribute('data-opt'));
+            renderQuiz();
+          });
+        });
+
+        var nextBtn = document.getElementById('quizNextBtn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            if (state.quizIndex < qs.length - 1) state.quizIndex += 1;
+            else state.quizDone = true;
+            renderQuiz();
+          });
+        }
+      }
+
+      /* ---- HUB 5: VIRTUAL LAB ---- */
+      var labObjectiveText = document.getElementById('labObjectiveText');
+      var labFrameTitle = document.getElementById('labFrameTitle');
+      var labExternalLink = document.getElementById('labExternalLink');
+      var labVisualMount = document.getElementById('labVisualMount');
+      var labStepList = document.getElementById('labStepList');
+      var labStepProgress = document.getElementById('labStepProgress');
+      var labModeStrong = document.getElementById('labModeStrong');
+      var labModeWeak = document.getElementById('labModeWeak');
+      var labToggleIframeBtn = document.getElementById('labToggleIframeBtn');
+      var labIframeWrap = document.getElementById('labIframeWrap');
+      var labIframe = document.getElementById('labIframe');
+
+      function renderLab() {
+        var lab = ProtoData.LAB_SIM;
+        labObjectiveText.textContent = lab.objective;
+        labFrameTitle.textContent = lab.title;
+        labExternalLink.href = lab.url;
+
+        var isStrong = state.labMode === 'strong';
+        labModeStrong.className = 'soft-btn' + (isStrong ? ' primary' : '');
+        labModeWeak.className = 'soft-btn' + (!isStrong ? ' primary' : '');
+
+        var phTxt = isStrong ? 'pH 2.00' : 'pH 3.38';
+        var bulbGlow = isStrong ? '#FFF0A8' : '#F3F4F6';
+        var rayOpacity = isStrong ? '1' : '0.25';
+        var ionCount = isStrong ? '100% ionized (H3O+ & A-)' : '~4% ionized (mostly HA)';
+
+        labVisualMount.innerHTML =
+          '<svg viewBox="0 0 540 210" width="100%" height="auto" style="display:block;">' +
+            '<rect x="10" y="10" width="520" height="190" rx="12" fill="#F8FAFC" stroke="#E8ECF2"/>' +
+            '<!-- Beaker -->' +
+            '<path d="M85 60 L85 168 Q85 178 95 178 L205 178 Q215 178 215 168 L215 60" fill="none" stroke="#242933" stroke-width="2.5" stroke-linecap="round"/>' +
+            '<rect x="88" y="96" width="124" height="79" rx="6" fill="' + (isStrong ? '#D6EBFF' : '#C6F1E2') + '" opacity="0.85"/>' +
+            '<text x="150" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#242933">' + (isStrong ? '0.010 M Strong Acid' : '0.010 M Weak Acid') + '</text>' +
+            '<!-- pH Meter Probe -->' +
+            '<rect x="255" y="42" width="110" height="52" rx="8" fill="#FFFFFF" stroke="#242933" stroke-width="2"/>' +
+            '<text x="310" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#687385">pH METER</text>' +
+            '<text x="310" y="83" text-anchor="middle" font-size="18" font-weight="800" fill="#242933">' + phTxt + '</text>' +
+            '<path d="M255 68 L130 68 L130 120" fill="none" stroke="#242933" stroke-width="2" stroke-dasharray="4 3"/>' +
+            '<!-- Conductivity Bulb -->' +
+            '<circle cx="445" cy="86" r="24" fill="' + bulbGlow + '" stroke="#242933" stroke-width="2"/>' +
+            '<line x1="445" y1="48" x2="445" y2="56" stroke="#D99B16" stroke-width="2.5" opacity="' + rayOpacity + '"/>' +
+            '<line x1="414" y1="62" x2="420" y2="68" stroke="#D99B16" stroke-width="2.5" opacity="' + rayOpacity + '"/>' +
+            '<line x1="476" y1="62" x2="470" y2="68" stroke="#D99B16" stroke-width="2.5" opacity="' + rayOpacity + '"/>' +
+            '<rect x="434" y="109" width="22" height="12" rx="3" fill="#CBD5E1" stroke="#242933" stroke-width="1.8"/>' +
+            '<text x="445" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#242933">' + (isStrong ? 'Bright Bulb' : 'Dim Bulb') + '</text>' +
+            '<text x="445" y="162" text-anchor="middle" font-size="11" fill="#687385">' + ionCount + '</text>' +
+          '</svg>';
+
+        var doneCount = 0;
+        labStepList.innerHTML = lab.checklist.map(function (step, idx) {
+          var checked = !!state.labChecked[step.id];
+          if (checked) doneCount += 1;
+          return (
+            '<button type="button" class="step-pill' + (checked ? ' checked' : '') + '" data-step="' + escHtml(step.id) + '">' +
+              '<span class="step-box">' +
+                (checked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : '') +
+              '</span>' +
+              '<span class="step-text"><strong>Step ' + (idx + 1) + ':</strong> ' + escHtml(step.text) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        labStepProgress.textContent = doneCount + ' of ' + lab.checklist.length + ' steps completed';
+
+        labStepList.querySelectorAll('.step-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.getAttribute('data-step');
+            state.labChecked[sid] = !state.labChecked[sid];
+            renderLab();
+          });
+        });
+      }
+
+      labModeStrong.addEventListener('click', function () {
+        state.labMode = 'strong';
+        renderLab();
+      });
+
+      labModeWeak.addEventListener('click', function () {
+        state.labMode = 'weak';
+        renderLab();
+      });
+
+      labToggleIframeBtn.addEventListener('click', function () {
+        state.iframeLoaded = !state.iframeLoaded;
+        if (state.iframeLoaded) {
+          labIframe.src = ProtoData.LAB_SIM.url;
+          labIframeWrap.style.display = 'block';
+          labToggleIframeBtn.textContent = 'Hide Live PhET Frame';
+        } else {
+          labIframeWrap.style.display = 'none';
+          labToggleIframeBtn.textContent = 'Load Live PhET Frame';
+        }
+      });
+
+      /* ---- Boot ---- */
+      switchTab(state.activeTab);
+      renderSearch();
+      renderPath();
+      renderTitration(0);
+      renderGroups();
+      renderQuiz();
+      renderLab();
+
+      if (window.ProtoKit) {
+        ProtoKit.mountBar('11');
+      }
+    })();
+  </script>
+</body>
+</html>

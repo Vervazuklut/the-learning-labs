@@ -1,0 +1,11 @@
+{
+  "name": "the-learning-labs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Learning Labs — interactive 3D Chemistry campus with structured lessons, PhET virtual labs, community flashcards & quizzes, and live study rooms.",
+  "scripts": {
+    "dev": "npx --yes serve . -l 8080",
+    "start": "npx --yes serve . -l 8080",
+    "build": "echo Static site — no build step required"
+  }
+}

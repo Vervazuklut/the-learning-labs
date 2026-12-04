@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Learning Labs — Campus Window</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#1f2a33; --paper:#eaf3ef; --sheet:#fff; --well:#dcebe5;
+  --on-paper-2:rgba(31,42,51,.68); --on-paper-3:rgba(31,42,51,.45); --hair:rgba(31,42,51,.12);
+  --mint:#5fd6c1; --mint-ink:#137566; --mint-wash:#d3f2ea; --gold:#f2b33d; --pen:#d2553f;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --serif:'Bricolage Grotesque',system-ui,sans-serif; --sans:'Figtree',system-ui,sans-serif; --mono:'Space Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:500 15px/1.55 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font:700 .62rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* nav (same look as labs) */
+.nav{background:var(--paper)}
+.nav-in{max-width:1280px;margin:0 auto;height:72px;padding:0 40px;display:flex;align-items:center;gap:28px}
+.wordmark{display:inline-flex;align-items:center;gap:.55rem;font:800 1.3rem/1 var(--serif);letter-spacing:-.04em;white-space:nowrap;color:var(--ink);text-decoration:none}
+.wordmark em{font-style:normal;color:var(--mint-ink)}
+.logo{width:34px;height:34px;flex-shrink:0;transform:rotate(-6deg)}
+.links{display:flex;gap:6px;margin-left:8px}
+.link{border:2px solid transparent;background:none;padding:7px 13px;border-radius:10px;color:var(--on-paper-2);font-weight:700;font-size:.9rem;transition:background .2s,color .2s}
+.link:hover{background:var(--well);color:var(--ink)}
+.link[aria-current="page"]{background:var(--sheet);color:var(--ink);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.stat{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 13px;border:2px solid var(--ink);border-radius:12px;background:var(--sheet);font:700 .82rem var(--mono);box-shadow:2px 2px 0 var(--ink)}
+.coin{width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 1.5px var(--ink),inset -2px -2px 0 1.5px rgba(0,0,0,.12)}
+.flame{width:10px;height:14px}
+
+/* plates */
+.pill{display:inline-flex;align-items:center;gap:.55rem;min-height:42px;padding:0 1rem;border:2px solid var(--ink);border-radius:12px;font:700 .9rem/1 var(--sans);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s;white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--sheet)}
+.pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.pill:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.pill-ink{background:var(--ink);color:#f4fbf8}
+.arr{display:inline-block;transition:transform .3s var(--ease)}
+.pill:hover .arr{transform:translate(2px,-2px)}
+
+/* page */
+.shell{max-width:1280px;margin:0 auto;padding:0 40px}
+
+/* the 3D window */
+.band{position:relative;height:42vh;min-height:300px;max-height:470px;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);overflow:hidden;background:#8edccb;margin-top:4px}
+.stage{position:absolute;inset:0}
+.stage canvas{display:block}
+.stage.hot{cursor:pointer}
+.here{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:11px;padding:8px 16px 8px 8px;background:var(--sheet);border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);z-index:3}
+.here .ic{width:34px;height:34px;border-radius:9px;border:2px solid var(--ink);background:var(--mint);display:grid;place-items:center}
+.here .ic svg{width:18px;height:18px}
+.here .tx{display:flex;flex-direction:column;gap:3px}
+.here .mono{color:var(--on-paper-3)}
+.here b{font:800 1.12rem/1 var(--serif);letter-spacing:-.03em;display:inline-block}
+.here b.swap{animation:swap .45s var(--ease)}
+@keyframes swap{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+.explore{position:absolute;right:16px;bottom:16px;z-index:3}
+.hint{position:absolute;left:14px;bottom:16px;z-index:3;display:flex;gap:6px}
+.hint .key{height:30px;min-width:30px;padding:0 9px;display:inline-grid;place-items:center;border:2px solid var(--ink);border-radius:9px;background:var(--sheet);box-shadow:2px 2px 0 var(--ink);font:700 .62rem var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:transform .12s,box-shadow .12s,background .2s}
+.hint .key:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.hint .key.on{background:var(--ink);color:#f4fbf8}
+
+.tag{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform:translate(-50%,-100%);opacity:0;transition:opacity .15s}
+.tag.on{opacity:1}
+.tag .in{background:var(--ink);color:#f4fbf8;border-radius:10px;padding:7px 12px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:3px 3px 0 rgba(31,42,51,.35)}
+.tag b{font:800 .98rem/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.tag .mono{color:var(--mint);font-size:.58rem}
+.tag:after{content:"";display:block;width:12px;height:12px;background:var(--ink);transform:rotate(45deg);margin:-7px auto 0}
+
+/* the real room */
+.room{margin:6px -28px 0;position:relative}
+.room iframe{display:block;width:100%;height:calc(100vh - 56px);border:0;background:transparent;transition:opacity .25s}
+.room iframe.dim{opacity:.35}
+
+/* sticky mini strip */
+.strip{position:fixed;left:0;right:0;top:0;z-index:50;height:56px;background:var(--paper);border-bottom:2px solid var(--ink);transform:translateY(-110%);transition:transform .35s var(--ease)}
+.strip.on{transform:none}
+.strip-in{max-width:1280px;height:100%;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:16px}
+.strip .logo{width:28px;height:28px}
+.now{display:flex;align-items:center;gap:10px;padding-right:18px;border-right:2px solid var(--hair);height:34px}
+.now .mono{color:var(--on-paper-3)}
+.now b{font:800 1.06rem/1 var(--serif);letter-spacing:-.03em}
+.strip .links{margin-left:0}
+.strip .link{padding:4px 11px;font-size:.84rem}
+.up{margin-left:auto;width:40px;height:40px;border:2px solid var(--ink);border-radius:11px;background:var(--mint);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;font:800 1.1rem/1 var(--serif);transition:transform .12s,box-shadow .12s;padding:0}
+.up:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.up:active{transform:translate(3px,3px);box-shadow:none}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="wordmark" href="#" id="home"><svg class="logo" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#5fd6c1" stroke="#1f2a33" stroke-width="2.4"/><path d="M13 8v7l-5 9a3 3 0 0 0 2.6 4.5h12.8A3 3 0 0 0 26 24l-5-9V8" fill="#fff" stroke="#1f2a33" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 8h11" stroke="#1f2a33" stroke-width="2.2" stroke-linecap="round"/><path d="M10 23.5h14l1 1.5a2 2 0 0 1-1.7 3H11.6a2 2 0 0 1-1.7-3z" fill="#f2b33d"/></svg>The Learning <em>Labs</em></a>
+    <nav class="links" aria-label="Rooms">
+      <button class="link" data-go="learn">Learn</button>
+      <button class="link" data-go="search">Search</button>
+      <button class="link" data-go="lab">Lab</button>
+      <button class="link" data-go="quiz">Quiz</button>
+      <button class="link" data-go="rooms">Study rooms</button>
+    </nav>
+    <div class="nav-right">
+      <span class="stat" title="Day streak"><svg class="flame" viewBox="0 0 10 14"><path d="M5 .8C6.6 3.4 9.2 5 9.2 8.6A4.2 4.2 0 0 1 .8 8.6C.8 6.4 2.2 5.2 3 3.8c.4 1.4 1 2 1.8 2.2C4.6 4.2 4.4 2.6 5 .8Z" fill="#f08a3c" stroke="#1f2a33" stroke-width="1.1" stroke-linejoin="round"/></svg>16</span>
+      <span class="stat" title="Coins"><i class="coin"></i>128</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <section class="band" id="band" aria-label="Campus window">
+    <div class="stage" id="stage"></div>
+    <div class="here">
+      <span class="ic"><svg viewBox="0 0 18 18" fill="none"><path d="M9 16.5s5.5-5 5.5-9.2A5.5 5.5 0 0 0 3.5 7.3c0 4.2 5.5 9.2 5.5 9.2Z" fill="#fff" stroke="#1f2a33" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="7.3" r="2" fill="#1f2a33"/></svg></span>
+      <span class="tx"><span class="mono">You are here</span><b id="hereName">Classroom</b></span>
+    </div>
+    <div class="hint" id="keys"></div>
+    <a class="pill pill-ink explore" href="m1-walk-in.html">Explore campus <span class="arr">&#8599;</span></a>
+    <div class="tag" id="tag"><div class="in"><span class="mono" id="tagSub">Enter</span><b id="tagName">Lab</b></div></div>
+  </section>
+
+  <section class="room" id="room">
+    <iframe id="frame" title="Room" scrolling="no"></iframe>
+  </section>
+</div>
+
+<div class="strip" id="strip">
+  <div class="strip-in">
+    <svg class="logo" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="31" rx="8" fill="#5fd6c1" stroke="#1f2a33" stroke-width="2.4"/><path d="M13 8v7l-5 9a3 3 0 0 0 2.6 4.5h12.8A3 3 0 0 0 26 24l-5-9V8" fill="#fff" stroke="#1f2a33" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 8h11" stroke="#1f2a33" stroke-width="2.2" stroke-linecap="round"/><path d="M10 23.5h14l1 1.5a2 2 0 0 1-1.7 3H11.6a2 2 0 0 1-1.7-3z" fill="#f2b33d"/></svg>
+    <div class="now"><span class="mono">Now in</span><b id="stripName">Classroom</b></div>
+    <nav class="links" aria-label="Rooms">
+      <button class="link" data-go="learn">Learn</button>
+      <button class="link" data-go="search">Search</button>
+      <button class="link" data-go="lab">Lab</button>
+      <button class="link" data-go="quiz">Quiz</button>
+      <button class="link" data-go="rooms">Study rooms</button>
+    </nav>
+    <button class="up" id="up" title="Back to campus" aria-label="Back to campus">&#8593;</button>
+  </div>
+</div>
+
+<script src="../../vendor/three.min.js"></script>
+<script src="toon-kit.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var ORDER = ['learn', 'search', 'lab', 'quiz', 'rooms'];
+  var INFO = {
+    learn: { name: 'Classroom', room: 'Learn', top: 9.6, depth: 5.4 },
+    search: { name: 'Index Library', room: 'Search', top: 10, depth: 5.2 },
+    lab: { name: 'Laboratorium', room: 'Lab', top: 8.6, depth: 6 },
+    quiz: { name: 'Clock Tower', room: 'Quiz', top: 16.2, depth: 4.2 },
+    rooms: { name: 'Study Hall', room: 'Study rooms', top: 8.6, depth: 6.6 }
+  };
+  var m = location.search.match(/[?&]tab=(\w+)/);
+  var cur = m && ORDER.indexOf(m[1]) >= 0 ? m[1] : 'learn';
+  var frame = $('#frame'), strip = $('#strip'), band = $('#band');
+  var lastPost = 0, world = null;
+
+  /* ---------- quick keys inside the band ---------- */
+  $('#keys').innerHTML = ORDER.map(function (id, i) { return '<button class="key" data-go="' + id + '" title="' + INFO[id].name + '">' + (i + 1) + '</button>'; }).join('');
+
+  /* ---------- tab switching (2D + 3D together) ---------- */
+  function go(tab, from) {
+    if (ORDER.indexOf(tab) < 0) return;
+    var changed = tab !== cur;
+    cur = tab;
+    $$('[data-go]').forEach(function (b) {
+      if (b.classList.contains('key')) b.classList.toggle('on', b.dataset.go === tab);
+      else b.setAttribute('aria-current', b.dataset.go === tab ? 'page' : 'false');
+    });
+    var hn = $('#hereName');
+    if (hn.textContent !== INFO[tab].name) { hn.textContent = INFO[tab].name; hn.classList.remove('swap'); void hn.offsetWidth; hn.classList.add('swap'); }
+    $('#stripName').textContent = INFO[tab].name;
+    document.title = INFO[tab].room + ' — The Learning Labs';
+    try { history.replaceState(null, '', '?tab=' + tab); } catch (e) {}
+    if (from !== 'iframe' && from !== 'init' && frame.contentWindow) {
+      lastPost = Date.now();
+      frame.classList.add('dim');
+      frame.contentWindow.postMessage({ tll: 'go', tab: tab }, '*');
+      setTimeout(function () { frame.classList.remove('dim'); fit(); }, 220);
+      var top = frame.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > top - 56) window.scrollTo({ top: top - 64, behavior: 'smooth' });
+    }
+    if (world && (changed || from === 'init')) world.travel(tab, from === 'init');
+  }
+  $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.go, 'nav'); }); });
+  $('#home').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('#up').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---------- the real room iframe ---------- */
+  frame.src = '../labs/index.html?tab=' + cur + '&embed=1';
+  var lastH = 0;
+  function fit() {
+    try {
+      var d = frame.contentDocument, w = d && d.querySelector('main.wrap');
+      if (!w) return;
+      var h = Math.max(w.offsetTop + w.offsetHeight + 8, window.innerHeight - 56);
+      if (Math.abs(h - lastH) > 2) { frame.style.height = h + 'px'; lastH = h; }
+    } catch (e) {}
+  }
+  frame.addEventListener('load', function () {
+    try {
+      var st = frame.contentDocument.createElement('style');
+      st.textContent = 'html,body{overflow:hidden!important;min-height:0!important}';
+      frame.contentDocument.head.appendChild(st);
+    } catch (e) {}
+    lastH = 0; fit();
+  });
+  setInterval(function () {
+    fit();
+    // keep in sync if the room changes tab from inside
+    if (Date.now() - lastPost < 900) return;
+    try {
+      var mm = frame.contentWindow.location.search.match(/tab=(\w+)/);
+      if (mm && mm[1] !== cur && ORDER.indexOf(mm[1]) >= 0) go(mm[1], 'iframe');
+    } catch (e) {}
+  }, 400);
+
+  /* ---------- scroll: collapse into mini strip, pause 3D ---------- */
+  var stripOn = false;
+  function onScroll() {
+    var r = band.getBoundingClientRect();
+    var off = r.bottom < 60;
+    if (off !== stripOn) { stripOn = off; strip.classList.toggle('on', off); }
+    if (world) world.visible(r.bottom > 0 && r.top < window.innerHeight && !document.hidden);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  document.addEventListener('visibilitychange', onScroll);
+
+  /* ---------- 3D campus ---------- */
+  function build() {
+    var K = window.ToonKit, T = THREE, C = K.C;
+    var stage = $('#stage');
+    var k = K.setup(stage, { fov: 30 });
+    var scene = k.scene, cam = k.camera;
+    K.sky(scene, { fogNear: 90, fogFar: 300 });
+    K.lights(scene, { shadowSize: 62 });
+    var camp = K.campus();
+    scene.add(camp.group);
+    var hubs = camp.hubs, R = camp.radius;
+    var curve = camp.road.userData.curve, LEN = curve.getLength();
+
+    // extra trees to fill the window edges
+    for (var j = 0; j < 26; j++) {
+      var aa = j / 26 * Math.PI * 2 + Math.random() * 0.2, dd = R + 20 + Math.random() * 30;
+      var tt = K.tree(1 + Math.random() * 0.9); tt.position.set(Math.cos(aa) * dd, 0, Math.sin(aa) * dd); scene.add(tt);
+    }
+
+    // clouds (low ring so they sit in the band's sky)
+    var cloudG = new T.Group(); scene.add(cloudG);
+    var cl = [];
+    for (var i = 0; i < 11; i++) {
+      var a = i / 11 * Math.PI * 2 + Math.random() * 0.3;
+      var c = K.cloud(1.4 + Math.random() * 1.3), rr = 78 + Math.random() * 30;
+      c.position.set(Math.cos(a) * rr, 15 + Math.random() * 6, Math.sin(a) * rr);
+      c.lookAt(0, c.position.y, 0); c.userData.y0 = c.position.y; c.userData.ph = Math.random() * 6;
+      cloudG.add(c); cl.push(c);
+    }
+
+    // clock hands -> proper pivots
+    var tower = hubs.quiz.obj, hands = tower.userData.hands || [], pivots = [];
+    hands.forEach(function (h, idx) {
+      var len = idx === 0 ? 0.8 : 1.1;
+      var p = new T.Group(); p.position.set(0, 12.3, 2.38); tower.add(p);
+      tower.remove(h); h.position.set(0, len / 2 - 0.08, 0); h.rotation.set(0, 0, 0); p.add(h);
+      p.rotation.z = idx === 0 ? -0.6 : -2.4; pivots.push(p);
+    });
+
+    // marker above the current building
+    var marker = new T.Group();
+    var gem = K.mesh(new T.OctahedronGeometry(0.75, 0), C.teal, { ink: 0.06, matOpts: { flatShading: true } });
+    gem.scale.y = 1.35; marker.add(gem); scene.add(marker);
+
+    // courier + Pip
+    var courier = K.courier(); courier.scale.setScalar(1.35); scene.add(courier);
+    var pip = K.pip(); pip.scale.setScalar(1.25); scene.add(pip);
+    var pipBase = new T.Vector3();
+
+    // strolling students
+    var COLS = [C.teal, C.mustard, C.red, 0x7fb6e6, 0xe58fb0];
+    var students = [];
+    function student(col) {
+      var g = new T.Group(), b = new T.Group(); g.add(b);
+      var body = K.mesh(new T.CapsuleGeometry(0.34, 0.62, 4, 10), col, { ink: 0.035 }); body.position.y = 0.78; b.add(body);
+      var head = K.sph(0.3, C.skin, { ink: 0.03 }, 16, 12); head.position.y = 1.62; b.add(head);
+      var hair = K.sph(0.32, C.hair, { ink: 0.03 }, 14, 10); hair.scale.set(1, 0.62, 1.02); hair.position.set(0, 1.76, -0.04); b.add(hair);
+      var bag = K.box(0.44, 0.48, 0.22, C.wood, { ink: 0.025 }); bag.position.set(0, 0.98, -0.38); b.add(bag);
+      g.userData.body = b; g.scale.setScalar(1.3);
+      return g;
+    }
+    for (var s = 0; s < 5; s++) {
+      var st = student(COLS[s]);
+      st.userData.t = s / 5 + Math.random() * 0.05;
+      st.userData.v = (s % 2 ? -1 : 1) * (1.6 + Math.random() * 0.8);
+      st.userData.off = s % 2 ? -1.4 : 1.4;
+      st.userData.ph = Math.random() * 6;
+      scene.add(st); students.push(st);
+    }
+
+    // --- helpers ---
+    var SAMPLES = 480, pts = [];
+    for (var q = 0; q < SAMPLES; q++) pts.push(curve.getPointAt(q / SAMPLES));
+    function nearestT(v) {
+      var best = 0, bd = 1e9;
+      for (var i = 0; i < SAMPLES; i++) { var d = pts[i].distanceToSquared(v); if (d < bd) { bd = d; best = i; } }
+      return best / SAMPLES;
+    }
+    function inward(id) { return hubs[id].obj.position.clone().setY(0).multiplyScalar(-1).normalize(); }
+    function standPoint(id) { return hubs[id].obj.position.clone().setY(0).add(inward(id).multiplyScalar(INFO[id].depth)); }
+    function pose(id) {
+      var B = hubs[id].obj.position.clone(), u = inward(id), p = new T.Vector3(-u.z, 0, u.x);
+      var tall = id === 'quiz';
+      var pos = B.clone().add(u.clone().multiplyScalar(tall ? 46 : 39)).add(p.multiplyScalar(tall ? 12 : 10)); pos.y = tall ? 11.5 : 9.5;
+      var look = B.clone().add(u.clone().multiplyScalar(2)); look.y = tall ? 9.2 : 4.6;
+      return { p: pos, l: look };
+    }
+
+    // start: courier at the door of the current tab, camera high above
+    var sp0 = standPoint(cur);
+    courier.position.copy(sp0);
+    var yaw = Math.atan2(-inward(cur).x, -inward(cur).z); courier.rotation.y = yaw;
+    pip.position.copy(sp0).add(new T.Vector3(1, 3, 0));
+    cam.position.set(0, 78, 62);
+    var tw = K.camTween(cam, new T.Vector3(0, 0, 0));
+
+    var route = [], ri = 0, faceId = cur, walkAmt = 0;
+    function travel(id, first) {
+      var P = pose(id);
+      tw.to(P.p, P.l, first ? 1.8 : 1.7);
+      faceId = id;
+      var target = standPoint(id);
+      if (first) { route = []; return; }
+      var t0 = nearestT(courier.position), t1 = nearestT(target);
+      var d = t1 - t0; if (d > 0.5) d -= 1; if (d < -0.5) d += 1;
+      route = [];
+      var n = Math.max(1, Math.ceil(Math.abs(d) * 90));
+      for (var i = 0; i <= n; i++) {
+        var tt = ((t0 + d * i / n) % 1 + 1) % 1, pp = curve.getPointAt(tt), tg = curve.getTangentAt(tt);
+        // keep to the outer sidewalk side a bit
+        var nx = -tg.z, nz = tg.x, side = (pp.x * nx + pp.z * nz) > 0 ? 1 : -1;
+        route.push(new T.Vector3(pp.x + nx * side * 1.2, 0, pp.z + nz * side * 1.2));
+      }
+      route.push(target);
+      ri = 0;
+    }
+
+    // hover + click
+    var pickables = ORDER.map(function (id) { return hubs[id].obj; });
+    var spring = {}; ORDER.forEach(function (id) { spring[id] = { s: 1, v: 0 }; });
+    var hover = null, tag = $('#tag'), down = null;
+    function hubOf(o) { while (o) { for (var i = 0; i < ORDER.length; i++) if (hubs[ORDER[i]].obj === o) return ORDER[i]; o = o.parent; } return null; }
+    function setHover(id) {
+      if (id === hover) return;
+      hover = id;
+      stage.classList.toggle('hot', !!id);
+      tag.classList.toggle('on', !!id);
+      if (id) {
+        spring[id].v += 2.2;
+        $('#tagName').textContent = INFO[id].name;
+        $('#tagSub').textContent = id === cur ? 'You are here' : 'Go to ' + INFO[id].room;
+      }
+    }
+    stage.addEventListener('pointermove', function (e) { var h = k.pick(e, pickables); setHover(h ? hubOf(h.object) : null); });
+    stage.addEventListener('pointerleave', function () { setHover(null); });
+    stage.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY }; });
+    stage.addEventListener('pointerup', function (e) {
+      if (!down || Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 6) return;
+      var h = k.pick(e, pickables), id = h ? hubOf(h.object) : null;
+      if (id) { go(id, 'band'); $('#tagSub').textContent = 'You are here'; }
+    });
+
+    var tmp = new T.Vector3();
+    k.onFrame(function (dt, t) {
+      tw.update(dt);
+      // clouds + clock
+      cloudG.rotation.y += dt * 0.012;
+      for (var i = 0; i < cl.length; i++) cl[i].position.y = cl[i].userData.y0 + Math.sin(t * 0.5 + cl[i].userData.ph) * 0.6;
+      if (pivots[1]) pivots[1].rotation.z -= dt * 0.9;
+      if (pivots[0]) pivots[0].rotation.z -= dt * 0.075;
+
+      // building springs
+      ORDER.forEach(function (id) {
+        var sp = spring[id], target = id === hover ? 1.05 : 1;
+        sp.v += (target - sp.s) * 160 * dt; sp.v *= Math.exp(-11 * dt); sp.s += sp.v * dt;
+        hubs[id].obj.scale.set(sp.s, sp.s, sp.s);
+      });
+
+      // marker over current building
+      var mb = hubs[cur].obj.position;
+      marker.position.lerp(tmp.set(mb.x, INFO[cur].top + 2.4 + Math.sin(t * 2.4) * 0.35, mb.z), 1 - Math.exp(-5 * dt));
+      gem.rotation.y += dt * 1.6;
+
+      // courier walking route
+      var moving = false;
+      if (ri < route.length) {
+        var wp = route[ri], dx = wp.x - courier.position.x, dz = wp.z - courier.position.z, dist = Math.sqrt(dx * dx + dz * dz), step = 8.5 * dt;
+        if (dist <= step) { courier.position.x = wp.x; courier.position.z = wp.z; ri++; }
+        else { courier.position.x += dx / dist * step; courier.position.z += dz / dist * step; }
+        if (dist > 0.01) { var ty = Math.atan2(dx, dz), dy = ((ty - yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; yaw += dy * Math.min(1, dt * 12); }
+        moving = true;
+      } else {
+        var fu = inward(faceId), fy = Math.atan2(-fu.x, -fu.z), d2 = ((fy - yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        yaw += d2 * Math.min(1, dt * 6);
+      }
+      courier.rotation.y = yaw;
+      walkAmt += ((moving ? 1 : 0) - walkAmt) * Math.min(1, dt * 8);
+      courier.userData.walk(t, walkAmt);
+      courier.position.y = moving ? Math.abs(Math.sin(t * 9)) * 0.08 : 0;
+
+      // Pip flies at the courier's shoulder
+      var cy = Math.cos(yaw), sy = Math.sin(yaw), ox = -1.2, oz = -0.4;
+      pipBase.lerp(tmp.set(courier.position.x + ox * cy + oz * sy, 3.1, courier.position.z - ox * sy + oz * cy), 1 - Math.exp(-4 * dt));
+      pip.position.set(pipBase.x, pipBase.y + Math.sin(t * 3.2) * 0.22, pipBase.z);
+      pip.rotation.y = yaw + Math.sin(t * 1.3) * 0.25;
+      pip.userData.flap(t, moving ? 18 : 11);
+
+      // students
+      for (var s2 = 0; s2 < students.length; s2++) {
+        var st = students[s2], u = st.userData;
+        u.t = ((u.t + u.v * dt / LEN) % 1 + 1) % 1;
+        var pp = curve.getPointAt(u.t), tg = curve.getTangentAt(u.t);
+        st.position.set(pp.x - tg.z * u.off, 0, pp.z + tg.x * u.off);
+        st.rotation.y = Math.atan2(tg.x * Math.sign(u.v), tg.z * Math.sign(u.v));
+        u.body.position.y = Math.abs(Math.sin(t * 7 + u.ph)) * 0.12;
+        u.body.rotation.z = Math.sin(t * 7 + u.ph) * 0.06;
+      }
+
+      // hover tag follows the building
+      if (hover) {
+        var hb = hubs[hover].obj.position, pr = k.project(tmp.set(hb.x, INFO[hover].top * spring[hover].s + 0.8, hb.z));
+        tag.style.left = pr.x + 'px'; tag.style.top = Math.max(64, pr.y) + 'px';
+      }
+    });
+
+    var shown = true;
+    world = {
+      travel: travel,
+      visible: function (v) { if (v === shown) return; shown = v; if (v) k.play(); else k.pause(); }
+    };
+    travel(cur, true);
+    onScroll();
+  }
+
+  go(cur, 'init');
+  var fontsReady = document.fonts && document.fonts.load ? Promise.all([
+    document.fonts.load('800 64px "Bricolage Grotesque"'), document.fonts.load('600 16px "Figtree"')
+  ]) : Promise.resolve();
+  Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 1500); })]).then(build, build);
+})();
+</script>
+</body>
+</html>

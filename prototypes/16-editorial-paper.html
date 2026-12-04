@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16 · Minimal Paper &amp; Ink — The Learning Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FCFCFA;
+      --surface: #FFFFFF;
+      --wash: #F4F4F1;
+      --ink: #18181B;
+      --muted: #71717A;
+      --hairline: #E4E4E7;
+      --cobalt: #2563EB;
+      --emerald: #15803D;
+      --rose: #BE123C;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: 92px;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .editorial-page {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ---- Quiet Masthead ---- */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 0 18px;
+      border-bottom: 1px solid var(--hairline);
+      flex-wrap: wrap;
+    }
+
+    .wordmark-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .wordmark {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .wordmark-issue {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .quiet-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .quiet-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 6px 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .quiet-tab:hover {
+      color: var(--ink);
+    }
+
+    .quiet-tab.is-active {
+      color: var(--ink);
+    }
+
+    .quiet-tab.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background: var(--ink);
+    }
+
+    .quiet-telemetry {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hub-panel {
+      display: none;
+      padding-top: 38px;
+    }
+
+    .hub-panel.is-active {
+      display: block;
+    }
+
+    /* ---- Minimal Links & Buttons ---- */
+    .text-link-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cobalt);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .text-link-btn:hover {
+      text-decoration-color: var(--cobalt);
+    }
+
+    .paper-btn {
+      appearance: none;
+      border: 1px solid #D4D4D8;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .paper-btn:hover {
+      border-color: var(--ink);
+      background: var(--wash);
+    }
+
+    .paper-btn--ink {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .paper-btn--ink:hover {
+      background: #27272A;
+    }
+
+    .paper-btn--subtle {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+    }
+
+    .paper-btn--subtle:hover {
+      color: var(--ink);
+      background: var(--wash);
+      border-color: transparent;
+    }
+
+    .serif-h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 42px;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .serif-h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       HUB 1: SERENE SEARCH ENGINE
+    ============================================================ */
+    .search-stage-header {
+      max-width: 680px;
+      margin: 26px auto 34px;
+      text-align: center;
+    }
+
+    .search-pill-form {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #D4D4D8;
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 7px 8px 7px 18px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-pill-form:focus-within {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+    }
+
+    .search-pill-input {
+      border: 0;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    .search-pill-input::placeholder {
+      color: #A1A1AA;
+    }
+
+    .search-filters-line {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .filter-text-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 3px 0;
+      border-bottom: 1.5px solid transparent;
+    }
+
+    .filter-text-btn:hover {
+      color: var(--ink);
+    }
+
+    .filter-text-btn.is-active {
+      color: var(--cobalt);
+      font-weight: 500;
+      border-bottom-color: var(--cobalt);
+    }
+
+    .prompt-suggestions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .prompt-chip {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .prompt-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .search-folio-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 52px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 32px;
+      align-items: start;
+    }
+
+    .result-entry {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .result-entry:first-child {
+      padding-top: 4px;
+    }
+
+    .result-entry-kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .result-entry-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 5px 0 6px;
+    }
+
+    .result-entry-title button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      color: var(--ink);
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .result-entry-title button:hover {
+      color: var(--cobalt);
+    }
+
+    .result-entry-snippet {
+      margin: 0 0 8px;
+      color: #52525B;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .result-entry-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .knowledge-margin {
+      border-left: 1.5px solid var(--cobalt);
+      padding-left: 20px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .formula-line {
+      margin: 12px 0;
+      padding: 10px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       HUB 2: CURRICULUM PATH & TITRATION
+    ============================================================ */
+    .path-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 54px;
+      align-items: start;
+    }
+
+    .syllabus-header {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 10px;
+    }
+
+    .syllabus-list {
+      position: relative;
+    }
+
+    .syllabus-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .syllabus-row:hover .syllabus-title {
+      color: var(--cobalt);
+    }
+
+    .syllabus-node-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .node-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .node-dot.is-done {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .node-dot.is-active {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .syllabus-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 3px 0 6px;
+      transition: color 0.15s ease;
+    }
+
+    .syllabus-row.is-selected {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.03), transparent);
+    }
+
+    .margin-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .pip-vignette {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pip-italic-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      margin: 2px 0 0;
+    }
+
+    .titration-study {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ph-editorial-num {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .paper-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: #D4D4D8;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .paper-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--ink);
+      cursor: pointer;
+    }
+
+    .paper-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--paper);
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       HUB 3: ULTRA-QUIET CO-WORKING STUDY ROOMS
+    ============================================================ */
+    .rooms-bar {
+      display: flex;
+      gap: 24px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      overflow-x: auto;
+    }
+
+    .room-tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 4px 0;
+      text-align: left;
+      cursor: pointer;
+      color: var(--muted);
+      border-bottom: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+
+    .room-tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .room-tab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .dot-single {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .dot-single--muted {
+      background: var(--ink);
+    }
+
+    .study-split {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    .timer-folio {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .timer-serif-clock {
+      font-family: var(--font-serif);
+      font-size: 62px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin: 10px 0 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-editor-quiet {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .underline-input {
+      border: 0;
+      border-bottom: 1px solid #D4D4D8;
+      background: transparent;
+      padding: 7px 0;
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+    }
+
+    .underline-input:focus {
+      border-bottom-color: var(--cobalt);
+    }
+
+    .quiet-roster {
+      padding-top: 18px;
+    }
+
+    .roster-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13.5px;
+    }
+
+    .roster-status-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .qa-compose-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .qa-note {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .qa-reply-line {
+      margin-top: 12px;
+      padding-left: 16px;
+      border-left: 1.5px solid var(--hairline);
+      font-size: 13.5px;
+      color: #52525B;
+    }
+
+    /* ============================================================
+       HUB 4: QUIET QUIZ FOLIO
+    ============================================================ */
+    .quiz-folio {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .quiz-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .quiz-option-row {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--hairline);
+      background: transparent;
+      padding: 15px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      font-size: 15px;
+      transition: background 0.12s ease;
+    }
+
+    .quiz-option-row:hover:not(:disabled) {
+      background: var(--wash);
+    }
+
+    .quiz-option-row.is-right {
+      background: rgba(21, 128, 61, 0.07);
+      color: var(--emerald);
+      font-weight: 500;
+    }
+
+    .quiz-option-row.is-wrong {
+      background: rgba(190, 18, 60, 0.06);
+      color: var(--rose);
+    }
+
+    .quiz-explain-margin {
+      margin-top: 24px;
+      padding-left: 18px;
+      border-left: 1.5px solid var(--ink);
+    }
+
+    /* ============================================================
+       HUB 5: VIRTUAL LAB
+    ============================================================ */
+    .lab-folio {
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .lab-frame {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      height: 470px;
+      overflow: hidden;
+    }
+
+    .lab-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .obs-item {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+    }
+
+    .obs-box {
+      width: 16px;
+      height: 16px;
+      border: 1px solid #A1A1AA;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+    }
+
+    .obs-item.is-done .obs-box {
+      border-color: var(--ink);
+      background: var(--ink);
+    }
+
+    .obs-item.is-done .obs-text {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-color: #D4D4D8;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 900px) {
+      .search-folio-grid,
+      .path-layout,
+      .study-split,
+      .lab-folio {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .knowledge-margin {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .editorial-page {
+        padding: 0 18px;
+      }
+      .serif-h1 {
+        font-size: 32px;
+      }
+      .quiet-nav {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="editorial-page">
+    <header class="masthead">
+      <div class="wordmark-group">
+        <span class="wordmark">The Learning Labs</span>
+        <span class="wordmark-issue">Chemistry Folio</span>
+      </div>
+
+      <nav class="quiet-nav" aria-label="Primary sections">
+        <button type="button" class="quiet-tab" data-tab="search">Search</button>
+        <button type="button" class="quiet-tab" data-tab="path">Curriculum</button>
+        <button type="button" class="quiet-tab" data-tab="groups">Study Rooms</button>
+        <button type="button" class="quiet-tab" data-tab="quiz">Drill</button>
+        <button type="button" class="quiet-tab" data-tab="lab">Virtual Lab</button>
+      </nav>
+
+      <div class="quiet-telemetry">
+        <span>12d streak</span>
+        <span>·</span>
+        <span id="editorialXP">590 xp</span>
+      </div>
+    </header>
+
+    <!-- ==========================================================
+         HUB 1: GOOGLE-SERENE SEARCH ENGINE
+    ========================================================== -->
+    <section id="panel-search" class="hub-panel">
+      <div class="search-stage-header">
+        <div class="kicker">Index &amp; Reference</div>
+        <h1 class="serif-h1" style="margin-top:8px;">What would you like to study?</h1>
+
+        <form id="searchForm" class="search-pill-form">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex-shrink:0;color:#71717A;">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="12.2" y1="12.2" x2="16" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input id="searchInput" class="search-pill-input" type="search" placeholder="Search titration curves, mole ratios, VSEPR, equilibrium..." autocomplete="off" />
+          <button type="submit" class="paper-btn paper-btn--ink">Search</button>
+        </form>
+
+        <div class="search-filters-line">
+          <button type="button" class="filter-text-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-text-btn" data-filter="notes">Notes</button>
+          <button type="button" class="filter-text-btn" data-filter="labs">Virtual Labs</button>
+          <button type="button" class="filter-text-btn" data-filter="quizzes">Quizzes</button>
+          <button type="button" class="filter-text-btn" data-filter="clips">Clips</button>
+        </div>
+
+        <div class="prompt-suggestions">
+          <span>Try:</span>
+          <button type="button" class="prompt-chip" data-q="titration">titration</button>
+          <button type="button" class="prompt-chip" data-q="stoichiometry">stoichiometry</button>
+          <button type="button" class="prompt-chip" data-q="bonding">bonding</button>
+          <button type="button" class="prompt-chip" data-q="equilibrium">equilibrium</button>
+          <button type="button" class="prompt-chip" data-q="organic">organic</button>
+          <button type="button" class="prompt-chip" data-q="">reset</button>
+        </div>
+      </div>
+
+      <div class="search-folio-grid">
+        <div>
+          <div id="resultsCountLine" class="kicker" style="margin-bottom:14px;">11 entries</div>
+          <div id="resultsList"></div>
+        </div>
+
+        <aside id="knowledgeMargin" class="knowledge-margin"></aside>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         HUB 2: CURRICULUM PATH & TITRATION
+    ========================================================== -->
+    <section id="panel-path" class="hub-panel">
+      <div class="path-layout">
+        <div>
+          <div class="syllabus-header">
+            <div class="kicker">Chemistry Syllabus · Units 01–08</div>
+            <h1 class="serif-h1" style="margin-top:6px;">Structured Learning Path</h1>
+          </div>
+          <div id="syllabusList" class="syllabus-list"></div>
+        </div>
+
+        <aside class="margin-rail">
+          <div class="pip-vignette">
+            <div id="pathPipMount" style="flex-shrink:0;"></div>
+            <div>
+              <div class="kicker">Margin Note · Pip</div>
+              <p id="pathPipNote" class="pip-italic-note">Adjust NaOH toward 25.0 mL to observe the sharp neutral inflection at pH 7.00.</p>
+            </div>
+          </div>
+
+          <div class="titration-study">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <span class="kicker">Titration Study</span>
+              <span id="titrationStageText" style="font-size:12px;color:var(--cobalt);font-weight:500;">Acidic</span>
+            </div>
+
+            <div style="display:flex;align-items:baseline;justify-content:space-between;">
+              <div>
+                <div class="kicker" style="font-size:10.5px;">Solution pH</div>
+                <div id="phVal" class="ph-editorial-num">1.00</div>
+              </div>
+              <div style="text-align:right;">
+                <div id="volVal" style="font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;">0.0 mL NaOH</div>
+                <div style="display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--muted);">
+                  <span id="indicatorSwatch" style="width:10px;height:10px;border-radius:50%;border:1px solid #D4D4D8;background:#E8F4FA;display:inline-block;"></span>
+                  <span id="indicatorName">Colorless</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <input id="titrationSlider" class="paper-slider" type="range" min="0" max="50" step="0.5" value="0" aria-label="Volume of NaOH added in milliliters" />
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px;">
+                <span>0 mL</span>
+                <span>25 mL (Equivalence)</span>
+                <span>50 mL</span>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
+              <button type="button" class="paper-btn" data-vol="0">0 mL</button>
+              <button type="button" class="paper-btn" data-vol="12.5">12.5 mL</button>
+              <button type="button" class="paper-btn" data-vol="25">25.0 mL</button>
+              <button type="button" class="paper-btn" data-vol="35">35.0 mL</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         HUB 3: ULTRA-QUIET CO-WORKING STUDY ROOMS
+    ========================================================== -->
+    <section id="panel-groups" class="hub-panel">
+      <div style="margin-bottom:22px;">
+        <div class="kicker">Zero-Video Co-Working</div>
+        <h1 class="serif-h1" style="margin-top:6px;">Quiet Study Rooms</h1>
+      </div>
+
+      <div id="roomsBar" class="rooms-bar"></div>
+
+      <div class="study-split">
+        <div>
+          <div class="timer-folio">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span id="pomoModeLabel" class="kicker">Focus Interval</span>
+              <span id="pomoStateText" style="font-size:12px;color:var(--muted);">Paused</span>
+            </div>
+            <div id="pomoClock" class="timer-serif-clock">50:00</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="pomoStartBtn" class="paper-btn paper-btn--ink">Start</button>
+              <button type="button" id="pomoPauseBtn" class="paper-btn">Pause</button>
+              <button type="button" id="pomoResetBtn" class="paper-btn paper-btn--subtle">Reset</button>
+              <button type="button" id="pomoModeBtn" class="paper-btn paper-btn--subtle">Switch to Break</button>
+            </div>
+          </div>
+
+          <div class="status-editor-quiet">
+            <label for="userStatusInput" class="kicker" style="display:block;margin-bottom:6px;">Your Presence Tag</label>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <input id="userStatusInput" class="underline-input" type="text" value="Grinding Organic Chem" maxlength="48" />
+              <button type="button" id="saveStatusBtn" class="paper-btn" style="flex-shrink:0;">Save</button>
+            </div>
+            <div id="statusSavedNote" style="font-size:11.5px;color:var(--cobalt);margin-top:5px;min-height:16px;"></div>
+          </div>
+
+          <div class="quiet-roster">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+              <span class="kicker">In This Room</span>
+              <span id="roomOnlineText" style="font-size:12px;color:var(--muted);">14 present</span>
+            </div>
+            <div id="rosterList"></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="margin-bottom:16px;">
+            <h2 id="roomHeading" class="serif-h2"></h2>
+            <div id="roomSubheading" style="font-size:13.5px;color:var(--muted);margin-top:4px;"></div>
+          </div>
+
+          <form id="qaForm" class="qa-compose-row">
+            <input id="qaInput" class="underline-input" type="text" placeholder="Post a question or quiet check-in to this room..." required />
+            <button type="submit" class="paper-btn paper-btn--ink" style="flex-shrink:0;">Post</button>
+          </form>
+
+          <div id="qaList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         HUB 4: QUIZ FOLIO
+    ========================================================== -->
+    <section id="panel-quiz" class="hub-panel">
+      <div class="quiz-folio">
+        <div class="quiz-meta-strip">
+          <span id="quizCounter">Question 1 of 3</span>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <span id="quizScoreLine">Score: 0 / 3</span>
+            <button type="button" id="quizResetBtn" class="text-link-btn">Restart</button>
+          </div>
+        </div>
+
+        <div id="quizBody" style="padding-top:26px;"></div>
+
+        <div class="pip-vignette" style="margin-top:34px;border-top:1px solid var(--hairline);border-bottom:0;padding-top:22px;">
+          <div id="quizPipMount" style="flex-shrink:0;"></div>
+          <div>
+            <div class="kicker">Examiner · Pip</div>
+            <p id="quizPipNote" class="pip-italic-note">Take your time with each stoichiometric relation before marking an answer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         HUB 5: VIRTUAL LAB
+    ========================================================== -->
+    <section id="panel-lab" class="hub-panel">
+      <div style="margin-bottom:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
+        <div>
+          <div class="kicker">Interactive Simulation</div>
+          <h1 id="labTitle" class="serif-h1" style="margin-top:6px;"></h1>
+          <p id="labObjective" style="margin:8px 0 0;color:var(--muted);max-width:680px;"></p>
+        </div>
+        <a id="labExtLink" href="#" target="_blank" rel="noopener noreferrer" class="paper-btn">Open in New Tab</a>
+      </div>
+
+      <div class="lab-folio">
+        <div class="lab-frame">
+          <iframe id="labIframe" title="PhET Acid-Base Solutions Simulation" loading="lazy"></iframe>
+        </div>
+
+        <div>
+          <div class="pip-vignette">
+            <div id="labPipMount" style="flex-shrink:0;"></div>
+            <div>
+              <div class="kicker">Lab Notes · Pip</div>
+              <p id="labPipNote" class="pip-italic-note">Record all three bench observations to confirm how ionization governs conductivity.</p>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-bottom:10px;border-bottom:1px solid var(--hairline);">
+            <span class="kicker">Observation Checklist</span>
+            <span id="labProgress" style="font-size:12px;color:var(--muted);">0 of 3 recorded</span>
+          </div>
+
+          <div id="labChecklist"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="shared-data.js"></script>
+  <script>
+    (function () {
+      var D = window.ProtoData;
+      var K = window.ProtoKit;
+
+      var state = {
+        tab: K.getInitialTab('search'),
+        xp: 590,
+        query: '',
+        filter: 'all',
+        selectedUnit: 'acid-base',
+        titrationVol: 0,
+        activeRoomId: D.STUDY_GROUPS[0].id,
+        userStatus: 'Grinding Organic Chem',
+        rooms: D.STUDY_GROUPS.map(function (g) {
+          return {
+            id: g.id,
+            name: g.name,
+            topic: g.topic,
+            online: g.online,
+            cycleFocus: g.cycleFocus,
+            cycleBreak: g.cycleBreak,
+            roomStatus: g.roomStatus,
+            members: g.members.slice(),
+            qa: g.qa.map(function (q) {
+              return { id: q.id, author: q.author, tag: q.tag, time: q.time, text: q.text, replies: q.replies.slice() };
+            })
+          };
+        }),
+        pomo: {
+          mode: 'focus',
+          secondsLeft: D.STUDY_GROUPS[0].cycleFocus * 60,
+          running: false,
+          timerId: null
+        },
+        quiz: {
+          idx: 0,
+          answers: {},
+          score: 0
+        },
+        labDone: {}
+      };
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function updateXP() {
+        document.getElementById('editorialXP').textContent = state.xp + ' xp';
+      }
+
+      function switchTab(tab) {
+        state.tab = tab;
+        var tabs = document.querySelectorAll('.quiet-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle('is-active', tabs[i].getAttribute('data-tab') === tab);
+        }
+        var panels = document.querySelectorAll('.hub-panel');
+        for (var j = 0; j < panels.length; j++) {
+          panels[j].classList.toggle('is-active', panels[j].id === 'panel-' + tab);
+        }
+      }
+
+      /* ---- HUB 1: SEARCH ---- */
+      function renderSearch() {
+        var res = D.search(state.query);
+        var items = res.results.filter(function (item) {
+          return state.filter === 'all' || item.type === state.filter;
+        });
+
+        document.getElementById('resultsCountLine').textContent =
+          items.length + ' entr' + (items.length === 1 ? 'y' : 'ies') +
+          (state.query ? (' for "' + state.query + '"') : '');
+
+        var listEl = document.getElementById('resultsList');
+        if (!items.length) {
+          listEl.innerHTML =
+            '<div style="padding:28px 0;color:var(--muted);">No archive entries matched that query. Try <em>titration</em>, <em>stoichiometry</em>, or <em>bonding</em>.</div>';
+        } else {
+          listEl.innerHTML = items.map(function (item) {
+            var dest = item.type === 'labs' ? 'lab' : (item.type === 'quizzes' ? 'quiz' : 'path');
+            return (
+              '<article class="result-entry">' +
+                '<div class="result-entry-kicker">' + esc(item.subtitle) + '</div>' +
+                '<h2 class="result-entry-title"><button type="button" data-open="' + dest + '">' + esc(item.title) + '</button></h2>' +
+                '<p class="result-entry-snippet">' + esc(item.snippet) + '</p>' +
+                '<div class="result-entry-meta">' + esc(item.meta) + '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          var openBtns = listEl.querySelectorAll('[data-open]');
+          for (var i = 0; i < openBtns.length; i++) {
+            openBtns[i].addEventListener('click', function () {
+              switchTab(this.getAttribute('data-open'));
+            });
+          }
+        }
+
+        var marginEl = document.getElementById('knowledgeMargin');
+        if (res.knowledge) {
+          var k = res.knowledge;
+          marginEl.innerHTML =
+            '<div class="kicker" style="color:var(--cobalt);">Reference Entry</div>' +
+            '<h2 class="serif-h2" style="margin-top:6px;">' + esc(k.title) + '</h2>' +
+            '<div class="formula-line">' + esc(k.formula) + '</div>' +
+            '<p style="margin:0 0 14px;font-size:13.5px;color:#52525B;line-height:1.6;">' + esc(k.summary) + '</p>' +
+            '<button type="button" id="openKnowledgeUnit" class="text-link-btn">Open unit in curriculum &rarr;</button>';
+          document.getElementById('openKnowledgeUnit').addEventListener('click', function () {
+            if (k.unitId) state.selectedUnit = k.unitId;
+            switchTab('path');
+            renderPath();
+          });
+        } else {
+          marginEl.innerHTML =
+            '<div class="kicker">Index Note</div>' +
+            '<p style="margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6;">Query terms such as <em>titration</em>, <em>stoichiometry</em>, <em>bonding</em>, or <em>equilibrium</em> surface concise reference entries here.</p>';
+        }
+      }
+
+      /* ---- HUB 2: CURRICULUM & TITRATION ---- */
+      function renderPath() {
+        var listEl = document.getElementById('syllabusList');
+        listEl.innerHTML = D.TOPICS.map(function (t) {
+          var dotCls = 'node-dot' + (t.status === 'done' ? ' is-done' : (t.status === 'active' ? ' is-active' : ''));
+          var rowCls = 'syllabus-row' + (state.selectedUnit === t.id ? ' is-selected' : '');
+          var marker = t.status === 'done'
+            ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6.5 4.8,9.2 10,3" stroke="#FFFFFF" stroke-width="1.6"/></svg>'
+            : esc(t.num);
+          return (
+            '<div class="' + rowCls + '" data-unit="' + esc(t.id) + '">' +
+              '<div class="syllabus-node-col"><div class="' + dotCls + '">' + marker + '</div></div>' +
+              '<div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">' +
+                  '<span class="kicker">Unit ' + esc(t.num) + ' · ' + esc(t.unit) + '</span>' +
+                  '<span style="font-size:12px;color:var(--muted);">' + esc(t.status) + ' · ' + t.xp + ' xp</span>' +
+                '</div>' +
+                '<h2 class="syllabus-title">' + esc(t.title) + '</h2>' +
+                '<div style="font-size:13px;color:var(--muted);margin-bottom:6px;">' + esc(t.summary) + '</div>' +
+                '<div style="font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;">' + esc(t.formula) + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        var rows = listEl.querySelectorAll('.syllabus-row');
+        for (var i = 0; i < rows.length; i++) {
+          rows[i].addEventListener('click', function () {
+            state.selectedUnit = this.getAttribute('data-unit');
+            renderPath();
+          });
+        }
+
+        renderTitration();
+      }
+
+      function renderTitration() {
+        var r = D.calcTitrationPH(state.titrationVol);
+        document.getElementById('phVal').textContent = r.ph;
+        document.getElementById('volVal').textContent = r.vol.toFixed(1) + ' mL NaOH';
+        document.getElementById('titrationStageText').textContent = r.stage;
+        document.getElementById('indicatorName').textContent = r.indicator;
+        document.getElementById('indicatorSwatch').style.background = r.colorHex;
+
+        var isEq = Math.abs(r.vol - 25) < 0.6;
+        document.getElementById('pathPipMount').innerHTML = K.pipSvg({
+          size: 46,
+          accent: '#2563EB',
+          ink: '#18181B',
+          body: '#FCFCFA',
+          trim: '#71717A',
+          mood: isEq ? 'cheer' : 'idle'
+        });
+        document.getElementById('pathPipNote').textContent = isEq
+          ? 'Exact neutralization at 25.0 mL — equal moles of HCl and NaOH leave pH 7.00.'
+          : (r.phNum < 7
+            ? 'Adjust NaOH toward 25.0 mL to observe the sharp neutral inflection at pH 7.00.'
+            : 'Beyond equivalence, excess hydroxide shifts phenolphthalein into deep pink.');
+      }
+
+      /* ---- HUB 3: STUDY ROOMS ---- */
+      function getActiveRoom() {
+        return state.rooms.filter(function (r) { return r.id === state.activeRoomId; })[0] || state.rooms[0];
+      }
+
+      function fmtClock(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function stopPomo() {
+        if (state.pomo.timerId) {
+          clearInterval(state.pomo.timerId);
+          state.pomo.timerId = null;
+        }
+        state.pomo.running = false;
+      }
+
+      function renderPomo() {
+        document.getElementById('pomoClock').textContent = fmtClock(state.pomo.secondsLeft);
+        document.getElementById('pomoModeLabel').textContent = state.pomo.mode === 'focus' ? 'Focus Interval' : 'Quiet Break';
+        document.getElementById('pomoStateText').textContent = state.pomo.running ? 'Running' : 'Paused';
+        document.getElementById('pomoModeBtn').textContent = state.pomo.mode === 'focus' ? 'Switch to Break' : 'Switch to Focus';
+      }
+
+      function renderGroups() {
+        var barEl = document.getElementById('roomsBar');
+        barEl.innerHTML = state.rooms.map(function (r) {
+          var cls = 'room-tab-btn' + (r.id === state.activeRoomId ? ' is-active' : '');
+          return (
+            '<button type="button" class="' + cls + '" data-room="' + esc(r.id) + '">' +
+              '<span class="dot-single"></span>' +
+              '<span style="font-size:13.5px;font-weight:500;">' + esc(r.name) + '</span>' +
+              '<span style="font-size:12px;color:var(--muted);margin-left:6px;">' + r.online + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var roomBtns = barEl.querySelectorAll('.room-tab-btn');
+        for (var i = 0; i < roomBtns.length; i++) {
+          roomBtns[i].addEventListener('click', function () {
+            state.activeRoomId = this.getAttribute('data-room');
+            var r = getActiveRoom();
+            stopPomo();
+            state.pomo.mode = 'focus';
+            state.pomo.secondsLeft = r.cycleFocus * 60;
+            renderGroups();
+          });
+        }
+
+        var room = getActiveRoom();
+        document.getElementById('roomHeading').textContent = room.name;
+        document.getElementById('roomSubheading').textContent = room.topic + ' · ' + room.roomStatus;
+        document.getElementById('roomOnlineText').textContent = room.online + ' present';
+
+        var roster = [{ name: 'You (Guest)', status: state.userStatus, state: 'focus' }].concat(room.members);
+        document.getElementById('rosterList').innerHTML = roster.map(function (m) {
+          var dotCls = m.state === 'helper' ? 'dot-single dot-single--muted' : 'dot-single';
+          return (
+            '<div class="roster-line">' +
+              '<span><span class="' + dotCls + '"></span>' + esc(m.name) + '</span>' +
+              '<span class="roster-status-italic">' + esc(m.status) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('qaList').innerHTML = room.qa.map(function (q) {
+          var reps = (q.replies || []).map(function (rep) {
+            return '<div class="qa-reply-line"><strong>' + esc(rep.author) + '</strong> — ' + esc(rep.text) + '</div>';
+          }).join('');
+          return (
+            '<article class="qa-note">' +
+              '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;color:var(--muted);margin-bottom:6px;">' +
+                '<span><strong style="color:var(--ink);font-weight:500;">' + esc(q.author) + '</strong> · <em>' + esc(q.tag) + '</em></span>' +
+                '<span>' + esc(q.time) + '</span>' +
+              '</div>' +
+              '<div style="font-size:14.5px;line-height:1.55;">' + esc(q.text) + '</div>' +
+              reps +
+            '</article>'
+          );
+        }).join('');
+
+        renderPomo();
+      }
+
+      /* ---- HUB 4: QUIZ FOLIO ---- */
+      function renderQuiz() {
+        var qs = D.QUIZ_QUESTIONS;
+        var q = qs[state.quiz.idx];
+        var chosen = state.quiz.answers[q.id];
+        var answered = typeof chosen === 'number';
+        var isRight = answered && chosen === q.correct;
+
+        document.getElementById('quizCounter').textContent = 'Question ' + (state.quiz.idx + 1) + ' of ' + qs.length + ' · ' + q.topic;
+        document.getElementById('quizScoreLine').textContent = 'Score: ' + state.quiz.score + ' / ' + qs.length;
+
+        var letters = ['a.', 'b.', 'c.', 'd.'];
+        var optsHtml = q.options.map(function (opt, idx) {
+          var cls = 'quiz-option-row';
+          if (answered) {
+            if (idx === q.correct) cls += ' is-right';
+            else if (idx === chosen) cls += ' is-wrong';
+          }
+          return (
+            '<button type="button" class="' + cls + '" data-opt="' + idx + '" ' + (answered ? 'disabled' : '') + '>' +
+              '<span style="color:var(--muted);">' + letters[idx] + '</span>' +
+              '<span>' + esc(opt) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var explainHtml = answered
+          ? '<div class="quiz-explain-margin">' +
+              '<div class="kicker" style="color:' + (isRight ? 'var(--emerald)' : 'var(--rose)') + ';">' +
+                (isRight ? 'Correct (+25 xp)' : 'Explanation') +
+              '</div>' +
+              '<p style="margin:6px 0 14px;color:#52525B;">' + esc(q.explain) + '</p>' +
+              (state.quiz.idx < qs.length - 1
+                ? '<button type="button" id="nextQuizBtn" class="paper-btn paper-btn--ink">Next Question</button>'
+                : '<button type="button" id="restartQuizBtn" class="paper-btn paper-btn--ink">Finish &amp; Restart</button>') +
+            '</div>'
+          : '';
+
+        document.getElementById('quizBody').innerHTML =
+          '<h2 class="serif-h2" style="font-size:30px;line-height:1.25;">' + esc(q.prompt) + '</h2>' +
+          '<div style="margin:12px 0 22px;font-size:13px;color:var(--muted);">' + esc(q.formula) + '</div>' +
+          '<div style="border-top:1px solid var(--hairline);">' + optsHtml + '</div>' +
+          explainHtml;
+
+        var optBtns = document.querySelectorAll('#quizBody [data-opt]');
+        for (var i = 0; i < optBtns.length; i++) {
+          optBtns[i].addEventListener('click', function () {
+            var idx = Number(this.getAttribute('data-opt'));
+            if (typeof state.quiz.answers[q.id] === 'number') return;
+            state.quiz.answers[q.id] = idx;
+            if (idx === q.correct) {
+              state.quiz.score += 1;
+              state.xp += 25;
+              updateXP();
+            }
+            renderQuiz();
+          });
+        }
+
+        var nextBtn = document.getElementById('nextQuizBtn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            state.quiz.idx += 1;
+            renderQuiz();
+          });
+        }
+        var resBtn = document.getElementById('restartQuizBtn');
+        if (resBtn) {
+          resBtn.addEventListener('click', resetQuiz);
+        }
+
+        document.getElementById('quizPipMount').innerHTML = K.pipSvg({
+          size: 46,
+          accent: '#2563EB',
+          ink: '#18181B',
+          body: '#FCFCFA',
+          trim: '#71717A',
+          mood: isRight ? 'cheer' : 'idle'
+        });
+        document.getElementById('quizPipNote').textContent = !answered
+          ? 'Take your time with each stoichiometric relation before marking an answer.'
+          : (isRight
+            ? 'Well reasoned — your mole ratio and equilibrium logic hold cleanly.'
+            : 'Read the margin proof closely to see where proton or mole stoichiometry shifts.');
+      }
+
+      function resetQuiz() {
+        state.quiz.idx = 0;
+        state.quiz.answers = {};
+        state.quiz.score = 0;
+        renderQuiz();
+      }
+
+      /* ---- HUB 5: VIRTUAL LAB ---- */
+      function renderLab() {
+        var lab = D.LAB_SIM;
+        document.getElementById('labTitle').textContent = lab.title;
+        document.getElementById('labObjective').textContent = lab.objective;
+        document.getElementById('labExtLink').href = lab.url;
+        var iframe = document.getElementById('labIframe');
+        if (!iframe.getAttribute('src')) {
+          iframe.setAttribute('src', lab.url);
+        }
+
+        var count = 0;
+        var listEl = document.getElementById('labChecklist');
+        listEl.innerHTML = lab.checklist.map(function (step) {
+          var done = !!state.labDone[step.id];
+          if (done) count += 1;
+          return (
+            '<div class="obs-item' + (done ? ' is-done' : '') + '" data-step="' + esc(step.id) + '" role="checkbox" aria-checked="' + done + '" tabindex="0">' +
+              '<div class="obs-box">' +
+                (done ? '<svg width="10" height="10" viewBox="0 0 12 12" fill="none"><polyline points="2,6.5 4.8,9.2 10,3" stroke="#FFFFFF" stroke-width="1.8"/></svg>' : '') +
+              '</div>' +
+              '<div class="obs-text" style="font-size:13.5px;line-height:1.55;">' + esc(step.text) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        var items = listEl.querySelectorAll('.obs-item');
+        for (var i = 0; i < items.length; i++) {
+          var toggle = function () {
+            var id = this.getAttribute('data-step');
+            state.labDone[id] = !state.labDone[id];
+            if (state.labDone[id]) {
+              state.xp += 15;
+              updateXP();
+            }
+            renderLab();
+          };
+          items[i].addEventListener('click', toggle);
+          items[i].addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggle.call(this);
+            }
+          });
+        }
+
+        var allDone = count === lab.checklist.length;
+        document.getElementById('labProgress').textContent = count + ' of ' + lab.checklist.length + ' recorded';
+        document.getElementById('labPipMount').innerHTML = K.pipSvg({
+          size: 46,
+          accent: '#2563EB',
+          ink: '#18181B',
+          body: '#FCFCFA',
+          trim: '#71717A',
+          mood: allDone ? 'cheer' : 'idle'
+        });
+        document.getElementById('labPipNote').textContent = allDone
+          ? 'All three observations recorded — complete dissociation yields higher ion mobility and bulb brightness.'
+          : 'Record all three bench observations to confirm how ionization governs conductivity.';
+      }
+
+      /* ---- INIT & EVENTS ---- */
+      document.addEventListener('DOMContentLoaded', function () {
+        var navTabs = document.querySelectorAll('.quiet-tab');
+        for (var i = 0; i < navTabs.length; i++) {
+          navTabs[i].addEventListener('click', function () {
+            switchTab(this.getAttribute('data-tab'));
+          });
+        }
+
+        var searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', function () {
+          state.query = this.value;
+          renderSearch();
+        });
+        document.getElementById('searchForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          state.query = searchInput.value;
+          renderSearch();
+        });
+
+        var filterBtns = document.querySelectorAll('.filter-text-btn');
+        for (var f = 0; f < filterBtns.length; f++) {
+          filterBtns[f].addEventListener('click', function () {
+            state.filter = this.getAttribute('data-filter');
+            for (var k = 0; k < filterBtns.length; k++) {
+              filterBtns[k].classList.toggle('is-active', filterBtns[k] === this);
+            }
+            renderSearch();
+          });
+        }
+
+        var promptBtns = document.querySelectorAll('.prompt-chip');
+        for (var p = 0; p < promptBtns.length; p++) {
+          promptBtns[p].addEventListener('click', function () {
+            var q = this.getAttribute('data-q');
+            searchInput.value = q;
+            state.query = q;
+            renderSearch();
+          });
+        }
+
+        var slider = document.getElementById('titrationSlider');
+        slider.addEventListener('input', function () {
+          state.titrationVol = Number(this.value);
+          renderTitration();
+        });
+        var volBtns = document.querySelectorAll('[data-vol]');
+        for (var v = 0; v < volBtns.length; v++) {
+          volBtns[v].addEventListener('click', function () {
+            var val = Number(this.getAttribute('data-vol'));
+            state.titrationVol = val;
+            slider.value = String(val);
+            renderTitration();
+          });
+        }
+
+        document.getElementById('saveStatusBtn').addEventListener('click', function () {
+          var val = document.getElementById('userStatusInput').value.trim();
+          state.userStatus = val || 'Quiet focus';
+          document.getElementById('statusSavedNote').textContent = 'Presence tag updated.';
+          renderGroups();
+          setTimeout(function () {
+            var el = document.getElementById('statusSavedNote');
+            if (el) el.textContent = '';
+          }, 1800);
+        });
+
+        document.getElementById('qaForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var input = document.getElementById('qaInput');
+          var txt = input.value.trim();
+          if (!txt) return;
+          var room = getActiveRoom();
+          room.qa.unshift({
+            id: 'qa-' + Date.now(),
+            author: 'You (Guest)',
+            tag: state.userStatus,
+            time: 'Just now',
+            text: txt,
+            replies: []
+          });
+          input.value = '';
+          renderGroups();
+        });
+
+        document.getElementById('pomoStartBtn').addEventListener('click', function () {
+          if (state.pomo.running) return;
+          state.pomo.running = true;
+          state.pomo.timerId = setInterval(function () {
+            if (state.pomo.secondsLeft > 0) state.pomo.secondsLeft -= 1;
+            else stopPomo();
+            renderPomo();
+          }, 1000);
+          renderPomo();
+        });
+
+        document.getElementById('pomoPauseBtn').addEventListener('click', function () {
+          stopPomo();
+          renderPomo();
+        });
+
+        document.getElementById('pomoResetBtn').addEventListener('click', function () {
+          stopPomo();
+          var r = getActiveRoom();
+          state.pomo.secondsLeft = (state.pomo.mode === 'focus' ? r.cycleFocus : r.cycleBreak) * 60;
+          renderPomo();
+        });
+
+        document.getElementById('pomoModeBtn').addEventListener('click', function () {
+          stopPomo();
+          var r = getActiveRoom();
+          state.pomo.mode = state.pomo.mode === 'focus' ? 'break' : 'focus';
+          state.pomo.secondsLeft = (state.pomo.mode === 'focus' ? r.cycleFocus : r.cycleBreak) * 60;
+          renderPomo();
+        });
+
+        document.getElementById('quizResetBtn').addEventListener('click', resetQuiz);
+
+        updateXP();
+        renderSearch();
+        renderPath();
+        renderGroups();
+        renderQuiz();
+        renderLab();
+        switchTab(state.tab);
+        K.mountBar('16');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheLearningLabs · 02 Nintendo Cozy Plaza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F2F4F8;
+      --porcelain: #FFFFFF;
+      --porcelain-soft: #F8FAFC;
+      --ink: #262B36;
+      --muted: #64748B;
+      --hairline: rgba(38, 43, 54, 0.09);
+      --aqua: #00B8D9;
+      --aqua-deep: #0095B2;
+      --aqua-glow: rgba(0, 184, 217, 0.22);
+      --aqua-soft: #E6F9FD;
+      --coral: #FF5252;
+      --coral-deep: #E03E3E;
+      --coral-glow: rgba(255, 82, 82, 0.18);
+      --coral-soft: #FFF0F0;
+      --mint: #10B981;
+      --mint-soft: #ECFDF5;
+      --amber: #F59E0B;
+      --amber-soft: #FFFBEB;
+      --shadow-tile: 0 10px 26px rgba(28, 39, 64, 0.06), 0 2px 6px rgba(28, 39, 64, 0.04);
+      --shadow-float: 0 16px 38px rgba(22, 34, 58, 0.11);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(900px 420px at 15% -6%, rgba(0, 184, 217, 0.09), transparent 65%),
+        radial-gradient(820px 380px at 90% 4%, rgba(255, 82, 82, 0.07), transparent 60%),
+        var(--canvas);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .plaza-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 118px;
+    }
+
+    /* Top User Status Header (Wii / Switch Porcelain) */
+    .plaza-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 8px 16px 8px 10px;
+      box-shadow: var(--shadow-tile);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .mii-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--aqua), #38BDF8);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px rgba(0, 184, 217, 0.25);
+      flex-shrink: 0;
+    }
+
+    .user-name-line {
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.15;
+    }
+
+    .user-status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      display: inline-block;
+    }
+
+    .header-center-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .channel-pill {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--aqua-soft);
+      color: var(--aqua-deep);
+    }
+
+    .system-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .xp-chip {
+      background: var(--coral-soft);
+      color: var(--coral-deep);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+
+    /* Porcelain Channel Tile & Ring-Highlight Animations */
+    .porcelain-tile {
+      background: var(--porcelain);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      box-shadow: var(--shadow-tile);
+      padding: 22px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+    }
+
+    .ring-interactive {
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ring-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px var(--aqua), 0 14px 30px var(--aqua-glow);
+      border-color: transparent;
+    }
+
+    .ring-interactive.is-coral:hover,
+    .ring-interactive.is-coral.is-active {
+      box-shadow: 0 0 0 3px var(--coral), 0 14px 30px var(--coral-glow);
+      border-color: transparent;
+    }
+
+    .ring-interactive.is-active {
+      box-shadow: 0 0 0 3px var(--aqua), 0 14px 30px var(--aqua-glow);
+      border-color: transparent;
+    }
+
+    .plaza-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--porcelain);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(24, 39, 75, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .plaza-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 2.5px var(--aqua), 0 8px 18px var(--aqua-glow);
+    }
+
+    .plaza-btn.aqua {
+      background: var(--aqua);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .plaza-btn.coral {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .plaza-btn.coral:hover {
+      box-shadow: 0 0 0 2.5px rgba(255, 82, 82, 0.45), 0 8px 18px var(--coral-glow);
+    }
+
+    .plaza-btn.sm {
+      padding: 7px 14px;
+      font-size: 12.5px;
+    }
+
+    /* Hub Visibility */
+    .channel-view { display: none; }
+    .channel-view.is-active {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Horizontal Shelf Mechanics */
+    .shelf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .shelf-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .h-shelf {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 8px 6px 16px;
+      margin: -8px -6px 14px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+    }
+
+    .h-shelf::-webkit-scrollbar { height: 7px; }
+    .h-shelf::-webkit-scrollbar-thumb { background: rgba(38, 43, 54, 0.16); border-radius: 999px; }
+
+    /* ---- HUB 1: SEARCH CHANNEL ---- */
+    .search-plaza-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--porcelain);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 9px 10px 9px 20px;
+      box-shadow: var(--shadow-tile);
+      transition: box-shadow 0.18s ease;
+      margin-bottom: 18px;
+    }
+
+    .search-plaza-bar:focus-within {
+      box-shadow: 0 0 0 3px var(--aqua), 0 12px 28px var(--aqua-glow);
+    }
+
+    .plaza-search-input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .topic-cartridge {
+      flex: 0 0 198px;
+      background: var(--porcelain);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--shadow-tile);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cartridge-band {
+      height: 8px;
+      border-radius: 999px;
+      width: 44px;
+    }
+
+    .knowledge-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.8fr);
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0FBFE 100%);
+      border: 1px solid rgba(0, 184, 217, 0.28);
+    }
+
+    .formula-pill {
+      background: var(--porcelain-soft);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--aqua-deep);
+      overflow-x: auto;
+    }
+
+    .results-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .channel-result-tile {
+      background: var(--porcelain);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-tile);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-notes { background: var(--aqua-soft); color: var(--aqua-deep); }
+    .badge-labs { background: var(--mint-soft); color: #047857; }
+    .badge-quizzes { background: var(--coral-soft); color: var(--coral-deep); }
+    .badge-clips { background: var(--amber-soft); color: #B45309; }
+
+    /* ---- HUB 2: PATH SHELF + TITRATION CONSOLE ---- */
+    .game-tile {
+      flex: 0 0 184px;
+      background: var(--porcelain);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow-tile);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      min-height: 174px;
+      position: relative;
+    }
+
+    .game-tile-art {
+      height: 54px;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .game-tile.done .game-tile-art { background: linear-gradient(135deg, #10B981, #34D399); }
+    .game-tile.active .game-tile-art { background: linear-gradient(135deg, #00B8D9, #38BDF8); }
+    .game-tile.locked .game-tile-art { background: linear-gradient(135deg, #94A3B8, #CBD5E1); }
+
+    .tile-progress-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .tile-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--aqua);
+    }
+
+    .path-console-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 1.05fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .pip-plaza-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--porcelain-soft);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+
+    .joycon-meter {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--porcelain-soft);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: 14px 16px;
+    }
+
+    .ph-scale-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38BDF8 0%, #E0F2FE 42%, #F9A8D4 55%, #EC4899 100%);
+      position: relative;
+      margin: 8px 0 4px;
+    }
+
+    .ph-marker-dot {
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      transform: translate(-50%, -50%);
+      transition: left 0.12s ease;
+    }
+
+    .plaza-slider {
+      width: 100%;
+      accent-color: var(--aqua);
+      cursor: pointer;
+    }
+
+    /* ---- HUB 3: VIRTUAL STUDY GROUPS ---- */
+    .room-shelf-card {
+      flex: 0 0 256px;
+      background: var(--porcelain);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-tile);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .plaza-groups-layout {
+      display: grid;
+      grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.35fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .plaza-input {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      background: var(--porcelain-soft);
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      transition: box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .plaza-input:focus {
+      background: #FFFFFF;
+      box-shadow: 0 0 0 2.5px var(--aqua);
+    }
+
+    .roster-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--porcelain-soft);
+      border: 1px solid var(--hairline);
+    }
+
+    .roster-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12.5px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .pomo-console {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4FBFE 100%);
+    }
+
+    .pomo-digital {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .qa-card-item {
+      background: var(--porcelain);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-tile);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .qa-reply-box {
+      background: var(--mint-soft);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: #065F46;
+      font-weight: 600;
+    }
+
+    /* ---- HUB 4: QUIZ SHOW ---- */
+    .quiz-cartridge-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .q-pip-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-slot-dot {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: var(--porcelain);
+      border: 1px solid var(--hairline);
+      color: var(--muted);
+    }
+
+    .q-slot-dot.is-current {
+      background: var(--aqua);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 3px var(--aqua-glow);
+    }
+
+    .q-slot-dot.is-done {
+      background: var(--mint-soft);
+      color: #047857;
+    }
+
+    .quiz-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 16px;
+    }
+
+    .quiz-tile-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 20px;
+      background: var(--porcelain-soft);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .quiz-tile-btn:hover:not(:disabled) {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px var(--aqua), 0 10px 22px var(--aqua-glow);
+    }
+
+    .quiz-tile-btn.is-correct {
+      background: var(--mint-soft);
+      box-shadow: 0 0 0 3px var(--mint);
+      color: #064E3B;
+    }
+
+    .quiz-tile-btn.is-wrong {
+      background: var(--coral-soft);
+      box-shadow: 0 0 0 3px var(--coral);
+      color: #7F1D1D;
+    }
+
+    .tile-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* ---- HUB 5: VIRTUAL LAB ---- */
+    .lab-plaza-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(290px, 0.9fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .lab-screen-frame {
+      background: var(--porcelain);
+      border: 1px solid var(--hairline);
+      border-radius: 26px;
+      box-shadow: var(--shadow-tile);
+      overflow: hidden;
+    }
+
+    .lab-screen-top {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lab-screen-body {
+      height: 430px;
+      background: #EDF7FA;
+    }
+
+    .lab-screen-body iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .mission-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: var(--porcelain-soft);
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mission-step:hover {
+      box-shadow: 0 0 0 2.5px var(--aqua);
+      background: #FFFFFF;
+    }
+
+    .mission-step.is-done {
+      background: var(--mint-soft);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45);
+    }
+
+    .mission-tick {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .mission-step.is-done .mission-tick {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #FFFFFF;
+    }
+
+    /* Floating Bottom Channel Dock (clear of bottom-left ProtoKit mountBar) */
+    .bottom-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 7px 9px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .dock-btn:hover {
+      color: var(--ink);
+      background: rgba(0, 184, 217, 0.08);
+    }
+
+    .dock-btn.is-active {
+      background: var(--aqua);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px var(--aqua-glow);
+    }
+
+    @media (max-width: 1120px) {
+      /* Keep bottom-left completely clear for ProtoKit.mountBar('02') on narrower screens */
+      .bottom-dock {
+        left: auto;
+        right: 16px;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .knowledge-banner, .path-console-grid, .plaza-groups-layout, .lab-plaza-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-2x2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .plaza-shell { padding: 14px 14px 128px; }
+      .bottom-dock {
+        left: 12px;
+        right: 12px;
+        bottom: 62px;
+        justify-content: space-between;
+        overflow-x: auto;
+      }
+      .dock-label { display: none; }
+      .dock-btn { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="plaza-shell">
+    <!-- Top User Status Header -->
+    <header class="plaza-header">
+      <div class="user-pill">
+        <div class="mii-avatar">CHEM</div>
+        <div>
+          <div class="user-name-line">Alex · Cozy Plaza</div>
+          <div class="user-status-line">
+            <span class="online-dot"></span>
+            <span id="headerStatusMirror">Grinding Organic Chem</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-center-tag">
+        <span class="channel-pill" id="plazaChannelBadge">Channel 01 · Search</span>
+      </div>
+
+      <div class="system-telemetry">
+        <span class="xp-chip" id="plazaXpChip">690 XP · Lv 12</span>
+        <span id="plazaClock" style="min-width:46px;text-align:right;">14:30</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="Wireless signal">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>
+        </svg>
+        <svg width="22" height="16" viewBox="0 0 26 16" fill="none" aria-label="Battery full">
+          <rect x="1" y="2" width="21" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
+          <rect x="3.5" y="4.5" width="14" height="7" rx="1.5" fill="#10B981"/>
+          <rect x="23" y="5.5" width="2" height="5" rx="1" fill="currentColor"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- HUB 1: SEARCH ENGINE -->
+    <section class="channel-view" id="view-search">
+      <div class="shelf-header">
+        <h2 class="shelf-title">Topic Quick Channels</h2>
+        <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Tap a cartridge to filter instant chemistry results</span>
+      </div>
+      <div class="h-shelf" id="topicShelf">
+        <button type="button" class="topic-cartridge ring-interactive" data-q="titration">
+          <div class="cartridge-band" style="background:var(--aqua);"></div>
+          <div style="font-weight:800;font-size:15px;">Titration &amp; pH</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;">MaVa = MbVb · Burette curve</div>
+        </button>
+        <button type="button" class="topic-cartridge ring-interactive" data-q="stoichiometry">
+          <div class="cartridge-band" style="background:var(--mint);"></div>
+          <div style="font-weight:800;font-size:15px;">Stoichiometry</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;">Mole bridge &amp; limiting</div>
+        </button>
+        <button type="button" class="topic-cartridge ring-interactive is-coral" data-q="organic">
+          <div class="cartridge-band" style="background:var(--coral);"></div>
+          <div style="font-weight:800;font-size:15px;">Organic Groups</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;">Alcohols, carbonyls &amp; SN2</div>
+        </button>
+        <button type="button" class="topic-cartridge ring-interactive" data-q="bonding">
+          <div class="cartridge-band" style="background:var(--amber);"></div>
+          <div style="font-weight:800;font-size:15px;">Bonding &amp; VSEPR</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;">3D shapes &amp; bond angles</div>
+        </button>
+        <button type="button" class="topic-cartridge ring-interactive" data-q="equilibrium">
+          <div class="cartridge-band" style="background:#6366F1;"></div>
+          <div style="font-weight:800;font-size:15px;">Equilibrium Kc</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;">Le Chatelier shifts</div>
+        </button>
+      </div>
+
+      <div class="search-plaza-bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B8D9" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="plazaSearchInput" class="plaza-search-input" type="search" placeholder="Search LearningLabs channels: titration, mole, VSEPR, PhET labs..." autocomplete="off" />
+        <button type="button" class="plaza-btn sm" id="plazaSearchReset">Clear</button>
+      </div>
+
+      <div class="porcelain-tile knowledge-banner" id="plazaKnowledgeBox"></div>
+
+      <div class="shelf-header" style="flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="plazaSearchTabs">
+          <button type="button" class="plaza-btn sm aqua" data-type="all">All Channels</button>
+          <button type="button" class="plaza-btn sm" data-type="notes">Study Notes</button>
+          <button type="button" class="plaza-btn sm" data-type="labs">PhET Labs</button>
+          <button type="button" class="plaza-btn sm" data-type="quizzes">Quizzes</button>
+          <button type="button" class="plaza-btn sm" data-type="clips">2-Min Clips</button>
+        </div>
+        <span id="plazaResultCount" style="font-size:13px;font-weight:700;color:var(--muted);">11 items</span>
+      </div>
+
+      <div class="results-tile-grid" id="plazaResultsGrid"></div>
+    </section>
+
+    <!-- HUB 2: PATH SHELF + TITRATION CONSOLE -->
+    <section class="channel-view" id="view-path">
+      <div class="shelf-header">
+        <h2 class="shelf-title">Chemistry Channel Shelf (Units 01 – 08)</h2>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="plaza-btn sm" id="shelfPrevBtn" aria-label="Scroll shelf left">&#8592;</button>
+          <button type="button" class="plaza-btn sm" id="shelfNextBtn" aria-label="Scroll shelf right">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="h-shelf" id="unitGameShelf"></div>
+
+      <div class="path-console-grid">
+        <div class="porcelain-tile" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div id="unitConsoleDetails"></div>
+          <div class="pip-plaza-strip">
+            <div id="plazaPathPip" style="flex-shrink:0;"></div>
+            <div id="plazaPathPipMsg" style="font-size:13.5px;font-weight:600;line-height:1.45;color:var(--ink);"></div>
+          </div>
+        </div>
+
+        <div class="porcelain-tile" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--aqua-deep);">Titration Control Console</div>
+              <h3 style="margin:2px 0 0;font-size:19px;font-weight:800;">0.10 M NaOH + 25.0 mL 0.10 M HCl</h3>
+            </div>
+            <span id="plazaTitrationStage" class="badge-chip badge-notes">Acidic</span>
+          </div>
+
+          <div class="joycon-meter">
+            <svg width="74" height="86" viewBox="0 0 80 96" aria-label="Porcelain lab flask">
+              <path d="M31 10h18v16l20 46a10 10 0 0 1-9.2 14H20.2A10 10 0 0 1 11 72l20-46V10Z" fill="#FFFFFF" stroke="#262B36" stroke-width="2.8" stroke-linejoin="round"/>
+              <path id="plazaFlaskFill" d="M16 66 L64 66 L68 74 A7 7 0 0 1 61 84 L19 84 A7 7 0 0 1 12 74 Z" fill="#E8F4FA" stroke="#262B36" stroke-width="2"/>
+              <rect x="28" y="6" width="24" height="5" rx="2.5" fill="#00B8D9" stroke="#262B36" stroke-width="2"/>
+            </svg>
+            <div style="flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Volume</div>
+                  <div id="plazaVolVal" style="font-size:22px;font-weight:800;">25.0 mL</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">pH Readout</div>
+                  <div id="plazaPhVal" style="font-size:24px;font-weight:800;color:var(--aqua-deep);">7.00</div>
+                </div>
+              </div>
+              <div class="ph-scale-bar">
+                <div class="ph-marker-dot" id="plazaPhMarker" style="left:50%;"></div>
+              </div>
+              <div id="plazaIndVal" style="font-size:12.5px;font-weight:700;color:var(--ink);">Faint Pink Endpoint</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="plazaTitrationSlider" style="display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">
+              Slide Burette Stopcock (0.0 – 50.0 mL)
+            </label>
+            <input id="plazaTitrationSlider" class="plaza-slider" type="range" min="0" max="50" step="0.5" value="25" />
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="plaza-btn sm" data-pvol="10">10.0 mL</button>
+            <button type="button" class="plaza-btn sm aqua" data-pvol="25">25.0 mL Eq. Point</button>
+            <button type="button" class="plaza-btn sm coral" data-pvol="32">32.0 mL Overshoot</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUB 3: VIRTUAL STUDY GROUPS -->
+    <section class="channel-view" id="view-groups">
+      <div class="shelf-header">
+        <h2 class="shelf-title">Drop-In Study Plaza Rooms (Zero Video)</h2>
+        <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Pick a room card to join its shared Pomodoro &amp; Q&amp;A</span>
+      </div>
+      <div class="h-shelf" id="plazaRoomShelf"></div>
+
+      <div class="plaza-groups-layout">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="porcelain-tile">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--aqua-deep);margin-bottom:6px;">Your Presence Status Tag</div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input id="plazaStatusInput" class="plaza-input" type="text" maxlength="36" value="Grinding Organic Chem" />
+              <button type="button" class="plaza-btn sm aqua" id="plazaSaveStatus">Set</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;margin-bottom:10px;">
+              <h3 style="margin:0;font-size:16px;font-weight:800;">Roommates Online</h3>
+              <span id="plazaOnlineCount" class="badge-chip badge-labs">15 online</span>
+            </div>
+            <div id="plazaRoster" style="display:flex;flex-direction:column;gap:9px;"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="porcelain-tile pomo-console">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span class="badge-chip badge-notes" id="plazaPomoModeBadge">Focus Cycle</span>
+                <span style="font-size:12px;font-weight:700;color:var(--muted);" id="plazaRoomCycleLabel">50/10 Sprint</span>
+              </div>
+              <div class="pomo-digital" id="plazaPomoClock">50:00</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;align-items:flex-end;">
+              <div style="display:flex;gap:7px;">
+                <button type="button" class="plaza-btn sm aqua" id="plazaModeFocus">Focus</button>
+                <button type="button" class="plaza-btn sm" id="plazaModeBreak">Break</button>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="plaza-btn sm coral" id="plazaPomoStart">Start Timer</button>
+                <button type="button" class="plaza-btn sm" id="plazaPomoReset">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="porcelain-tile" id="plazaQaForm" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <h3 style="margin:0;font-size:17px;font-weight:800;">Plaza Live Q&amp;A Noticeboard</h3>
+              <span style="font-size:12px;font-weight:700;color:var(--aqua-deep);">Tag: <span id="plazaQaTag">Grinding Organic Chem</span></span>
+            </div>
+            <textarea id="plazaQaInput" class="plaza-input" rows="2" placeholder="Post a quick chemistry question or study note to the room..."></textarea>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="submit" class="plaza-btn sm aqua">Post to Room Board</button>
+            </div>
+          </form>
+
+          <div id="plazaQaFeed" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUB 4: QUIZ SHOW -->
+    <section class="channel-view" id="view-quiz">
+      <div style="max-width:860px;margin:0 auto;">
+        <div class="porcelain-tile quiz-cartridge-strip">
+          <div class="q-pip-slot" id="plazaQuizSlots"></div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="badge-chip badge-quizzes" id="plazaQuizScoreChip">Score: 0 / 3</span>
+          </div>
+        </div>
+
+        <div class="porcelain-tile" style="margin-bottom:18px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div id="plazaQuizPip" style="flex-shrink:0;"></div>
+            <div id="plazaQuizPipMsg" style="font-size:14px;font-weight:600;line-height:1.45;"></div>
+          </div>
+        </div>
+
+        <div class="porcelain-tile" id="plazaQuizStage"></div>
+      </div>
+    </section>
+
+    <!-- HUB 5: VIRTUAL LAB -->
+    <section class="channel-view" id="view-lab">
+      <div class="lab-plaza-grid">
+        <div class="lab-screen-frame">
+          <div class="lab-screen-top">
+            <div>
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--aqua-deep);">Virtual Lab Console</div>
+              <div id="plazaLabTitle" style="font-size:17px;font-weight:800;">PhET Acid-Base Bench</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="plaza-btn sm aqua" id="plazaLabToggle">Offline Bench Preview</button>
+              <a id="plazaLabExt" class="plaza-btn sm" href="#" target="_blank" rel="noopener noreferrer">Open PhET</a>
+            </div>
+          </div>
+          <div class="lab-screen-body" id="plazaLabViewport"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="porcelain-tile">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--coral-deep);margin-bottom:6px;">Mission Objective</div>
+            <p id="plazaLabObj" style="margin:0;font-size:14px;line-height:1.55;font-weight:600;"></p>
+          </div>
+
+          <div class="porcelain-tile">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <h3 style="margin:0;font-size:17px;font-weight:800;">3-Step Lab Checklist</h3>
+              <span id="plazaLabProgress" class="badge-chip badge-labs">0 / 3</span>
+            </div>
+            <div id="plazaLabChecklist" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+
+          <div class="porcelain-tile" style="display:flex;align-items:center;gap:14px;">
+            <div id="plazaLabPip" style="flex-shrink:0;"></div>
+            <div id="plazaLabPipMsg" style="font-size:13.5px;font-weight:600;line-height:1.45;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Bottom Channel Dock -->
+  <nav class="bottom-dock" id="plazaDock" aria-label="Plaza channel dock">
+    <button type="button" class="dock-btn" data-tab="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <span class="dock-label">Search</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="path">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span class="dock-label">Path</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="groups">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="dock-label">Groups</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="quiz">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span class="dock-label">Quiz</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="lab">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="3"/><path d="M8 20h8M12 16v4"/></svg>
+      <span class="dock-label">Lab</span>
+    </button>
+  </nav>
+
+  <script src="shared-data.js"></script>
+  <script>
+    (function () {
+      var CHANNEL_NAMES = {
+        search: 'Channel 01 · Search',
+        path: 'Channel 02 · Path Shelf',
+        groups: 'Channel 03 · Study Plaza',
+        quiz: 'Channel 04 · Quiz Show',
+        lab: 'Channel 05 · Virtual Lab'
+      };
+
+      var state = {
+        tab: ProtoKit.getInitialTab('search'),
+        query: '',
+        type: 'all',
+        topicId: 'acid-base',
+        titrationVol: 25.0,
+        roomId: ProtoData.STUDY_GROUPS[0].id,
+        userStatus: 'Grinding Organic Chem',
+        pomoMode: 'focus',
+        pomoRunning: false,
+        pomoSec: ProtoData.STUDY_GROUPS[0].cycleFocus * 60,
+        pomoTimer: null,
+        quizIdx: 0,
+        quizScore: 0,
+        quizPick: null,
+        quizFinished: false,
+        labMode: 'iframe',
+        labAcid: 'strong',
+        labChecks: {}
+      };
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function updateClock() {
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, '0');
+        var mm = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('plazaClock').textContent = hh + ':' + mm;
+      }
+
+      function setTab(tab) {
+        if (!CHANNEL_NAMES[tab]) tab = 'search';
+        state.tab = tab;
+        var btns = document.querySelectorAll('#plazaDock .dock-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('is-active', btns[i].getAttribute('data-tab') === tab);
+        }
+        var views = document.querySelectorAll('.channel-view');
+        for (var j = 0; j < views.length; j++) {
+          views[j].classList.toggle('is-active', views[j].id === 'view-' + tab);
+        }
+        document.getElementById('plazaChannelBadge').textContent = CHANNEL_NAMES[tab];
+        try {
+          if (location.protocol !== 'file:') {
+            history.replaceState(null, '', '?tab=' + encodeURIComponent(tab));
+          }
+        } catch (e) {}
+      }
+
+      /* ---- SEARCH CHANNEL ---- */
+      function renderSearch() {
+        var res = ProtoData.search(state.query);
+        var items = res.results.filter(function (it) {
+          return state.type === 'all' || it.type === state.type;
+        });
+
+        document.getElementById('plazaResultCount').textContent = items.length + ' channel item' + (items.length === 1 ? '' : 's');
+
+        var kb = res.knowledge;
+        var kbBox = document.getElementById('plazaKnowledgeBox');
+        if (kb) {
+          kbBox.innerHTML =
+            '<div>' +
+            '<span class="badge-chip badge-notes" style="margin-bottom:8px;">Knowledge Plaza Highlight</span>' +
+            '<h2 style="margin:0 0 8px;font-size:21px;font-weight:800;">' + esc(kb.title) + '</h2>' +
+            '<p style="margin:0;font-size:14px;line-height:1.55;color:var(--muted);font-weight:500;">' + esc(kb.summary) + '</p>' +
+            '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:10px;">' +
+            '<div class="formula-pill">' + esc(kb.formula) + '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="plaza-btn sm aqua" data-open-unit="' + esc(kb.unitId) + '">Open Channel Unit</button>' +
+            '<button type="button" class="plaza-btn sm coral" data-go-tab="quiz">Launch Quiz Show</button>' +
+            '</div>' +
+            '</div>';
+        } else {
+          kbBox.innerHTML =
+            '<div>' +
+            '<span class="badge-chip badge-notes" style="margin-bottom:8px;">Plaza Directory</span>' +
+            '<h2 style="margin:0 0 6px;font-size:20px;font-weight:800;">Browse All Chemistry Channels</h2>' +
+            '<p style="margin:0;font-size:14px;color:var(--muted);">Select a topic cartridge above to pin its formula sheet here.</p>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+            '<button type="button" class="plaza-btn sm aqua" data-go-tab="path">Open Path Shelf</button>' +
+            '</div>';
+        }
+
+        var grid = document.getElementById('plazaResultsGrid');
+        if (!items.length) {
+          grid.innerHTML =
+            '<div class="porcelain-tile" style="grid-column:1/-1;text-align:center;padding:30px;">' +
+            '<h3 style="margin:0 0 8px;">Nothing matched "' + esc(state.query) + '"</h3>' +
+            '<p style="margin:0 0 14px;color:var(--muted);">Try titration, stoichiometry, organic, or reset filters.</p>' +
+            '<button type="button" class="plaza-btn sm aqua" id="plazaEmptyClear">Reset Search</button>' +
+            '</div>';
+          var clr = document.getElementById('plazaEmptyClear');
+          if (clr) {
+            clr.addEventListener('click', function () {
+              state.query = '';
+              state.type = 'all';
+              document.getElementById('plazaSearchInput').value = '';
+              syncSearchTabs();
+              renderSearch();
+            });
+          }
+          return;
+        }
+
+        grid.innerHTML = items.map(function (it) {
+          var targetTab = it.type === 'labs' ? 'lab' : (it.type === 'quizzes' ? 'quiz' : 'path');
+          var cta = it.type === 'labs' ? 'Start Lab' : (it.type === 'quizzes' ? 'Play Quiz' : 'Open Unit');
+          var badgeLabel = it.type === 'notes' ? 'Study Note' : (it.type === 'labs' ? 'Virtual Lab' : (it.type === 'quizzes' ? 'Quiz' : 'Demo Clip'));
+          return (
+            '<article class="channel-result-tile ring-interactive' + (it.type === 'quizzes' ? ' is-coral' : '') + '">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<span class="badge-chip badge-' + esc(it.type) + '">' + esc(badgeLabel) + '</span>' +
+            '<span style="font-size:11.5px;font-weight:700;color:var(--muted);">' + esc(it.meta) + '</span>' +
+            '</div>' +
+            '<h3 style="margin:0;font-size:16.5px;font-weight:800;line-height:1.3;">' + esc(it.title) + '</h3>' +
+            '<p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--muted);flex:1;">' + esc(it.snippet) + '</p>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--hairline);">' +
+            '<span style="font-size:11.5px;font-weight:700;color:var(--aqua-deep);">' + esc(it.subtitle) + '</span>' +
+            '<button type="button" class="plaza-btn sm" data-go-tab="' + targetTab + '">' + esc(cta) + '</button>' +
+            '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function syncSearchTabs() {
+        var tabBtns = document.querySelectorAll('#plazaSearchTabs [data-type]');
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].classList.toggle('aqua', tabBtns[i].getAttribute('data-type') === state.type);
+        }
+        var cards = document.querySelectorAll('#topicShelf [data-q]');
+        for (var j = 0; j < cards.length; j++) {
+          cards[j].classList.toggle('is-active', cards[j].getAttribute('data-q') === state.query.trim().toLowerCase());
+        }
+      }
+
+      /* ---- PATH SHELF & TITRATION ---- */
+      function renderPath() {
+        var shelf = document.getElementById('unitGameShelf');
+        shelf.innerHTML = ProtoData.TOPICS.map(function (t) {
+          var active = t.id === state.topicId ? ' is-active' : '';
+          var seal = t.status === 'done'
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>'
+            : (t.status === 'locked'
+              ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+              : '<span>ACTIVE</span>');
+          return (
+            '<button type="button" class="game-tile ring-interactive ' + t.status + active + '" data-unit-tile="' + esc(t.id) + '">' +
+            '<div class="game-tile-art">' +
+            '<span>' + esc(t.num) + '</span>' +
+            '<span style="font-size:11px;display:inline-flex;align-items:center;">' + seal + '</span>' +
+            '</div>' +
+            '<div style="font-weight:800;font-size:14px;line-height:1.3;color:var(--ink);">' + esc(t.title) + '</div>' +
+            '<div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;">' +
+            '<span>' + esc(t.unit) + '</span><span>' + t.progress + '%</span>' +
+            '</div>' +
+            '<div class="tile-progress-bar"><div class="tile-progress-fill" style="width:' + t.progress + '%;background:' + (t.status === 'done' ? 'var(--mint)' : 'var(--aqua)') + ';"></div></div>' +
+            '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        var unit = ProtoData.TOPICS.filter(function (t) { return t.id === state.topicId; })[0] || ProtoData.TOPICS[4];
+        document.getElementById('unitConsoleDetails').innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
+          '<span class="badge-chip badge-notes">Unit ' + esc(unit.num) + ' · ' + esc(unit.unit) + '</span>' +
+          '<span style="font-size:13px;font-weight:800;color:var(--coral-deep);">' + unit.xp + ' XP Earned</span>' +
+          '</div>' +
+          '<h3 style="margin:0 0 10px;font-size:21px;font-weight:800;">' + esc(unit.title) + '</h3>' +
+          '<div class="formula-pill" style="margin-bottom:10px;">' + esc(unit.formula) + '</div>' +
+          '<p style="margin:0 0 14px;font-size:14px;line-height:1.55;color:var(--muted);">' + esc(unit.summary) + '</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="plaza-btn sm aqua" data-go-tab="quiz">Launch Quiz Show</button>' +
+          '<button type="button" class="plaza-btn sm" data-go-tab="lab">Open Lab Console</button>' +
+          '</div>';
+
+        document.getElementById('plazaPathPip').innerHTML = ProtoKit.pipSvg({
+          size: 54,
+          accent: '#00B8D9',
+          ink: '#262B36',
+          trim: '#FF5252',
+          mood: unit.status === 'done' ? 'cheer' : 'idle'
+        });
+        document.getElementById('plazaPathPipMsg').textContent =
+          'Channel ' + unit.num + ' loaded! Test the titration stopcock beside me to hit pH 7.00 at 25.0 mL.';
+      }
+
+      function updateTitration(vol) {
+        state.titrationVol = Number(vol);
+        var res = ProtoData.calcTitrationPH(state.titrationVol);
+        document.getElementById('plazaVolVal').textContent = res.vol.toFixed(1) + ' mL';
+        document.getElementById('plazaPhVal').textContent = res.ph;
+        document.getElementById('plazaIndVal').textContent = res.indicator;
+        document.getElementById('plazaTitrationStage').textContent = res.stage;
+        document.getElementById('plazaFlaskFill').setAttribute('fill', res.colorHex);
+        document.getElementById('plazaTitrationSlider').value = res.vol;
+        var pct = Math.max(4, Math.min(96, (res.phNum / 14) * 100));
+        document.getElementById('plazaPhMarker').style.left = pct + '%';
+      }
+
+      /* ---- STUDY PLAZA ---- */
+      function getRoom() {
+        return ProtoData.STUDY_GROUPS.filter(function (r) { return r.id === state.roomId; })[0] || ProtoData.STUDY_GROUPS[0];
+      }
+
+      function formatClock(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function paintPomo() {
+        document.getElementById('plazaPomoClock').textContent = formatClock(state.pomoSec);
+        document.getElementById('plazaPomoModeBadge').textContent = state.pomoMode === 'focus' ? 'Focus Cycle' : 'Rest Break';
+        document.getElementById('plazaPomoStart').textContent = state.pomoRunning ? 'Pause Timer' : 'Start Timer';
+        document.getElementById('plazaModeFocus').classList.toggle('aqua', state.pomoMode === 'focus');
+        document.getElementById('plazaModeBreak').classList.toggle('aqua', state.pomoMode === 'break');
+      }
+
+      function resetPomo(mode) {
+        if (state.pomoTimer) {
+          clearInterval(state.pomoTimer);
+          state.pomoTimer = null;
+        }
+        state.pomoRunning = false;
+        if (mode) state.pomoMode = mode;
+        var r = getRoom();
+        state.pomoSec = (state.pomoMode === 'focus' ? r.cycleFocus : r.cycleBreak) * 60;
+        paintPomo();
+      }
+
+      function renderGroups() {
+        document.getElementById('plazaRoomShelf').innerHTML = ProtoData.STUDY_GROUPS.map(function (r) {
+          var act = r.id === state.roomId ? ' is-active' : '';
+          return (
+            '<button type="button" class="room-shelf-card ring-interactive' + act + '" data-plaza-room="' + esc(r.id) + '">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<span class="badge-chip badge-labs"><span class="online-dot"></span> ' + r.online + ' live</span>' +
+            '<span style="font-size:11.5px;font-weight:700;color:var(--aqua-deep);">' + r.cycleFocus + '/' + r.cycleBreak + 'm</span>' +
+            '</div>' +
+            '<div style="font-weight:800;font-size:15px;">' + esc(r.name) + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);font-weight:600;">' + esc(r.topic) + '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        var room = getRoom();
+        document.getElementById('plazaRoomCycleLabel').textContent = room.roomStatus;
+        document.getElementById('plazaOnlineCount').textContent = (room.online + 1) + ' online';
+        document.getElementById('headerStatusMirror').textContent = state.userStatus;
+        document.getElementById('plazaQaTag').textContent = state.userStatus;
+
+        var rosterHtml =
+          '<div class="roster-item" style="background:var(--aqua-soft);">' +
+          '<div class="roster-avatar" style="background:#00B8D9;">YOU</div>' +
+          '<div style="flex:1;min-width:0;">' +
+          '<div style="font-weight:800;font-size:13.5px;">Alex (You)</div>' +
+          '<div style="font-size:12px;font-weight:600;color:var(--aqua-deep);">' + esc(state.userStatus) + '</div>' +
+          '</div>' +
+          '<span class="online-dot"></span>' +
+          '</div>' +
+          room.members.map(function (m) {
+            return (
+              '<div class="roster-item">' +
+              '<div class="roster-avatar" style="background:' + esc(m.color) + ';">' + esc(m.initials) + '</div>' +
+              '<div style="flex:1;min-width:0;">' +
+              '<div style="font-weight:700;font-size:13.5px;">' + esc(m.name) + '</div>' +
+              '<div style="font-size:12px;color:var(--muted);font-weight:500;">' + esc(m.status) + '</div>' +
+              '</div>' +
+              '<span style="font-size:11px;font-weight:800;text-transform:uppercase;color:' + (m.state === 'helper' ? 'var(--coral-deep)' : 'var(--mint)') + ';">' + esc(m.state) + '</span>' +
+              '</div>'
+            );
+          }).join('');
+        document.getElementById('plazaRoster').innerHTML = rosterHtml;
+
+        document.getElementById('plazaQaFeed').innerHTML = room.qa.map(function (p) {
+          var reps = (p.replies || []).map(function (rep) {
+            return '<div class="qa-reply-box"><strong>' + esc(rep.author) + ':</strong> ' + esc(rep.text) + '</div>';
+          }).join('');
+          return (
+            '<article class="qa-card-item">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<strong style="font-size:14px;">' + esc(p.author) + '</strong>' +
+            '<span class="badge-chip badge-notes">' + esc(p.tag) + '</span>' +
+            '</div>' +
+            '<span style="font-size:12px;color:var(--muted);font-weight:600;">' + esc(p.time) + '</span>' +
+            '</div>' +
+            '<p style="margin:0;font-size:14.5px;line-height:1.5;font-weight:500;">' + esc(p.text) + '</p>' +
+            reps +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ---- QUIZ SHOW ---- */
+      function renderQuiz() {
+        var qs = ProtoData.QUIZ_QUESTIONS;
+        var total = qs.length;
+        document.getElementById('plazaQuizScoreChip').textContent = 'Score: ' + state.quizScore + ' / ' + total;
+
+        document.getElementById('plazaQuizSlots').innerHTML = qs.map(function (item, idx) {
+          var cls = 'q-slot-dot';
+          if (!state.quizFinished && idx === state.quizIdx) cls += ' is-current';
+          else if (state.quizFinished || idx < state.quizIdx) cls += ' is-done';
+          return '<span class="' + cls + '">Q' + (idx + 1) + ' · ' + esc(item.topic) + '</span>';
+        }).join('');
+
+        var stage = document.getElementById('plazaQuizStage');
+        if (state.quizFinished) {
+          document.getElementById('plazaQuizPip').innerHTML = ProtoKit.pipSvg({ size: 54, accent: '#10B981', ink: '#262B36', trim: '#FF5252', mood: 'cheer' });
+          document.getElementById('plazaQuizPipMsg').textContent =
+            'Bravo! You finished the Quiz Show with ' + state.quizScore + '/' + total + ' correct.';
+          stage.innerHTML =
+            '<div style="text-align:center;padding:18px 8px;">' +
+            '<span class="badge-chip badge-labs" style="margin-bottom:10px;">Quiz Show Clear</span>' +
+            '<h2 style="margin:0 0 8px;font-size:28px;font-weight:800;">Final Score: ' + state.quizScore + ' / ' + total + '</h2>' +
+            '<p style="margin:0 0 18px;color:var(--muted);">Ready to test strong vs. weak acids inside the Virtual Lab Console?</p>' +
+            '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+            '<button type="button" class="plaza-btn aqua" id="plazaQuizRetry">Play Again</button>' +
+            '<button type="button" class="plaza-btn coral" data-go-tab="lab">Go to Lab Channel</button>' +
+            '</div>' +
+            '</div>';
+          document.getElementById('plazaQuizRetry').addEventListener('click', function () {
+            state.quizIdx = 0;
+            state.quizScore = 0;
+            state.quizPick = null;
+            state.quizFinished = false;
+            renderQuiz();
+          });
+          return;
+        }
+
+        var q = qs[state.quizIdx];
+        var answered = state.quizPick !== null;
+        var right = answered && state.quizPick === q.correct;
+
+        document.getElementById('plazaQuizPip').innerHTML = ProtoKit.pipSvg({
+          size: 54,
+          accent: answered ? (right ? '#10B981' : '#FF5252') : '#00B8D9',
+          ink: '#262B36',
+          trim: '#FF5252',
+          mood: right ? 'cheer' : 'idle'
+        });
+        document.getElementById('plazaQuizPipMsg').textContent = answered
+          ? (right ? 'Correct! Ring-highlight locked in +20 XP.' : 'Take a look at the worked explanation below before moving on.')
+          : 'Question ' + (state.quizIdx + 1) + ': Pick one of the four porcelain answer tiles.';
+
+        var letters = ['A', 'B', 'C', 'D'];
+        var tilesHtml = q.options.map(function (opt, idx) {
+          var cls = '';
+          if (answered) {
+            if (idx === q.correct) cls = ' is-correct';
+            else if (idx === state.quizPick) cls = ' is-wrong';
+          }
+          return (
+            '<button type="button" class="quiz-tile-btn' + cls + '" data-qopt="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
+            '<span class="tile-letter">' + letters[idx] + '</span>' +
+            '<span>' + esc(opt) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var explainHtml = '';
+        if (answered) {
+          explainHtml =
+            '<div style="margin-top:16px;padding:15px 18px;border-radius:18px;background:' + (right ? 'var(--mint-soft)' : 'var(--coral-soft)') + ';display:flex;flex-direction:column;gap:10px;">' +
+            '<div style="font-weight:800;font-size:15px;">' + (right ? 'Correct!' : 'Worked Explanation') + '</div>' +
+            '<div style="font-size:14px;line-height:1.5;">' + esc(q.explain) + '</div>' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+            '<button type="button" class="plaza-btn sm aqua" id="plazaQuizNext">' +
+            (state.quizIdx < total - 1 ? 'Next Cartridge' : 'Finish Quiz Show') +
+            '</button>' +
+            '</div>' +
+            '</div>';
+        }
+
+        stage.innerHTML =
+          '<span class="badge-chip badge-quizzes">' + esc(q.topic) + '</span>' +
+          '<h2 style="margin:10px 0;font-size:20px;font-weight:800;line-height:1.38;">' + esc(q.prompt) + '</h2>' +
+          '<div class="formula-pill">' + esc(q.formula) + '</div>' +
+          '<div class="quiz-2x2">' + tilesHtml + '</div>' +
+          explainHtml;
+
+        var optEls = stage.querySelectorAll('[data-qopt]');
+        for (var i = 0; i < optEls.length; i++) {
+          optEls[i].addEventListener('click', function () {
+            var pick = Number(this.getAttribute('data-qopt'));
+            state.quizPick = pick;
+            if (pick === q.correct) {
+              state.quizScore += 1;
+              document.getElementById('plazaXpChip').textContent = (690 + state.quizScore * 20) + ' XP · Lv 12';
+            }
+            renderQuiz();
+          });
+        }
+
+        var nxt = document.getElementById('plazaQuizNext');
+        if (nxt) {
+          nxt.addEventListener('click', function () {
+            if (state.quizIdx < total - 1) {
+              state.quizIdx += 1;
+              state.quizPick = null;
+            } else {
+              state.quizFinished = true;
+            }
+            renderQuiz();
+          });
+        }
+      }
+
+      /* ---- VIRTUAL LAB ---- */
+      function renderLab() {
+        var lab = ProtoData.LAB_SIM;
+        document.getElementById('plazaLabTitle').textContent = lab.title;
+        document.getElementById('plazaLabObj').textContent = lab.objective;
+        document.getElementById('plazaLabExt').href = lab.url;
+        document.getElementById('plazaLabToggle').textContent =
+          state.labMode === 'iframe' ? 'Offline Bench Preview' : 'Load Live PhET';
+
+        var vp = document.getElementById('plazaLabViewport');
+        if (state.labMode === 'iframe') {
+          vp.innerHTML = '<iframe src="' + esc(lab.url) + '" title="' + esc(lab.title) + '" loading="lazy"></iframe>';
+        } else {
+          var strong = state.labAcid === 'strong';
+          vp.innerHTML =
+            '<div style="height:100%;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#F2FBFE 0%,#FFFFFF 100%);">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+            '<span class="badge-chip badge-labs">Interactive Bench · 0.010 M Solution</span>' +
+            '<div style="display:flex;gap:8px;">' +
+            '<button type="button" class="plaza-btn sm ' + (strong ? 'aqua' : '') + '" id="pBenchStrong">Strong Acid</button>' +
+            '<button type="button" class="plaza-btn sm ' + (!strong ? 'aqua' : '') + '" id="pBenchWeak">Weak Acid</button>' +
+            '</div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;align-items:center;">' +
+            '<div class="porcelain-tile" style="text-align:center;">' +
+            '<div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--muted);">Digital pH Probe</div>' +
+            '<div style="font-size:44px;font-weight:800;color:var(--aqua-deep);margin:8px 0;">' + (strong ? '2.00' : '3.38') + '</div>' +
+            '<div style="font-size:13px;color:var(--muted);font-weight:600;">' + (strong ? 'Complete dissociation' : 'Equilibrium partial ionization') + '</div>' +
+            '</div>' +
+            '<div class="porcelain-tile" style="text-align:center;">' +
+            '<div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--muted);">Conductivity Circuit</div>' +
+            '<svg width="76" height="76" viewBox="0 0 80 80" style="margin:6px auto;display:block;">' +
+            '<g opacity="' + (strong ? '1' : '0.28') + '" stroke="#F59E0B" stroke-width="3" stroke-linecap="round">' +
+            '<line x1="40" y1="6" x2="40" y2="14"/><line x1="16" y1="18" x2="22" y2="24"/><line x1="64" y1="18" x2="58" y2="24"/>' +
+            '</g>' +
+            '<circle cx="40" cy="40" r="17" fill="' + (strong ? '#FBBF24' : '#FEF3C7') + '" stroke="#262B36" stroke-width="2.4"/>' +
+            '<rect x="33" y="57" width="14" height="10" rx="3" fill="#94A3B8" stroke="#262B36" stroke-width="2"/>' +
+            '</svg>' +
+            '<div style="font-size:13px;color:var(--muted);font-weight:600;">' + (strong ? 'High current brightness' : 'Dim low-ion glow') + '</div>' +
+            '</div>' +
+            '</div>' +
+            '</div>';
+          document.getElementById('pBenchStrong').addEventListener('click', function () {
+            state.labAcid = 'strong';
+            renderLab();
+          });
+          document.getElementById('pBenchWeak').addEventListener('click', function () {
+            state.labAcid = 'weak';
+            renderLab();
+          });
+        }
+
+        var done = 0;
+        var list = document.getElementById('plazaLabChecklist');
+        list.innerHTML = lab.checklist.map(function (c) {
+          var ok = !!state.labChecks[c.id];
+          if (ok) done += 1;
+          return (
+            '<div class="mission-step' + (ok ? ' is-done' : '') + '" role="checkbox" aria-checked="' + ok + '" tabindex="0" data-lab-step="' + esc(c.id) + '">' +
+            '<span class="mission-tick">' +
+            (ok ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>' : '') +
+            '</span>' +
+            '<span style="font-size:13.5px;font-weight:600;line-height:1.45;">' + esc(c.text) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('plazaLabProgress').textContent = done + ' / ' + lab.checklist.length;
+        document.getElementById('plazaLabPip').innerHTML = ProtoKit.pipSvg({
+          size: 52,
+          accent: done === 3 ? '#10B981' : '#00B8D9',
+          ink: '#262B36',
+          trim: '#FF5252',
+          mood: done === 3 ? 'cheer' : 'idle'
+        });
+        document.getElementById('plazaLabPipMsg').textContent = done === 3
+          ? 'Mission Clear! All 3 conductivity and pH checks completed.'
+          : 'Complete all 3 mission steps (' + done + '/3) to unlock the Lab Seal.';
+
+        var steps = list.querySelectorAll('[data-lab-step]');
+        for (var i = 0; i < steps.length; i++) {
+          steps[i].addEventListener('click', function () {
+            var id = this.getAttribute('data-lab-step');
+            state.labChecks[id] = !state.labChecks[id];
+            renderLab();
+          });
+        }
+      }
+
+      /* ---- EVENTS ---- */
+      function bindEvents() {
+        document.getElementById('plazaDock').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-tab]');
+          if (btn) setTab(btn.getAttribute('data-tab'));
+        });
+
+        document.addEventListener('click', function (e) {
+          var goTab = e.target.closest('[data-go-tab]');
+          if (goTab) {
+            setTab(goTab.getAttribute('data-go-tab'));
+            return;
+          }
+          var openUnit = e.target.closest('[data-open-unit]');
+          if (openUnit) {
+            state.topicId = openUnit.getAttribute('data-open-unit');
+            renderPath();
+            setTab('path');
+            return;
+          }
+          var tile = e.target.closest('[data-unit-tile]');
+          if (tile) {
+            state.topicId = tile.getAttribute('data-unit-tile');
+            renderPath();
+            return;
+          }
+          var roomTile = e.target.closest('[data-plaza-room]');
+          if (roomTile) {
+            state.roomId = roomTile.getAttribute('data-plaza-room');
+            resetPomo('focus');
+            renderGroups();
+          }
+        });
+
+        var sInput = document.getElementById('plazaSearchInput');
+        sInput.addEventListener('input', function () {
+          state.query = this.value;
+          syncSearchTabs();
+          renderSearch();
+        });
+        document.getElementById('plazaSearchReset').addEventListener('click', function () {
+          state.query = '';
+          state.type = 'all';
+          sInput.value = '';
+          syncSearchTabs();
+          renderSearch();
+        });
+        document.getElementById('topicShelf').addEventListener('click', function (e) {
+          var card = e.target.closest('[data-q]');
+          if (!card) return;
+          state.query = card.getAttribute('data-q');
+          sInput.value = state.query;
+          syncSearchTabs();
+          renderSearch();
+        });
+        document.getElementById('plazaSearchTabs').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-type]');
+          if (!b) return;
+          state.type = b.getAttribute('data-type');
+          syncSearchTabs();
+          renderSearch();
+        });
+
+        document.getElementById('shelfPrevBtn').addEventListener('click', function () {
+          document.getElementById('unitGameShelf').scrollBy({ left: -240, behavior: 'smooth' });
+        });
+        document.getElementById('shelfNextBtn').addEventListener('click', function () {
+          document.getElementById('unitGameShelf').scrollBy({ left: 240, behavior: 'smooth' });
+        });
+
+        document.getElementById('plazaTitrationSlider').addEventListener('input', function () {
+          updateTitration(this.value);
+        });
+        document.getElementById('view-path').addEventListener('click', function (e) {
+          var pv = e.target.closest('[data-pvol]');
+          if (pv) updateTitration(pv.getAttribute('data-pvol'));
+        });
+
+        document.getElementById('plazaModeFocus').addEventListener('click', function () { resetPomo('focus'); });
+        document.getElementById('plazaModeBreak').addEventListener('click', function () { resetPomo('break'); });
+        document.getElementById('plazaPomoReset').addEventListener('click', function () { resetPomo(state.pomoMode); });
+        document.getElementById('plazaPomoStart').addEventListener('click', function () {
+          if (state.pomoRunning) {
+            clearInterval(state.pomoTimer);
+            state.pomoTimer = null;
+            state.pomoRunning = false;
+            paintPomo();
+          } else {
+            state.pomoRunning = true;
+            paintPomo();
+            state.pomoTimer = setInterval(function () {
+              if (state.pomoSec > 0) {
+                state.pomoSec -= 1;
+                paintPomo();
+              } else {
+                clearInterval(state.pomoTimer);
+                state.pomoTimer = null;
+                state.pomoRunning = false;
+                paintPomo();
+              }
+            }, 1000);
+          }
+        });
+
+        function savePlazaStatus() {
+          state.userStatus = document.getElementById('plazaStatusInput').value.trim() || 'Grinding Organic Chem';
+          renderGroups();
+        }
+        document.getElementById('plazaSaveStatus').addEventListener('click', savePlazaStatus);
+        document.getElementById('plazaStatusInput').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            savePlazaStatus();
+          }
+        });
+
+        document.getElementById('plazaQaForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var ta = document.getElementById('plazaQaInput');
+          var text = ta.value.trim();
+          if (!text) return;
+          getRoom().qa.unshift({
+            id: 'qa-' + Date.now(),
+            author: 'Alex (You)',
+            tag: state.userStatus,
+            time: 'Just now',
+            text: text,
+            replies: []
+          });
+          ta.value = '';
+          renderGroups();
+        });
+
+        document.getElementById('plazaLabToggle').addEventListener('click', function () {
+          state.labMode = state.labMode === 'iframe' ? 'bench' : 'iframe';
+          renderLab();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        updateClock();
+        setInterval(updateClock, 30000);
+        bindEvents();
+        renderSearch();
+        renderPath();
+        updateTitration(state.titrationVol);
+        renderGroups();
+        paintPomo();
+        renderQuiz();
+        renderLab();
+        setTab(state.tab);
+        ProtoKit.mountBar('02');
+      });
+    })();
+  </script>
+</body>
+</html>

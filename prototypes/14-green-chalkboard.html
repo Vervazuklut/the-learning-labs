@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Learning Labs — Warm Classroom Green Chalkboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wall: #E4DBC8;
+      --wall-shade: #D6CCB6;
+      --oak: #C69255;
+      --oak-light: #DDA96B;
+      --oak-dark: #8C5E2D;
+      --oak-deep: #623F1A;
+      --slate: #1E332B;
+      --slate-light: #253E34;
+      --slate-deep: #15251F;
+      --chalk-white: #F4F1E6;
+      --chalk-muted: rgba(244, 241, 230, 0.76);
+      --chalk-faint: rgba(244, 241, 230, 0.24);
+      --chalk-yellow: #F4CA64;
+      --chalk-rose: #E5989B;
+      --chalk-sage: #9FD3B8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 50% 18%, #EFE8D8 0%, var(--wall) 58%, var(--wall-shade) 100%);
+      color: var(--chalk-white);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .classroom-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 18px 88px;
+    }
+
+    /* ---- Oak-Framed Chalkboard Slate ---- */
+    .oak-board-frame {
+      position: relative;
+      border-radius: 10px;
+      padding: 15px 15px 0 15px;
+      background: linear-gradient(135deg, var(--oak-light) 0%, var(--oak) 42%, var(--oak-dark) 100%);
+      box-shadow:
+        0 22px 46px rgba(42, 31, 18, 0.34),
+        0 6px 14px rgba(42, 31, 18, 0.2),
+        inset 0 2px 3px rgba(255, 240, 214, 0.55),
+        inset 0 -3px 6px rgba(72, 44, 15, 0.5);
+    }
+
+    .slate-surface {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 26% 18%, rgba(244, 241, 230, 0.055) 0%, transparent 52%),
+        radial-gradient(ellipse at 78% 74%, rgba(244, 241, 230, 0.045) 0%, transparent 48%),
+        linear-gradient(180deg, #21382F 0%, var(--slate) 48%, #192C25 100%);
+      border: 2px solid rgba(18, 30, 25, 0.85);
+      box-shadow:
+        inset 0 0 42px rgba(9, 17, 14, 0.55),
+        inset 0 1px 0 rgba(244, 241, 230, 0.08);
+      padding: 24px 26px 28px;
+      min-height: 540px;
+    }
+
+    /* Subtle chalk dust texture */
+    .slate-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(244, 241, 230, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(244, 241, 230, 0.04) 1px, transparent 0);
+      background-size: 36px 36px, 23px 23px;
+      background-position: 0 0, 11px 13px;
+      opacity: 0.45;
+    }
+
+    .slate-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---- Chalk Typography ---- */
+    .chalk-heading {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--chalk-white);
+      margin: 0;
+      line-height: 1.08;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .chalk-sub {
+      font-family: 'Caveat', cursive;
+      font-weight: 600;
+      color: var(--chalk-yellow);
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .chalk-rule {
+      height: 0;
+      border: 0;
+      border-top: 1.5px dashed var(--chalk-faint);
+      margin: 16px 0;
+    }
+
+    /* ---- Top Lecture Strip ---- */
+    .lecture-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1.5px dashed rgba(244, 241, 230, 0.25);
+      margin-bottom: 22px;
+    }
+
+    .lecture-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .chalk-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chalk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1.5px dashed rgba(244, 241, 230, 0.35);
+      background: rgba(16, 29, 24, 0.45);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--chalk-white);
+    }
+
+    .chalk-pill-yellow {
+      border-color: rgba(244, 202, 100, 0.6);
+      color: var(--chalk-yellow);
+    }
+
+    .chalk-pill-rose {
+      border-color: rgba(229, 152, 155, 0.6);
+      color: var(--chalk-rose);
+    }
+
+    /* ---- Wooden Chalk-Ledge Navigation Bar ---- */
+    .chalk-ledge-nav {
+      position: sticky;
+      bottom: 62px;
+      z-index: 40;
+      margin: 0 -15px;
+      padding: 11px 18px 13px;
+      background:
+        linear-gradient(180deg, var(--oak-light) 0%, var(--oak) 26%, var(--oak-dark) 92%, var(--oak-deep) 100%);
+      border-top: 2px solid rgba(255, 238, 208, 0.45);
+      border-bottom: 3px solid var(--oak-deep);
+      border-radius: 0 0 10px 10px;
+      box-shadow:
+        0 10px 24px rgba(34, 24, 13, 0.34),
+        inset 0 -3px 6px rgba(68, 41, 14, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ledge-props {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 4px;
+    }
+
+    .chalk-stick {
+      height: 8px;
+      border-radius: 3px;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .ledge-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 auto;
+    }
+
+    .ledge-tab {
+      border: 1.5px solid rgba(244, 241, 230, 0.25);
+      background: rgba(24, 42, 35, 0.88);
+      color: var(--chalk-white);
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 3px 6px rgba(25, 18, 10, 0.35);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+
+    .ledge-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--chalk-yellow);
+    }
+
+    .ledge-tab.is-active {
+      background: var(--chalk-white);
+      color: var(--slate-deep);
+      border-color: var(--chalk-white);
+      box-shadow: 0 4px 10px rgba(20, 14, 7, 0.4);
+    }
+
+    .ledge-tab.is-active svg {
+      color: var(--oak-dark);
+    }
+
+    /* ---- Slate Cards & Chalk Controls ---- */
+    .slate-box {
+      border: 1.5px dashed rgba(244, 241, 230, 0.28);
+      border-radius: 10px;
+      padding: 20px;
+      background: rgba(18, 32, 26, 0.44);
+    }
+
+    .slate-card {
+      border: 1px solid rgba(244, 241, 230, 0.18);
+      border-radius: 8px;
+      padding: 15px 16px;
+      background: rgba(255, 255, 255, 0.035);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .slate-card:hover {
+      border-color: rgba(244, 202, 100, 0.55);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .chalk-btn {
+      border: 1.5px solid var(--chalk-white);
+      background: transparent;
+      color: var(--chalk-white);
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+    }
+
+    .chalk-btn:hover { background: rgba(244, 241, 230, 0.12); }
+    .chalk-btn:active { transform: translateY(1px); }
+
+    .chalk-btn-yellow {
+      background: var(--chalk-yellow);
+      border-color: var(--chalk-yellow);
+      color: #16241E;
+      font-weight: 700;
+    }
+    .chalk-btn-yellow:hover { background: #F8D57E; }
+
+    .chalk-btn-rose {
+      background: var(--chalk-rose);
+      border-color: var(--chalk-rose);
+      color: #211516;
+      font-weight: 700;
+    }
+    .chalk-btn-rose:hover { background: #EDA9AC; }
+
+    .chalk-input {
+      width: 100%;
+      border: 1.5px solid rgba(244, 241, 230, 0.34);
+      border-radius: 6px;
+      background: rgba(14, 25, 21, 0.65);
+      color: var(--chalk-white);
+      padding: 10px 13px;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .chalk-input:focus {
+      border-color: var(--chalk-yellow);
+    }
+
+    .chalk-input::placeholder {
+      color: rgba(244, 241, 230, 0.5);
+    }
+
+    .chalk-formula {
+      display: block;
+      margin: 10px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--chalk-yellow);
+      background: rgba(15, 26, 22, 0.65);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--chalk-yellow);
+      overflow-x: auto;
+    }
+
+    .pip-slate-note {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border: 1.5px dashed rgba(244, 202, 100, 0.45);
+      border-radius: 10px;
+      background: rgba(20, 35, 29, 0.65);
+    }
+
+    .hub-panel { display: none; }
+    .hub-panel.is-visible { display: block; animation: chalkFade 0.2s ease; }
+
+    @keyframes chalkFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- Hub 1: Search ---- */
+    .chalk-search-hero {
+      text-align: center;
+      padding: 10px 0 22px;
+    }
+
+    .chalk-search-bar {
+      max-width: 720px;
+      margin: 16px auto 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chip-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chalk-chip {
+      border: 1px dashed rgba(244, 241, 230, 0.38);
+      background: transparent;
+      color: var(--chalk-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chalk-chip:hover { color: var(--chalk-white); border-color: var(--chalk-yellow); }
+
+    .chalk-chip.is-active {
+      background: var(--chalk-yellow);
+      border-style: solid;
+      border-color: var(--chalk-yellow);
+      color: #16241E;
+    }
+
+    .search-columns {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* ---- Hub 2: Path & Titration ---- */
+    .path-columns {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .syllabus-node {
+      width: 100%;
+      border: 1.5px dashed rgba(244, 241, 230, 0.28);
+      background: rgba(17, 30, 25, 0.45);
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .syllabus-node:hover { border-color: var(--chalk-yellow); }
+    .syllabus-node.is-selected {
+      border-style: solid;
+      border-color: var(--chalk-yellow);
+      background: rgba(244, 202, 100, 0.09);
+    }
+    .syllabus-node.is-locked { opacity: 0.68; }
+
+    .node-chalk-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .num-done {
+      border: 2px solid var(--chalk-sage);
+      color: var(--chalk-sage);
+      background: rgba(159, 211, 184, 0.1);
+    }
+
+    .num-active {
+      border: 2px solid var(--chalk-yellow);
+      color: #16241E;
+      background: var(--chalk-yellow);
+    }
+
+    .num-locked {
+      border: 1.5px dashed rgba(244, 241, 230, 0.35);
+      color: var(--chalk-muted);
+    }
+
+    .chalk-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(244, 241, 230, 0.2);
+      outline: none;
+      margin: 12px 0;
+    }
+
+    .chalk-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--chalk-yellow);
+      border: 2px solid var(--slate-deep);
+      cursor: pointer;
+    }
+
+    .chalk-range::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--chalk-yellow);
+      border: 2px solid var(--slate-deep);
+      cursor: pointer;
+    }
+
+    /* ---- Hub 3: Study Groups ---- */
+    .groups-columns {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .table-btn {
+      width: 100%;
+      border: 1px dashed rgba(244, 241, 230, 0.28);
+      background: rgba(16, 29, 24, 0.45);
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .table-btn.is-active {
+      border-style: solid;
+      border-color: var(--chalk-rose);
+      background: rgba(229, 152, 155, 0.1);
+    }
+
+    .presence-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--chalk-sage);
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(159, 211, 184, 0.24);
+    }
+
+    .group-header-grid {
+      display: grid;
+      grid-template-columns: 1fr 250px;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .chalk-clock-box {
+      text-align: center;
+      padding: 16px;
+      border: 1.5px dashed rgba(244, 202, 100, 0.5);
+      border-radius: 8px;
+      background: rgba(14, 25, 21, 0.65);
+    }
+
+    .clock-digits {
+      font-family: 'Caveat', cursive;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--chalk-yellow);
+      margin: 6px 0 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---- Hub 4: Quiz ---- */
+    .quiz-slate-wrap {
+      max-width: 790px;
+      margin: 0 auto;
+    }
+
+    .chalk-opt {
+      width: 100%;
+      border: 1.5px solid rgba(244, 241, 230, 0.25);
+      background: rgba(15, 27, 22, 0.5);
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .chalk-opt:hover:not(:disabled) {
+      border-color: var(--chalk-yellow);
+      background: rgba(244, 202, 100, 0.08);
+    }
+
+    .chalk-opt:disabled { cursor: default; }
+
+    .chalk-opt.is-correct {
+      border-color: var(--chalk-sage);
+      background: rgba(159, 211, 184, 0.16);
+    }
+
+    .chalk-opt.is-wrong {
+      border-color: var(--chalk-rose);
+      background: rgba(229, 152, 155, 0.16);
+    }
+
+    .chalk-opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(244, 241, 230, 0.45);
+      display: grid;
+      place-items: center;
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--chalk-yellow);
+      flex-shrink: 0;
+    }
+
+    /* ---- Hub 5: Lab ---- */
+    .lab-columns {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .lab-frame-well {
+      border: 2px solid rgba(244, 241, 230, 0.3);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(12, 22, 18, 0.72);
+      min-height: 360px;
+    }
+
+    .chalk-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1.5px dashed rgba(244, 241, 230, 0.28);
+      border-radius: 8px;
+      cursor: pointer;
+      background: rgba(16, 29, 24, 0.45);
+    }
+
+    .chalk-step.is-done {
+      border-style: solid;
+      border-color: var(--chalk-sage);
+      background: rgba(159, 211, 184, 0.11);
+    }
+
+    .step-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(244, 241, 230, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .chalk-step.is-done .step-box {
+      background: var(--chalk-sage);
+      border-color: var(--chalk-sage);
+      color: #162620;
+    }
+
+    @media (max-width: 920px) {
+      .search-columns, .path-columns, .groups-columns, .lab-columns, .group-header-grid {
+        grid-template-columns: 1fr;
+      }
+      .ledge-props { display: none; }
+      .chalk-ledge-nav { position: static; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="classroom-wrap">
+    <div class="oak-board-frame">
+      <div class="slate-surface">
+        <div class="slate-inner">
+          <header class="lecture-header">
+            <div class="lecture-brand">
+              <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="34" height="26" rx="3" stroke="#F4CA64" stroke-width="2" stroke-dasharray="4 2"/>
+                <path d="M12 24c3-7 6-11 8-11s5 4 8 11" stroke="#F4F1E6" stroke-width="2" stroke-linecap="round"/>
+                <path d="M10 24h20" stroke="#E5989B" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h1 class="chalk-heading" style="font-size:32px;">The Learning Labs · Lecture Slate</h1>
+                <div style="font-size:12.5px;color:var(--chalk-muted);">Room 14 · General &amp; Organic Chemistry Co-Working</div>
+              </div>
+            </div>
+
+            <div class="chalk-badge-row">
+              <span class="chalk-pill chalk-pill-yellow">Streak: 12 Days</span>
+              <span class="chalk-pill chalk-pill-rose">590 XP Logged</span>
+              <span class="chalk-pill" id="headerActiveHubLabel">Board: Search</span>
+            </div>
+          </header>
+
+          <!-- HUB 1: SEARCH -->
+          <section id="panel-search" class="hub-panel">
+            <div class="chalk-search-hero">
+              <h2 class="chalk-heading" style="font-size:40px;">Search Chemistry Notes, Labs &amp; Quizzes</h2>
+              <svg width="240" height="10" viewBox="0 0 240 10" fill="none" style="margin:2px auto 6px;display:block;">
+                <path d="M4 6C65 2 165 2 236 6" stroke="#F4CA64" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <p style="color:var(--chalk-muted);font-size:14.5px;max-width:560px;margin:0 auto;">Filter lecture monographs, PhET interactive simulations, and worked chemistry drills straight from the slate.</p>
+
+              <div class="chalk-search-bar">
+                <input id="searchInput" class="chalk-input" type="search" placeholder="Search titration, stoichiometry, organic, bonding..." autocomplete="off" />
+                <button type="button" id="searchGoBtn" class="chalk-btn chalk-btn-yellow">Look Up</button>
+              </div>
+
+              <div class="chip-strip" id="searchFilterRow">
+                <button type="button" class="chalk-chip is-active" data-filter="all">All</button>
+                <button type="button" class="chalk-chip" data-filter="notes">Lecture Notes</button>
+                <button type="button" class="chalk-chip" data-filter="labs">PhET Labs</button>
+                <button type="button" class="chalk-chip" data-filter="quizzes">Quizzes</button>
+                <button type="button" class="chalk-chip" data-filter="clips">Bench Demos</button>
+              </div>
+              <div class="chip-strip">
+                <button type="button" class="chalk-chip quick-q" data-q="titration">titration</button>
+                <button type="button" class="chalk-chip quick-q" data-q="stoichiometry">stoichiometry</button>
+                <button type="button" class="chalk-chip quick-q" data-q="organic">organic</button>
+                <button type="button" class="chalk-chip quick-q" data-q="equilibrium">equilibrium</button>
+              </div>
+            </div>
+
+            <div class="search-columns">
+              <div class="slate-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <h3 class="chalk-heading" style="font-size:28px;">Board Index</h3>
+                  <span id="searchCountLabel" style="font-size:13px;color:var(--chalk-yellow);font-weight:600;"></span>
+                </div>
+                <div id="searchResultsList" style="display:grid;gap:11px;"></div>
+              </div>
+
+              <aside style="display:grid;gap:16px;">
+                <div id="knowledgeBoxMount" class="slate-box" style="border-color:rgba(244,202,100,0.5);"></div>
+                <div id="pipSearchPerch" class="pip-slate-note"></div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- HUB 2: PATH & TITRATION -->
+          <section id="panel-path" class="hub-panel">
+            <div class="path-columns">
+              <div class="slate-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                  <div>
+                    <h2 class="chalk-heading" style="font-size:32px;">Syllabus Skill Path</h2>
+                    <div style="font-size:13px;color:var(--chalk-muted);">Select a unit node to review formulas and progress.</div>
+                  </div>
+                  <span class="chalk-pill chalk-pill-yellow">Unit 05 Active</span>
+                </div>
+
+                <div id="pipPathPerch" class="pip-slate-note" style="margin-bottom:14px;"></div>
+                <div id="pathNodesList" style="display:grid;gap:10px;"></div>
+              </div>
+
+              <div style="display:grid;gap:18px;">
+                <div id="unitDetailCard" class="slate-box"></div>
+
+                <div class="slate-box" style="border-color:rgba(229,152,155,0.45);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <div>
+                      <h3 class="chalk-heading" style="font-size:28px;color:var(--chalk-rose);">Acid-Base Titration Curve</h3>
+                      <div style="font-size:13px;color:var(--chalk-muted);">25.0 mL of 0.10 M HCl + 0.10 M NaOH</div>
+                    </div>
+                    <div style="text-align:right;">
+                      <div style="font-size:11.5px;color:var(--chalk-muted);text-transform:uppercase;letter-spacing:0.06em;">Live pH</div>
+                      <div id="titrationPhVal" class="chalk-heading" style="font-size:36px;color:var(--chalk-yellow);">1.37</div>
+                    </div>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:1fr 120px;gap:14px;align-items:center;margin:14px 0;">
+                    <svg id="titrationCurveSvg" viewBox="0 0 240 130" width="100%" style="background:rgba(14,25,21,0.62);border-radius:6px;border:1px solid rgba(244,241,230,0.2);" aria-label="Chalk titration curve">
+                      <line x1="28" y1="14" x2="28" y2="110" stroke="#F4F1E6" stroke-width="1.4" opacity="0.6"/>
+                      <line x1="28" y1="110" x2="226" y2="110" stroke="#F4F1E6" stroke-width="1.4" opacity="0.6"/>
+                      <line x1="28" y1="62" x2="226" y2="62" stroke="#F4CA64" stroke-width="1" stroke-dasharray="3 3" opacity="0.45"/>
+                      <path id="curvePolyline" d="" fill="none" stroke="#9FD3B8" stroke-width="2.4" stroke-linecap="round"/>
+                      <circle id="curveDot" cx="100" cy="100" r="5" fill="#F4CA64" stroke="#15251F" stroke-width="1.8"/>
+                      <text x="8" y="20" fill="#F4F1E6" font-size="9" opacity="0.7">14</text>
+                      <text x="12" y="65" fill="#F4CA64" font-size="9">7</text>
+                      <text x="12" y="112" fill="#F4F1E6" font-size="9" opacity="0.7">0</text>
+                      <text x="115" y="123" fill="#F4F1E6" font-size="9" opacity="0.75">25 mL Eq</text>
+                    </svg>
+
+                    <div style="text-align:center;">
+                      <svg width="86" height="106" viewBox="0 0 96 118" fill="none" aria-label="Chalk flask">
+                        <path d="M36 32h24v16l19 41a9 9 0 0 1-8.2 13H25.2A9 9 0 0 1 17 89l19-41V32Z" stroke="#F4F1E6" stroke-width="2.2"/>
+                        <path id="flaskLiquidPath" d="M24 74h48l7 15a7 7 0 0 1-6.4 10H23.4A7 7 0 0 1 17 89l7-15Z" fill="#E8F4FA" opacity="0.88"/>
+                        <path d="M33 32h30" stroke="#F4F1E6" stroke-width="2.2" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;justify-content:space-between;font-size:13px;gap:10px;flex-wrap:wrap;">
+                    <span>NaOH Added: <strong id="titrationVolVal" style="color:var(--chalk-yellow);">18.0 mL</strong></span>
+                    <span>Stage: <strong id="titrationStage" style="color:var(--chalk-sage);">Acidic (excess H+)</strong></span>
+                    <span>Indicator: <strong id="titrationIndicator" style="color:var(--chalk-rose);">Colorless</strong></span>
+                  </div>
+
+                  <input id="titrationSlider" class="chalk-range" type="range" min="0" max="50" step="0.5" value="18" aria-label="Volume of NaOH added" />
+
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="chalk-btn preset-vol" data-vol="0" style="padding:6px 12px;font-size:12.5px;">0.0 mL</button>
+                    <button type="button" class="chalk-btn chalk-btn-yellow preset-vol" data-vol="25" style="padding:6px 12px;font-size:12.5px;">25.0 mL Equivalence</button>
+                    <button type="button" class="chalk-btn chalk-btn-rose preset-vol" data-vol="35" style="padding:6px 12px;font-size:12.5px;">35.0 mL Base</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- HUB 3: VIRTUAL STUDY GROUPS -->
+          <section id="panel-groups" class="hub-panel">
+            <div class="groups-columns">
+              <aside class="slate-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <h2 class="chalk-heading" style="font-size:28px;">Study Tables</h2>
+                  <span class="chalk-pill" style="padding:4px 9px;font-size:11.5px;">Zero Video</span>
+                </div>
+                <div id="groupRoomsList"></div>
+              </aside>
+
+              <div class="slate-box">
+                <div class="group-header-grid">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                      <span class="presence-dot"></span>
+                      <span id="activeRoomStatus" style="font-size:12.5px;font-weight:700;color:var(--chalk-sage);"></span>
+                    </div>
+                    <h2 id="activeRoomTitle" class="chalk-heading" style="font-size:32px;"></h2>
+                    <div id="activeRoomTopic" style="font-size:13.5px;color:var(--chalk-muted);margin:3px 0 14px;"></div>
+
+                    <div class="slate-card" style="margin-bottom:14px;">
+                      <div style="font-size:12px;font-weight:700;color:var(--chalk-yellow);margin-bottom:7px;text-transform:uppercase;letter-spacing:0.05em;">Your Chalk Nameplate Status</div>
+                      <form id="statusForm" style="display:flex;gap:8px;">
+                        <input id="userStatusInput" class="chalk-input" type="text" value="Grinding Organic Chem" maxlength="44" />
+                        <button type="submit" class="chalk-btn chalk-btn-yellow" style="flex-shrink:0;">Set Tag</button>
+                      </form>
+                    </div>
+
+                    <div style="font-size:12px;font-weight:700;color:var(--chalk-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">At This Table</div>
+                    <div id="activeMembersList" style="display:grid;gap:8px;"></div>
+                  </div>
+
+                  <div class="chalk-clock-box">
+                    <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--chalk-muted);">Shared Room Timer</div>
+                    <div id="pomoModeLabel" class="chalk-sub" style="margin-top:4px;">Focus Block</div>
+                    <div id="pomoClock" class="clock-digits">50:00</div>
+                    <div style="display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-bottom:10px;">
+                      <button type="button" id="pomoStartBtn" class="chalk-btn chalk-btn-yellow" style="padding:7px 13px;font-size:12.5px;">Start</button>
+                      <button type="button" id="pomoPauseBtn" class="chalk-btn" style="padding:7px 12px;font-size:12.5px;">Pause</button>
+                      <button type="button" id="pomoResetBtn" class="chalk-btn chalk-btn-rose" style="padding:7px 12px;font-size:12.5px;">Reset</button>
+                    </div>
+                    <button type="button" id="pomoSwitchModeBtn" class="chalk-chip">Switch to Break</button>
+                  </div>
+                </div>
+
+                <hr class="chalk-rule" />
+
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                    <h3 class="chalk-heading" style="font-size:27px;color:var(--chalk-rose);">Chalkboard Q&amp;A Margin</h3>
+                    <span style="font-size:12.5px;color:var(--chalk-muted);">Submit a question to pin it directly onto the room slate</span>
+                  </div>
+                  <form id="qaPostForm" style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+                    <input id="qaInput" class="chalk-input" type="text" placeholder="Post a question or helpful note to this study table..." style="flex:1;min-width:220px;" />
+                    <button type="submit" class="chalk-btn chalk-btn-rose">Pin to Board</button>
+                  </form>
+                  <div id="qaFeedList" style="display:grid;gap:10px;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- HUB 4: QUIZ -->
+          <section id="panel-quiz" class="hub-panel">
+            <div class="quiz-slate-wrap slate-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+                <div>
+                  <h2 class="chalk-heading" style="font-size:34px;">Chalkboard Pop Quiz (3 Qs)</h2>
+                  <div style="font-size:13.5px;color:var(--chalk-muted);">Work through each problem and check the chalk derivation.</div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <span id="quizProgressBadge" class="chalk-pill chalk-pill-yellow">Q 1 / 3</span>
+                  <span id="quizScoreBadge" class="chalk-pill chalk-pill-rose">Score: 0 / 3</span>
+                </div>
+              </div>
+
+              <div id="quizBody"></div>
+              <div id="pipQuizPerch" class="pip-slate-note" style="margin-top:16px;"></div>
+            </div>
+          </section>
+
+          <!-- HUB 5: VIRTUAL LAB -->
+          <section id="panel-lab" class="hub-panel">
+            <div class="lab-columns">
+              <div class="slate-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+                  <div>
+                    <h2 id="labTitle" class="chalk-heading" style="font-size:30px;"></h2>
+                    <div id="labObjective" style="font-size:13.5px;color:var(--chalk-muted);margin-top:2px;"></div>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" id="labToggleModeBtn" class="chalk-btn" style="padding:7px 13px;font-size:12.5px;">Load Live PhET Embed</button>
+                    <a id="labExternalLink" href="#" target="_blank" rel="noopener" class="chalk-btn chalk-btn-yellow" style="padding:7px 13px;font-size:12.5px;text-decoration:none;">Open PhET</a>
+                  </div>
+                </div>
+
+                <div id="labSimStage" class="lab-frame-well"></div>
+              </div>
+
+              <div class="slate-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <h3 class="chalk-heading" style="font-size:28px;color:var(--chalk-yellow);">3-Step Lab Checklist</h3>
+                  <span id="labStepsBadge" class="chalk-pill chalk-pill-yellow">0 / 3</span>
+                </div>
+                <div id="labChecklist" style="display:grid;gap:10px;margin-bottom:16px;"></div>
+                <div id="pipLabPerch" class="pip-slate-note"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- WOODEN CHALK-LEDGE NAVIGATION BAR -->
+      <nav class="chalk-ledge-nav" aria-label="Chalk-ledge hub navigation">
+        <div class="ledge-props" aria-hidden="true">
+          <div style="width:46px;height:14px;border-radius:3px;background:linear-gradient(180deg,#5E3E22,#3E2814);border-bottom:4px solid #2A2D2B;box-shadow:0 2px 4px rgba(0,0,0,0.4);" title="Felt eraser"></div>
+          <div class="chalk-stick" style="width:34px;background:#F4F1E6;transform:rotate(-2deg);"></div>
+          <div class="chalk-stick" style="width:28px;background:#F4CA64;transform:rotate(3deg);"></div>
+          <div class="chalk-stick" style="width:24px;background:#E5989B;transform:rotate(-4deg);"></div>
+        </div>
+
+        <div class="ledge-tabs">
+          <button type="button" class="ledge-tab" data-tab="search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            Search
+          </button>
+          <button type="button" class="ledge-tab" data-tab="path">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.5 16.2C12 14 12 10 15.5 7.8"/></svg>
+            Path
+          </button>
+          <button type="button" class="ledge-tab" data-tab="groups">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.2c1.8.4 3.2 1.8 3.5 4.2"/></svg>
+            Groups
+          </button>
+          <button type="button" class="ledge-tab" data-tab="quiz">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m9 12 2.2 2.2L15.5 9.8"/></svg>
+            Quiz
+          </button>
+          <button type="button" class="ledge-tab" data-tab="lab">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 3h6M10 3v5l-4.5 8A2 2 0 0 0 7.2 19h9.6a2 2 0 0 0 1.7-3L14 8V3"/></svg>
+            Virtual Lab
+          </button>
+        </div>
+
+        <div class="ledge-props" aria-hidden="true">
+          <div class="chalk-stick" style="width:30px;background:#9FD3B8;transform:rotate(2deg);"></div>
+          <div class="chalk-stick" style="width:26px;background:#F4F1E6;transform:rotate(-3deg);"></div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <script src="shared-data.js"></script>
+  <script>
+    (function () {
+      var D = window.ProtoData;
+      var K = window.ProtoKit;
+
+      var TAB_LABELS = {
+        search: 'Search',
+        path: 'Chemistry Path',
+        groups: 'Study Groups',
+        quiz: 'Pop Quiz',
+        lab: 'Virtual Lab'
+      };
+
+      var state = {
+        tab: K.getInitialTab('search'),
+        searchFilter: 'all',
+        selectedTopicId: 'acid-base',
+        titrationVol: 18,
+        activeRoomId: D.STUDY_GROUPS[0].id,
+        userStatus: 'Grinding Organic Chem',
+        rooms: D.STUDY_GROUPS.map(function (g) {
+          return {
+            id: g.id,
+            name: g.name,
+            topic: g.topic,
+            online: g.online,
+            cycleFocus: g.cycleFocus,
+            cycleBreak: g.cycleBreak,
+            roomStatus: g.roomStatus,
+            members: g.members.slice(),
+            qa: g.qa.map(function (q) {
+              return { id: q.id, author: q.author, tag: q.tag, time: q.time, text: q.text, replies: q.replies.slice() };
+            })
+          };
+        }),
+        pomo: {
+          mode: 'focus',
+          secondsLeft: D.STUDY_GROUPS[0].cycleFocus * 60,
+          running: false,
+          timerId: null
+        },
+        quiz: {
+          index: 0,
+          score: 0,
+          answered: false,
+          selectedOption: null,
+          finished: false
+        },
+        lab: {
+          checked: {},
+          liveIframe: false,
+          benchMode: 'strong'
+        }
+      };
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderPip(mountId, mood, text) {
+        var el = document.getElementById(mountId);
+        if (!el) return;
+        el.innerHTML =
+          '<div style="flex-shrink:0;">' +
+            K.pipSvg({ size: 52, accent: '#E5989B', ink: '#14221C', body: '#F4F1E6', trim: '#F4CA64', mood: mood }) +
+          '</div>' +
+          '<div>' +
+            '<div style="font-family:Caveat,cursive;font-size:20px;font-weight:700;color:var(--chalk-yellow);line-height:1.1;">Pip · Chalkboard TA</div>' +
+            '<div style="font-size:13.5px;line-height:1.45;color:var(--chalk-white);margin-top:2px;">' + esc(text) + '</div>' +
+          '</div>';
+      }
+
+      function setTab(tabName) {
+        state.tab = tabName;
+        var tabs = document.querySelectorAll('.ledge-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle('is-active', tabs[i].getAttribute('data-tab') === tabName);
+        }
+        var panels = document.querySelectorAll('.hub-panel');
+        for (var j = 0; j < panels.length; j++) {
+          panels[j].classList.toggle('is-visible', panels[j].id === 'panel-' + tabName);
+        }
+        document.getElementById('headerActiveHubLabel').textContent = 'Board: ' + (TAB_LABELS[tabName] || tabName);
+      }
+
+      var ledgeTabs = document.querySelectorAll('.ledge-tab');
+      for (var t = 0; t < ledgeTabs.length; t++) {
+        ledgeTabs[t].addEventListener('click', function () {
+          setTab(this.getAttribute('data-tab'));
+        });
+      }
+
+      /* ---- HUB 1: Search ---- */
+      function renderSearch() {
+        var q = document.getElementById('searchInput').value;
+        var res = D.search(q);
+        var list = res.results.filter(function (item) {
+          return state.searchFilter === 'all' || item.type === state.searchFilter;
+        });
+
+        document.getElementById('searchCountLabel').textContent = list.length + ' item' + (list.length === 1 ? '' : 's') + ' on board';
+        var container = document.getElementById('searchResultsList');
+        if (!list.length) {
+          container.innerHTML = '<div class="slate-card"><strong>Nothing written under this filter yet.</strong><div style="font-size:13px;color:var(--chalk-muted);margin-top:4px;">Switch back to All or try "titration", "stoichiometry", or "bonding".</div></div>';
+        } else {
+          container.innerHTML = list.map(function (item) {
+            var tagColor = item.type === 'labs' ? 'var(--chalk-rose)' : (item.type === 'quizzes' ? 'var(--chalk-yellow)' : 'var(--chalk-sage)');
+            return (
+              '<article class="slate-card">' +
+                '<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:' + tagColor + ';margin-bottom:4px;">' + esc(item.type) + '</div>' +
+                '<h4 style="margin:0 0 3px;font-size:16px;color:var(--chalk-white);">' + esc(item.title) + '</h4>' +
+                '<div style="font-size:12.5px;color:var(--chalk-yellow);margin-bottom:6px;">' + esc(item.subtitle) + '</div>' +
+                '<p style="margin:0 0 7px;font-size:13.5px;line-height:1.55;color:var(--chalk-muted);">' + esc(item.snippet) + '</p>' +
+                '<div style="font-size:12px;color:rgba(244,241,230,0.58);">' + esc(item.meta) + '</div>' +
+              '</article>'
+            );
+          }).join('');
+        }
+
+        var kb = res.knowledge || {
+          title: 'Key Lecture Equations',
+          formula: 'n = m / M  |  PV = nRT  |  pH = -log[H3O+]',
+          summary: 'Look up titration, stoichiometry, organic, bonding, or equilibrium to pin its worked theorem here.',
+          unitId: 'acid-base'
+        };
+
+        document.getElementById('knowledgeBoxMount').innerHTML =
+          '<div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--chalk-yellow);">Chalkboard Theorem Box</div>' +
+          '<h3 class="chalk-heading" style="font-size:30px;margin-top:4px;">' + esc(kb.title) + '</h3>' +
+          '<code class="chalk-formula">' + esc(kb.formula) + '</code>' +
+          '<p style="font-size:13.5px;line-height:1.6;color:var(--chalk-muted);margin:0 0 14px;">' + esc(kb.summary) + '</p>' +
+          '<button type="button" id="jumpKnowledgeUnit" class="chalk-btn chalk-btn-yellow" data-unit="' + esc(kb.unitId) + '">Go to Unit on Path</button>';
+
+        document.getElementById('jumpKnowledgeUnit').addEventListener('click', function () {
+          state.selectedTopicId = this.getAttribute('data-unit');
+          renderPath();
+          setTab('path');
+        });
+
+        renderPip('pipSearchPerch', q ? 'cheer' : 'idle', q ? 'Pinned matches for "' + q + '". Check the Chalkboard Theorem Box above for the key formula!' : 'Start typing any chemistry keyword or click a chalk chip to filter board resources.');
+      }
+
+      document.getElementById('searchInput').addEventListener('input', renderSearch);
+      document.getElementById('searchGoBtn').addEventListener('click', renderSearch);
+
+      var filterChips = document.querySelectorAll('#searchFilterRow .chalk-chip');
+      for (var f = 0; f < filterChips.length; f++) {
+        filterChips[f].addEventListener('click', function () {
+          state.searchFilter = this.getAttribute('data-filter');
+          for (var k = 0; k < filterChips.length; k++) {
+            filterChips[k].classList.toggle('is-active', filterChips[k] === this);
+          }
+          renderSearch();
+        });
+      }
+
+      var quickChips = document.querySelectorAll('.quick-q');
+      for (var qk = 0; qk < quickChips.length; qk++) {
+        quickChips[qk].addEventListener('click', function () {
+          document.getElementById('searchInput').value = this.getAttribute('data-q');
+          renderSearch();
+        });
+      }
+
+      /* ---- HUB 2: Path & Titration ---- */
+      function buildCurvePath() {
+        var pts = [];
+        for (var v = 0; v <= 50; v += 1) {
+          var res = D.calcTitrationPH(v);
+          var x = 28 + (v / 50) * 194;
+          var y = 110 - (res.phNum / 14) * 94;
+          pts.push((v === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1));
+        }
+        return pts.join(' ');
+      }
+
+      function renderPath() {
+        var listEl = document.getElementById('pathNodesList');
+        listEl.innerHTML = D.TOPICS.map(function (t) {
+          var numCls = t.status === 'done' ? 'num-done' : (t.status === 'active' ? 'num-active' : 'num-locked');
+          var label = t.status === 'done' ? 'Done' : (t.status === 'active' ? 'Active' : 'Locked');
+          return (
+            '<button type="button" class="syllabus-node ' + (t.id === state.selectedTopicId ? 'is-selected ' : '') + (t.status === 'locked' ? 'is-locked' : '') + '" data-topic="' + esc(t.id) + '">' +
+              '<div class="node-chalk-num ' + numCls + '">' + esc(t.num) + '</div>' +
+              '<div style="flex:1;min-width:0;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                  '<strong style="font-size:15px;color:var(--chalk-white);">' + esc(t.title) + '</strong>' +
+                  '<span style="font-size:12px;font-weight:700;color:' + (t.status === 'active' ? 'var(--chalk-yellow)' : 'var(--chalk-muted)') + ';">' + label + '</span>' +
+                '</div>' +
+                '<div style="font-size:12.5px;color:var(--chalk-muted);margin-top:3px;">' + esc(t.unit) + ' · ' + t.progress + '% · ' + t.xp + ' XP</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        var btns = listEl.querySelectorAll('.syllabus-node');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener('click', function () {
+            state.selectedTopicId = this.getAttribute('data-topic');
+            renderPath();
+          });
+        }
+
+        var topic = D.TOPICS.find(function (t) { return t.id === state.selectedTopicId; }) || D.TOPICS[4];
+        document.getElementById('unitDetailCard').innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+            '<span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--chalk-sage);">Unit ' + esc(topic.num) + ' · ' + esc(topic.unit) + '</span>' +
+            '<span style="font-size:12.5px;color:var(--chalk-yellow);font-weight:600;">' + topic.progress + '% Mastery</span>' +
+          '</div>' +
+          '<h3 class="chalk-heading" style="font-size:30px;">' + esc(topic.title) + '</h3>' +
+          '<code class="chalk-formula">' + esc(topic.formula) + '</code>' +
+          '<p style="font-size:14px;line-height:1.6;color:var(--chalk-muted);margin:0 0 14px;">' + esc(topic.summary) + '</p>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<button type="button" id="pathQuizBtn" class="chalk-btn chalk-btn-yellow">Drill Quiz</button>' +
+            '<button type="button" id="pathLabBtn" class="chalk-btn">Open Virtual Lab</button>' +
+          '</div>';
+
+        document.getElementById('pathQuizBtn').addEventListener('click', function () { setTab('quiz'); });
+        document.getElementById('pathLabBtn').addEventListener('click', function () { setTab('lab'); });
+
+        renderPip('pipPathPerch', topic.status === 'done' ? 'cheer' : 'idle', 'Unit ' + topic.num + ' selected. Drag the titration slider on the right to trace the sharp pH leap at 25.0 mL!');
+      }
+
+      function renderTitration() {
+        var r = D.calcTitrationPH(state.titrationVol);
+        document.getElementById('titrationPhVal').textContent = r.ph;
+        document.getElementById('titrationStage').textContent = r.stage;
+        document.getElementById('titrationIndicator').textContent = r.indicator;
+        document.getElementById('titrationVolVal').textContent = r.vol.toFixed(1) + ' mL';
+        document.getElementById('flaskLiquidPath').setAttribute('fill', r.colorHex);
+        document.getElementById('titrationSlider').value = String(state.titrationVol);
+
+        var dotX = 28 + (r.vol / 50) * 194;
+        var dotY = 110 - (r.phNum / 14) * 94;
+        document.getElementById('curveDot').setAttribute('cx', dotX.toFixed(1));
+        document.getElementById('curveDot').setAttribute('cy', dotY.toFixed(1));
+      }
+
+      document.getElementById('curvePolyline').setAttribute('d', buildCurvePath());
+      document.getElementById('titrationSlider').addEventListener('input', function () {
+        state.titrationVol = Number(this.value);
+        renderTitration();
+      });
+
+      var presetBtns = document.querySelectorAll('.preset-vol');
+      for (var p = 0; p < presetBtns.length; p++) {
+        presetBtns[p].addEventListener('click', function () {
+          state.titrationVol = Number(this.getAttribute('data-vol'));
+          renderTitration();
+        });
+      }
+
+      /* ---- HUB 3: Study Groups ---- */
+      function getActiveRoom() {
+        return state.rooms.find(function (r) { return r.id === state.activeRoomId; }) || state.rooms[0];
+      }
+
+      function formatClock(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function renderPomoClock() {
+        var r = getActiveRoom();
+        document.getElementById('pomoClock').textContent = formatClock(state.pomo.secondsLeft);
+        document.getElementById('pomoModeLabel').textContent =
+          state.pomo.mode === 'focus' ? ('Focus · ' + r.cycleFocus + 'm') : ('Break · ' + r.cycleBreak + 'm');
+        document.getElementById('pomoSwitchModeBtn').textContent =
+          state.pomo.mode === 'focus' ? ('Switch to ' + r.cycleBreak + 'm Break') : ('Switch to ' + r.cycleFocus + 'm Focus');
+      }
+
+      function stopTimer() {
+        if (state.pomo.timerId) {
+          clearInterval(state.pomo.timerId);
+          state.pomo.timerId = null;
+        }
+        state.pomo.running = false;
+      }
+
+      function renderGroups() {
+        var roomsEl = document.getElementById('groupRoomsList');
+        roomsEl.innerHTML = state.rooms.map(function (r) {
+          return (
+            '<button type="button" class="table-btn ' + (r.id === state.activeRoomId ? 'is-active' : '') + '" data-room="' + esc(r.id) + '">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<strong style="font-size:14.5px;color:var(--chalk-white);">' + esc(r.name) + '</strong>' +
+                '<span style="font-size:12px;color:var(--chalk-sage);font-weight:700;white-space:nowrap;">' + (r.online + 1) + ' online</span>' +
+              '</div>' +
+              '<div style="font-size:12.5px;color:var(--chalk-muted);margin:3px 0 5px;">' + esc(r.topic) + '</div>' +
+              '<div style="font-size:11.5px;color:var(--chalk-yellow);font-weight:600;">' + esc(r.roomStatus) + '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        var rBtns = roomsEl.querySelectorAll('.table-btn');
+        for (var i = 0; i < rBtns.length; i++) {
+          rBtns[i].addEventListener('click', function () {
+            stopTimer();
+            state.activeRoomId = this.getAttribute('data-room');
+            var nr = getActiveRoom();
+            state.pomo.mode = 'focus';
+            state.pomo.secondsLeft = nr.cycleFocus * 60;
+            renderGroups();
+          });
+        }
+
+        var room = getActiveRoom();
+        document.getElementById('activeRoomStatus').textContent = room.roomStatus + ' · ' + (room.online + 1) + ' Active';
+        document.getElementById('activeRoomTitle').textContent = room.name;
+        document.getElementById('activeRoomTopic').textContent = room.topic;
+
+        var members = [{ name: 'You', initials: 'YOU', status: state.userStatus, state: 'focus', color: '#E5989B' }].concat(room.members);
+        document.getElementById('activeMembersList').innerHTML = members.map(function (m) {
+          return (
+            '<div class="slate-card" style="padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+              '<div style="display:flex;align-items:center;gap:10px;">' +
+                '<span style="width:28px;height:28px;border-radius:50%;background:' + esc(m.color) + ';color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex-shrink:0;">' + esc(m.initials) + '</span>' +
+                '<div>' +
+                  '<div style="font-size:13.5px;font-weight:600;">' + esc(m.name) + '</div>' +
+                  '<div style="font-size:12px;color:var(--chalk-muted);">' + esc(m.status) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<span style="font-size:11.5px;font-weight:700;color:' + (m.state === 'helper' ? 'var(--chalk-yellow)' : 'var(--chalk-sage)') + ';">' + (m.state === 'helper' ? 'Helper' : 'Focus') + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('qaFeedList').innerHTML = room.qa.map(function (q) {
+          var reps = q.replies.map(function (rep) {
+            return '<div style="margin-top:8px;padding:8px 11px;border-left:2px solid var(--chalk-sage);background:rgba(159,211,184,0.08);font-size:13px;"><strong style="color:var(--chalk-sage);">' + esc(rep.author) + ':</strong> ' + esc(rep.text) + '</div>';
+          }).join('');
+          return (
+            '<div class="slate-card">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">' +
+                '<div style="display:flex;align-items:center;gap:8px;">' +
+                  '<strong style="font-size:13.5px;color:var(--chalk-white);">' + esc(q.author) + '</strong>' +
+                  '<span style="font-size:11.5px;color:var(--chalk-yellow);border:1px dashed rgba(244,202,100,0.45);padding:2px 8px;border-radius:999px;">' + esc(q.tag) + '</span>' +
+                '</div>' +
+                '<span style="font-size:12px;color:rgba(244,241,230,0.55);">' + esc(q.time) + '</span>' +
+              '</div>' +
+              '<div style="font-size:14px;line-height:1.55;color:var(--chalk-white);">' + esc(q.text) + '</div>' +
+              reps +
+            '</div>'
+          );
+        }).join('');
+
+        renderPomoClock();
+      }
+
+      document.getElementById('statusForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = document.getElementById('userStatusInput').value.trim();
+        if (v) {
+          state.userStatus = v;
+          renderGroups();
+        }
+      });
+
+      document.getElementById('qaPostForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = document.getElementById('qaInput');
+        var txt = inp.value.trim();
+        if (!txt) return;
+        getActiveRoom().qa.unshift({
+          id: 'qa-' + Date.now(),
+          author: 'You',
+          tag: state.userStatus,
+          time: 'Just now',
+          text: txt,
+          replies: []
+        });
+        inp.value = '';
+        renderGroups();
+      });
+
+      document.getElementById('pomoStartBtn').addEventListener('click', function () {
+        if (state.pomo.running) return;
+        state.pomo.running = true;
+        state.pomo.timerId = setInterval(function () {
+          if (state.pomo.secondsLeft > 0) {
+            state.pomo.secondsLeft -= 1;
+            renderPomoClock();
+          } else {
+            stopTimer();
+          }
+        }, 1000);
+      });
+
+      document.getElementById('pomoPauseBtn').addEventListener('click', function () { stopTimer(); });
+
+      document.getElementById('pomoResetBtn').addEventListener('click', function () {
+        stopTimer();
+        var r = getActiveRoom();
+        state.pomo.secondsLeft = (state.pomo.mode === 'focus' ? r.cycleFocus : r.cycleBreak) * 60;
+        renderPomoClock();
+      });
+
+      document.getElementById('pomoSwitchModeBtn').addEventListener('click', function () {
+        stopTimer();
+        var r = getActiveRoom();
+        state.pomo.mode = state.pomo.mode === 'focus' ? 'break' : 'focus';
+        state.pomo.secondsLeft = (state.pomo.mode === 'focus' ? r.cycleFocus : r.cycleBreak) * 60;
+        renderPomoClock();
+      });
+
+      /* ---- HUB 4: Quiz ---- */
+      function renderQuiz() {
+        var qs = D.QUIZ_QUESTIONS;
+        var qsState = state.quiz;
+        document.getElementById('quizScoreBadge').textContent = 'Score: ' + qsState.score + ' / ' + qs.length;
+
+        if (qsState.finished) {
+          document.getElementById('quizProgressBadge').textContent = 'Finished';
+          document.getElementById('quizBody').innerHTML =
+            '<div class="slate-card" style="text-align:center;padding:24px;">' +
+              '<h3 class="chalk-heading" style="font-size:38px;color:var(--chalk-yellow);">Final Score: ' + qsState.score + ' / ' + qs.length + '</h3>' +
+              '<p style="color:var(--chalk-muted);margin:8px 0 18px;">' + (qsState.score === 3 ? 'Clean sweep on the chalkboard! Every calculation verified.' : 'Review the worked derivations or run the 3-question quiz again.') + '</p>' +
+              '<button type="button" id="quizRestartBtn" class="chalk-btn chalk-btn-yellow">Retake Pop Quiz</button>' +
+            '</div>';
+          document.getElementById('quizRestartBtn').addEventListener('click', function () {
+            state.quiz = { index: 0, score: 0, answered: false, selectedOption: null, finished: false };
+            renderQuiz();
+          });
+          renderPip('pipQuizPerch', qsState.score >= 2 ? 'cheer' : 'idle', qsState.score >= 2 ? 'Top-row chalkwork! Ready for timed past papers.' : 'Solid effort. Hit Retake Pop Quiz to lock in 3/3.');
+          return;
+        }
+
+        var q = qs[qsState.index];
+        document.getElementById('quizProgressBadge').textContent = 'Q ' + (qsState.index + 1) + ' / ' + qs.length;
+
+        var letters = ['A', 'B', 'C', 'D'];
+        var optsHtml = q.options.map(function (opt, idx) {
+          var cls = 'chalk-opt';
+          if (qsState.answered) {
+            if (idx === q.correct) cls += ' is-correct';
+            else if (idx === qsState.selectedOption) cls += ' is-wrong';
+          }
+          return (
+            '<button type="button" class="' + cls + '" data-opt="' + idx + '" ' + (qsState.answered ? 'disabled' : '') + '>' +
+              '<span class="chalk-opt-key">' + letters[idx] + '</span>' +
+              '<span>' + esc(opt) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var explainHtml = qsState.answered
+          ? '<div class="slate-card" style="margin-top:14px;border-color:' + (qsState.selectedOption === q.correct ? 'var(--chalk-sage)' : 'var(--chalk-rose)') + ';">' +
+              '<strong style="color:' + (qsState.selectedOption === q.correct ? 'var(--chalk-sage)' : 'var(--chalk-rose)') + ';">' +
+                (qsState.selectedOption === q.correct ? 'Correct — ' : 'Review — ') + 'Worked Chalk Solution</strong>' +
+              '<p style="margin:6px 0 12px;font-size:13.5px;line-height:1.6;color:var(--chalk-white);">' + esc(q.explain) + '</p>' +
+              '<button type="button" id="quizNextBtn" class="chalk-btn chalk-btn-yellow">' + (qsState.index + 1 < qs.length ? 'Next Problem' : 'View Final Tally') + '</button>' +
+            '</div>'
+          : '';
+
+        document.getElementById('quizBody').innerHTML =
+          '<div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--chalk-rose);margin-bottom:5px;">' + esc(q.topic) + '</div>' +
+          '<h3 style="margin:0 0 8px;font-size:17.5px;line-height:1.5;color:var(--chalk-white);">' + esc(q.prompt) + '</h3>' +
+          '<code class="chalk-formula">' + esc(q.formula) + '</code>' +
+          '<div style="display:grid;gap:9px;margin-top:14px;">' + optsHtml + '</div>' +
+          explainHtml;
+
+        if (!qsState.answered) {
+          var optBtns = document.querySelectorAll('.chalk-opt');
+          for (var i = 0; i < optBtns.length; i++) {
+            optBtns[i].addEventListener('click', function () {
+              var picked = Number(this.getAttribute('data-opt'));
+              state.quiz.answered = true;
+              state.quiz.selectedOption = picked;
+              if (picked === q.correct) state.quiz.score += 1;
+              renderQuiz();
+            });
+          }
+          renderPip('pipQuizPerch', 'idle', 'Check stoichiometry and electron lone-pair geometry carefully before picking A-D.');
+        } else {
+          document.getElementById('quizNextBtn').addEventListener('click', function () {
+            if (state.quiz.index + 1 < qs.length) {
+              state.quiz.index += 1;
+              state.quiz.answered = false;
+              state.quiz.selectedOption = null;
+            } else {
+              state.quiz.finished = true;
+            }
+            renderQuiz();
+          });
+          var ok = qsState.selectedOption === q.correct;
+          renderPip('pipQuizPerch', ok ? 'cheer' : 'idle', ok ? 'Clean chalk derivation! Advance to the next problem.' : 'Compare your answer with the worked solution boxed above.');
+        }
+      }
+
+      /* ---- HUB 5: Virtual Lab ---- */
+      function renderLab() {
+        var lab = D.LAB_SIM;
+        document.getElementById('labTitle').textContent = lab.title;
+        document.getElementById('labObjective').textContent = lab.objective;
+        document.getElementById('labExternalLink').setAttribute('href', lab.url);
+
+        var stage = document.getElementById('labSimStage');
+        var toggleBtn = document.getElementById('labToggleModeBtn');
+        if (state.lab.liveIframe) {
+          toggleBtn.textContent = 'Show Chalkboard Sim Preview';
+          stage.innerHTML = '<iframe src="' + esc(lab.url) + '" title="' + esc(lab.title) + '" style="width:100%;height:370px;border:0;display:block;background:#fff;"></iframe>';
+        } else {
+          toggleBtn.textContent = 'Load Live PhET Embed';
+          var isStrong = state.lab.benchMode === 'strong';
+          var phRead = isStrong ? '2.00' : '3.38';
+          var glow = isStrong ? '1' : '0.28';
+          stage.innerHTML =
+            '<div style="padding:20px;display:grid;gap:14px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                  '<button type="button" id="simStrongBtn" class="chalk-btn ' + (isStrong ? 'chalk-btn-yellow' : '') + '" style="padding:7px 12px;font-size:12.5px;">Strong Acid (0.010 M)</button>' +
+                  '<button type="button" id="simWeakBtn" class="chalk-btn ' + (!isStrong ? 'chalk-btn-rose' : '') + '" style="padding:7px 12px;font-size:12.5px;">Weak Acid (0.010 M)</button>' +
+                '</div>' +
+                '<span class="chalk-pill chalk-pill-yellow" style="font-size:14px;">pH Meter: ' + phRead + '</span>' +
+              '</div>' +
+              '<div class="slate-card" style="display:grid;grid-template-columns:1fr 120px;gap:14px;align-items:center;">' +
+                '<div>' +
+                  '<div class="chalk-heading" style="font-size:26px;color:var(--chalk-sage);">' + (isStrong ? 'Complete Dissociation (~100%)' : 'Partial Equilibrium (~4% Ionized)') + '</div>' +
+                  '<p style="margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--chalk-muted);">Local interactive bench preview runs cleanly offline or on file://. Click "Load Live PhET Embed" to stream the interactive Colorado PhET simulation.</p>' +
+                '</div>' +
+                '<svg width="110" height="106" viewBox="0 0 120 110" fill="none" aria-label="Chalk conductivity circuit">' +
+                  '<circle cx="60" cy="30" r="22" fill="#F4CA64" opacity="' + glow + '"/>' +
+                  '<circle cx="60" cy="30" r="13" fill="none" stroke="#F4F1E6" stroke-width="2"/>' +
+                  '<path d="M44 48v18M76 48v18" stroke="#F4F1E6" stroke-width="2" stroke-linecap="round"/>' +
+                  '<rect x="30" y="64" width="60" height="36" rx="5" stroke="#F4F1E6" stroke-width="2"/>' +
+                  '<circle cx="46" cy="82" r="3.5" fill="#E5989B"/><circle cx="60" cy="79" r="3.5" fill="#9FD3B8"/><circle cx="74" cy="84" r="3.5" fill="#F4CA64" opacity="' + glow + '"/>' +
+                '</svg>' +
+              '</div>' +
+            '</div>';
+
+          document.getElementById('simStrongBtn').addEventListener('click', function () {
+            state.lab.benchMode = 'strong';
+            renderLab();
+          });
+          document.getElementById('simWeakBtn').addEventListener('click', function () {
+            state.lab.benchMode = 'weak';
+            renderLab();
+          });
+        }
+
+        var doneCount = 0;
+        var listHtml = lab.checklist.map(function (step, idx) {
+          var done = !!state.lab.checked[step.id];
+          if (done) doneCount += 1;
+          return (
+            '<div class="chalk-step ' + (done ? 'is-done' : '') + '" data-step="' + esc(step.id) + '" role="checkbox" aria-checked="' + done + '" tabindex="0">' +
+              '<div class="step-box">' +
+                (done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 4.5 4.5L19 7"/></svg>' : '') +
+              '</div>' +
+              '<div>' +
+                '<div style="font-family:Caveat,cursive;font-size:20px;font-weight:700;color:var(--chalk-yellow);line-height:1;">Step 0' + (idx + 1) + '</div>' +
+                '<div style="font-size:13.5px;line-height:1.5;color:var(--chalk-white);margin-top:2px;">' + esc(step.text) + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('labStepsBadge').textContent = doneCount + ' / ' + lab.checklist.length;
+        var clEl = document.getElementById('labChecklist');
+        clEl.innerHTML = listHtml;
+        var items = clEl.querySelectorAll('.chalk-step');
+        for (var c = 0; c < items.length; c++) {
+          var toggleStep = function () {
+            var sid = this.getAttribute('data-step');
+            state.lab.checked[sid] = !state.lab.checked[sid];
+            renderLab();
+          };
+          items[c].addEventListener('click', toggleStep);
+          items[c].addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleStep.call(this);
+            }
+          });
+        }
+
+        renderPip('pipLabPerch', doneCount === lab.checklist.length ? 'cheer' : 'idle', doneCount === lab.checklist.length ? 'Procedure complete! Strong acid conductivity is noticeably brighter due to full H3O+ dissociation.' : 'Follow all 3 bench steps and check each box on the slate.');
+      }
+
+      document.getElementById('labToggleModeBtn').addEventListener('click', function () {
+        state.lab.liveIframe = !state.lab.liveIframe;
+        renderLab();
+      });
+
+      /* ---- Init ---- */
+      setTab(state.tab);
+      renderSearch();
+      renderPath();
+      renderTitration();
+      renderGroups();
+      renderQuiz();
+      renderLab();
+      K.mountBar('14');
+    })();
+  </script>
+</body>
+</html>

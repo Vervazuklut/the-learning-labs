@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Learning Labs — Sunlit Ghibli Storybook (04)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --linen: #F6F0E4;
+      --ivory: #FFFBF2;
+      --ink: #332C26;
+      --ink-soft: #6B5E53;
+      --ink-faint: #9B8D80;
+      --terracotta: #D46B48;
+      --terracotta-wash: rgba(212, 107, 72, 0.13);
+      --sage: #528265;
+      --sage-wash: rgba(82, 130, 101, 0.14);
+      --sky: #5E94B0;
+      --sky-wash: rgba(141, 190, 214, 0.22);
+      --honey: #DC9F42;
+      --honey-wash: rgba(220, 159, 66, 0.16);
+      --display: 'Fraunces', Georgia, serif;
+      --body: 'Nunito', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      color: var(--ink);
+      font-family: var(--body);
+      background:
+        radial-gradient(ellipse 68% 45% at 15% 6%, rgba(255, 248, 224, 0.95), transparent 65%),
+        radial-gradient(ellipse 52% 42% at 88% 12%, rgba(203, 229, 240, 0.55), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 75% 88%, rgba(212, 230, 215, 0.45), transparent 65%),
+        var(--linen);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .storybook-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 24px 92px;
+    }
+
+    /* Sunlit Storybook Masthead */
+    .masthead {
+      text-align: center;
+      padding: 8px 12px 14px;
+      position: relative;
+    }
+
+    .crest-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--sage);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .book-title {
+      font-family: var(--display);
+      font-variation-settings: "opsz" 72;
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      margin: 6px 0 4px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+
+    .book-subtitle {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0 0 18px;
+    }
+
+    /* Chapter Ribbon Navigation */
+    .chapter-nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(255, 251, 242, 0.78);
+      border: 1.5px solid rgba(51, 44, 38, 0.14);
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(87, 70, 52, 0.08);
+    }
+
+    .chapter-pill {
+      appearance: none;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--body);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .chapter-pill:hover {
+      color: var(--ink);
+      background: rgba(246, 240, 228, 0.9);
+    }
+
+    .chapter-pill.is-active {
+      background: var(--ivory);
+      color: var(--ink);
+      border-color: var(--terracotta);
+      box-shadow: 0 3px 10px rgba(212, 107, 72, 0.16);
+    }
+
+    .chapter-pill .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.45;
+    }
+
+    .chapter-pill.is-active .pill-dot {
+      background: var(--terracotta);
+      opacity: 1;
+    }
+
+    /* Organic Wavy SVG Chapter Divider */
+    .wavy-divider {
+      width: 100%;
+      display: block;
+      margin: 12px 0 22px;
+      overflow: visible;
+    }
+
+    /* Asymmetric Illustrated Folio Grid */
+    .folio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 316px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Left Story Canvas */
+    .story-canvas {
+      background:
+        radial-gradient(circle at 92% 8%, rgba(227, 240, 245, 0.55), transparent 36%),
+        radial-gradient(circle at 8% 90%, rgba(246, 226, 212, 0.45), transparent 38%),
+        var(--ivory);
+      border-radius: 26px 22px 28px 20px;
+      border: 1.5px solid rgba(51, 44, 38, 0.14);
+      padding: 28px 32px 34px;
+      box-shadow:
+        0 14px 36px rgba(68, 54, 40, 0.08),
+        inset 0 0 0 6px rgba(246, 240, 228, 0.45);
+      position: relative;
+      min-width: 0;
+    }
+
+    /* Serene Reading Margin (Right Column) */
+    .reading-margin {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .perch-card {
+      background:
+        radial-gradient(circle at 50% 24%, rgba(255, 245, 214, 0.85), transparent 64%),
+        rgba(255, 251, 242, 0.72);
+      border: 1.5px dashed rgba(82, 130, 101, 0.36);
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .perch-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .pip-speech {
+      background: var(--ivory);
+      border: 1.5px solid rgba(51, 44, 38, 0.14);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(51, 44, 38, 0.05);
+    }
+
+    .pip-speech-label {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    .almanac-card {
+      background: rgba(255, 251, 242, 0.65);
+      border: 1.5px solid rgba(51, 44, 38, 0.12);
+      border-radius: 22px;
+      padding: 16px 18px;
+    }
+
+    .almanac-stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .almanac-stat {
+      background: var(--linen);
+      border-radius: 14px;
+      padding: 9px 11px;
+    }
+
+    .almanac-stat span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .almanac-stat strong {
+      font-family: var(--display);
+      font-size: 20px;
+      color: var(--terracotta);
+    }
+
+    /* Typography & Painterly Buttons */
+    .chapter-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sage);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chapter-heading {
+      font-family: var(--display);
+      font-variation-settings: "opsz" 48;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .sub-heading {
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .story-lead {
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-soft);
+      margin: 0 0 18px;
+    }
+
+    .btn-terracotta {
+      appearance: none;
+      border: none;
+      background: var(--terracotta);
+      color: #FFFBF2;
+      font-family: var(--body);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(212, 107, 72, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-terracotta:hover { background: #C25A38; transform: translateY(-1px); }
+
+    .btn-sage-soft {
+      appearance: none;
+      border: 1.5px solid rgba(82, 130, 101, 0.35);
+      background: rgba(82, 130, 101, 0.1);
+      color: #355D45;
+      font-family: var(--body);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-sage-soft:hover {
+      background: rgba(82, 130, 101, 0.18);
+      border-color: var(--sage);
+    }
+
+    .btn-sage-soft.is-active {
+      background: var(--sage);
+      color: #FFFBF2;
+      border-color: var(--sage);
+    }
+
+    /* Hub 1: Search Clearing */
+    .meadow-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--linen);
+      border: 2px solid rgba(82, 130, 101, 0.32);
+      border-radius: 999px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .meadow-search-box:focus-within {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 4px rgba(82, 130, 101, 0.12);
+    }
+
+    .meadow-search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: var(--body);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      min-width: 0;
+    }
+
+    .ribbon-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .ribbon-chip {
+      appearance: none;
+      border: 1.5px solid rgba(51, 44, 38, 0.14);
+      background: rgba(246, 240, 228, 0.72);
+      color: var(--ink-soft);
+      font-family: var(--body);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ribbon-chip:hover { border-color: var(--terracotta); color: var(--ink); }
+    .ribbon-chip.is-active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFBF2;
+    }
+
+    .knowledge-wash-card {
+      background:
+        radial-gradient(circle at 86% 24%, rgba(141, 190, 214, 0.34), transparent 46%),
+        radial-gradient(circle at 12% 84%, rgba(220, 159, 66, 0.18), transparent 45%),
+        #F9F4E8;
+      border: 1.5px solid rgba(94, 148, 176, 0.35);
+      border-radius: 22px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .formula-scroll {
+      display: inline-block;
+      background: rgba(255, 251, 242, 0.9);
+      border: 1px dashed rgba(94, 148, 176, 0.55);
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #2B566E;
+      margin: 8px 0 10px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .story-results {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .story-result-item {
+      background: rgba(246, 240, 228, 0.52);
+      border: 1px solid rgba(51, 44, 38, 0.11);
+      border-left: 5px solid var(--sage);
+      border-radius: 16px;
+      padding: 13px 16px;
+    }
+
+    .story-result-item.kind-labs { border-left-color: var(--sky); }
+    .story-result-item.kind-quizzes { border-left-color: var(--terracotta); }
+    .story-result-item.kind-clips { border-left-color: var(--honey); }
+
+    .kind-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--sage-wash);
+      color: #355D45;
+      margin-bottom: 5px;
+    }
+
+    /* Hub 2: Meadow Path & Titration */
+    .meadow-path-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stone-node {
+      appearance: none;
+      text-align: left;
+      background: var(--linen);
+      border: 1.5px solid rgba(51, 44, 38, 0.14);
+      border-radius: 20px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .stone-node:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(51, 44, 38, 0.08);
+    }
+
+    .stone-node.is-selected {
+      background: #FFFBF2;
+      border-color: var(--terracotta);
+      box-shadow: 0 6px 18px rgba(212, 107, 72, 0.18);
+    }
+
+    .stone-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stone-done .stone-badge { background: var(--sage-wash); color: var(--sage); border: 1.5px solid var(--sage); }
+    .stone-active .stone-badge { background: var(--terracotta-wash); color: var(--terracotta); border: 1.5px solid var(--terracotta); }
+    .stone-locked .stone-badge { background: rgba(51, 44, 38, 0.07); color: var(--ink-faint); border: 1.5px dashed var(--ink-faint); }
+
+    .titration-meadow-box {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(227, 240, 245, 0.65), transparent 50%),
+        #F9F4E8;
+      border: 1.5px solid rgba(51, 44, 38, 0.14);
+      border-radius: 22px;
+      padding: 18px 20px;
+      margin-top: 14px;
+    }
+
+    .titration-split {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    input[type="range"].storybook-slider {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    /* Hub 3: Study Cottage */
+    .cottage-rooms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cottage-card {
+      appearance: none;
+      text-align: left;
+      background: var(--linen);
+      border: 1.5px solid rgba(51, 44, 38, 0.13);
+      border-radius: 18px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cottage-card:hover { border-color: var(--sage); }
+    .cottage-card.is-active {
+      background: #FFFBF2;
+      border-color: var(--sage);
+      box-shadow: 0 5px 15px rgba(82, 130, 101, 0.15);
+    }
+
+    .lantern-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      background: var(--sage);
+      box-shadow: 0 0 0 4px rgba(82, 130, 101, 0.2);
+    }
+
+    .lantern-dot.helper {
+      background: var(--honey);
+      box-shadow: 0 0 0 4px rgba(220, 159, 66, 0.24);
+    }
+
+    .cottage-split {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .cottage-panel {
+      background: rgba(246, 240, 228, 0.6);
+      border: 1.5px solid rgba(51, 44, 38, 0.12);
+      border-radius: 20px;
+      padding: 15px 16px;
+    }
+
+    .pomo-ring-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 8px 0 12px;
+    }
+
+    .pomo-readout {
+      font-family: var(--display);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+
+    .linen-input {
+      flex: 1;
+      border: 1.5px solid rgba(51, 44, 38, 0.18);
+      background: var(--ivory);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-family: var(--body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      min-width: 0;
+    }
+
+    .linen-input:focus { border-color: var(--sage); }
+
+    .qa-note-bubble {
+      background: var(--ivory);
+      border: 1px solid rgba(51, 44, 38, 0.12);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+
+    .qa-reply-leaf {
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      background: var(--sage-wash);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    /* Hub 4: Quiz */
+    .riddle-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .riddle-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--linen);
+      border: 1.5px solid rgba(51, 44, 38, 0.15);
+      border-radius: 18px;
+      padding: 12px 15px;
+      font-family: var(--body);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .riddle-btn:hover:not(:disabled) {
+      border-color: var(--terracotta);
+      background: #FFFBF2;
+    }
+
+    .riddle-btn.is-correct {
+      background: rgba(82, 130, 101, 0.15);
+      border-color: var(--sage);
+    }
+
+    .riddle-btn.is-wrong {
+      background: rgba(212, 107, 72, 0.14);
+      border-color: var(--terracotta);
+    }
+
+    .wax-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ivory);
+      border: 1.5px solid rgba(51, 44, 38, 0.25);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .story-explain {
+      border-radius: 18px;
+      padding: 14px 16px;
+      background: var(--sage-wash);
+      border: 1.5px solid rgba(82, 130, 101, 0.35);
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 12px 0;
+    }
+
+    /* Hub 5: Glasshouse Lab */
+    .glasshouse-frame {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(227, 240, 245, 0.8), transparent 62%),
+        #F7F3E9;
+      border: 1.5px solid rgba(94, 148, 176, 0.42);
+      border-radius: 22px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .step-leaf-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: var(--linen);
+      border: 1.5px solid rgba(51, 44, 38, 0.12);
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .step-leaf-row.is-done {
+      background: rgba(82, 130, 101, 0.12);
+      border-color: var(--sage);
+    }
+
+    .leaf-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink-soft);
+      background: var(--ivory);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-leaf-row.is-done .leaf-check {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFBF2;
+    }
+
+    @media (max-width: 980px) {
+      .folio-grid { grid-template-columns: 1fr; }
+      .reading-margin { position: static; }
+      .meadow-path-grid, .cottage-rooms, .cottage-split, .titration-split { grid-template-columns: 1fr; }
+      .story-canvas { padding: 20px 18px 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="storybook-shell">
+    <!-- Sunlit Storybook Masthead -->
+    <header class="masthead">
+      <div class="crest-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 20V7" />
+          <path d="M12 13C8 13 6 10 6 7c3 0 6 2 6 6Z" fill="rgba(82,130,101,0.22)" />
+          <path d="M12 10c4 0 6-3 6-6-3 0-6 2-6 6Z" fill="rgba(212,107,72,0.22)" />
+        </svg>
+        <span>The Learning Labs · Illustrated Edition</span>
+      </div>
+      <h1 class="book-title">The Alchemist's Fieldbook</h1>
+      <p class="book-subtitle">Sunlit notes, quiet study cottages, and gentle chemistry experiments</p>
+
+      <nav class="chapter-nav" id="chapterNav" aria-label="Storybook chapters">
+        <button type="button" class="chapter-pill" data-tab="search"><span class="pill-dot"></span>Search Clearing</button>
+        <button type="button" class="chapter-pill" data-tab="path"><span class="pill-dot"></span>Meadow Path</button>
+        <button type="button" class="chapter-pill" data-tab="groups"><span class="pill-dot"></span>Study Cottage</button>
+        <button type="button" class="chapter-pill" data-tab="quiz"><span class="pill-dot"></span>Owl's Quiz</button>
+        <button type="button" class="chapter-pill" data-tab="lab"><span class="pill-dot"></span>Glasshouse Lab</button>
+      </nav>
+    </header>
+
+    <!-- Organic Hand-Drawn SVG Wavy Chapter Divider -->
+    <svg class="wavy-divider" height="26" viewBox="0 0 1160 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 14 Q 72 4, 145 14 T 290 14 T 435 14 T 580 14 T 725 14 T 870 14 T 1015 14 T 1160 14" fill="none" stroke="rgba(82,130,101,0.36)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M0 17 Q 72 24, 145 16 T 290 16 T 435 16 T 580 16 T 725 16 T 870 16 T 1015 16 T 1160 16" fill="none" stroke="rgba(212,107,72,0.3)" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="580" cy="14" r="4" fill="#D46B48" fill-opacity="0.7"/>
+      <circle cx="290" cy="15" r="2.8" fill="#528265" fill-opacity="0.7"/>
+      <circle cx="870" cy="15" r="2.8" fill="#528265" fill-opacity="0.7"/>
+    </svg>
+
+    <div class="folio-grid">
+      <!-- Primary Story Canvas -->
+      <main class="story-canvas" id="storyCanvas"></main>
+
+      <!-- Serene Reading Margin with Pip & Watercolor Vignettes -->
+      <aside class="reading-margin" id="readingMargin"></aside>
+    </div>
+  </div>
+
+  <script src="shared-data.js"></script>
+  <script>
+    (function () {
+      var state = {
+        tab: ProtoKit.getInitialTab('search'),
+        searchQuery: '',
+        searchFilter: 'all',
+        selectedTopicId: 'acid-base',
+        titrationVol: 25.0,
+        groupId: ProtoData.STUDY_GROUPS[0].id,
+        userStatus: 'Grinding Organic Chem',
+        pomoRunning: false,
+        pomoMode: 'focus',
+        pomoSeconds: ProtoData.STUDY_GROUPS[0].cycleFocus * 60,
+        pomoTimerId: null,
+        groupsData: JSON.parse(JSON.stringify(ProtoData.STUDY_GROUPS)),
+        quizIdx: 0,
+        quizAnswers: {},
+        labMode: 'strong',
+        labChecked: {}
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getCurrentGroup() {
+        for (var i = 0; i < state.groupsData.length; i++) {
+          if (state.groupsData[i].id === state.groupId) return state.groupsData[i];
+        }
+        return state.groupsData[0];
+      }
+
+      function formatClock(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function setTab(nextTab) {
+        state.tab = nextTab;
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.set('tab', nextTab);
+          window.history.replaceState({}, '', url.toString());
+        } catch (e) {}
+        render();
+      }
+
+      function innerWaveSvg() {
+        return (
+          '<svg width="100%" height="16" viewBox="0 0 600 16" preserveAspectRatio="none" style="display:block;margin:16px 0;" aria-hidden="true">' +
+            '<path d="M0 8 Q 37 2, 75 8 T 150 8 T 225 8 T 300 8 T 375 8 T 450 8 T 525 8 T 600 8" fill="none" stroke="rgba(82,130,101,0.28)" stroke-width="1.6" stroke-linecap="round"/>' +
+          '</svg>'
+        );
+      }
+
+      function renderMargin() {
+        var mood = 'idle';
+        var label = 'Pip · Margin Owl';
+        var note = 'Welcome to the Archive Clearing. Type any chemistry term to reveal field notes and formulas.';
+
+        if (state.tab === 'path') {
+          note = 'Step gently along the Meadow Path. Below the stones, try sliding the burette to 25.0 mL to witness the pale pink endpoint.';
+        } else if (state.tab === 'groups') {
+          var room = getCurrentGroup();
+          note = 'Sitting quietly in ' + room.name + '. Update your status ribbon or leave a thoughtful question on the cottage board.';
+        } else if (state.tab === 'quiz') {
+          var q = ProtoData.QUIZ_QUESTIONS[state.quizIdx];
+          var ans = state.quizAnswers[q.id];
+          if (typeof ans === 'number') {
+            if (ans === q.correct) {
+              mood = 'cheer';
+              note = 'Splendid reasoning! You solved Question ' + (state.quizIdx + 1) + ' cleanly.';
+            } else {
+              note = 'Not quite that flask — read the worked sage note in the folio and carry on.';
+            }
+          } else {
+            note = 'Pondering Riddle ' + (state.quizIdx + 1) + ' of ' + ProtoData.QUIZ_QUESTIONS.length + '. Take a slow breath and check mole ratios.';
+          }
+        } else if (state.tab === 'lab') {
+          var done = 0;
+          for (var i = 0; i < ProtoData.LAB_SIM.checklist.length; i++) {
+            if (state.labChecked[ProtoData.LAB_SIM.checklist[i].id]) done++;
+          }
+          if (done === ProtoData.LAB_SIM.checklist.length) {
+            mood = 'cheer';
+            note = 'Every glasshouse step is ticked! Strong acids ionize completely, lighting the bulb bright.';
+          } else {
+            note = 'In the Glasshouse Lab: compare Strong vs. Weak Acid at 0.010 M and check off all 3 steps.';
+          }
+        }
+
+        var totalXp = 0;
+        for (var k = 0; k < ProtoData.TOPICS.length; k++) totalXp += ProtoData.TOPICS[k].xp;
+
+        var marginEl = document.getElementById('readingMargin');
+        marginEl.innerHTML =
+          '<div class="perch-card">' +
+            '<div class="perch-stage">' +
+              ProtoKit.pipSvg({ size: 78, accent: '#528265', ink: '#332C26', trim: '#D46B48', body: '#FFFBF2', mood: mood }) +
+              /* Delicate watercolor-style leaf & flask vignette perched beneath Pip */
+              '<svg width="240" height="58" viewBox="0 0 240 58" style="margin-top:-10px;" aria-hidden="true">' +
+                '<ellipse cx="52" cy="36" rx="22" ry="14" fill="rgba(141,190,214,0.28)"/>' +
+                '<ellipse cx="184" cy="34" rx="26" ry="14" fill="rgba(212,107,72,0.16)"/>' +
+                '<path d="M18 30 Q 120 18, 224 32" fill="none" stroke="#528265" stroke-width="2.4" stroke-linecap="round"/>' +
+                '<path d="M38 28 C 26 18, 28 8, 42 12 C 48 15, 45 24, 38 28 Z" fill="rgba(82,130,101,0.34)" stroke="#528265" stroke-width="1.4"/>' +
+                '<path d="M196 29 C 204 17, 218 18, 212 30 C 208 35, 200 34, 196 29 Z" fill="rgba(212,107,72,0.28)" stroke="#D46B48" stroke-width="1.4"/>' +
+                '<path d="M168 14 L176 14 L176 23 L184 42 Q185 46 180 46 L164 46 Q159 46 160 42 L168 23 Z" fill="rgba(255,251,242,0.85)" stroke="#5E94B0" stroke-width="1.5"/>' +
+                '<path d="M163 34 L181 34 L183 41 Q184 45 179 45 L165 45 Q160 45 161 41 Z" fill="rgba(94,148,176,0.36)"/>' +
+              '</svg>' +
+            '</div>' +
+            '<div class="pip-speech">' +
+              '<span class="pip-speech-label">' + esc(label) + '</span>' +
+              esc(note) +
+            '</div>' +
+          '</div>' +
+          '<div class="almanac-card">' +
+            '<div class="chapter-kicker" style="margin-bottom:4px;"><span>Field Almanac</span></div>' +
+            '<div style="font-size:13px;color:var(--ink-soft);">Quiet afternoon progress across your chemistry chapters.</div>' +
+            '<div class="almanac-stat-row">' +
+              '<div class="almanac-stat"><span>Day Streak</span><strong>7 Days</strong></div>' +
+              '<div class="almanac-stat"><span>Mastery</span><strong>' + totalXp + ' XP</strong></div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderSearch() {
+        var res = ProtoData.search(state.searchQuery);
+        var list = res.results.filter(function (item) {
+          return state.searchFilter === 'all' || item.type === state.searchFilter;
+        });
+
+        var filters = [
+          { id: 'all', label: 'All Chapters' },
+          { id: 'notes', label: 'Notes' },
+          { id: 'labs', label: 'Virtual Labs' },
+          { id: 'quizzes', label: 'Quizzes' },
+          { id: 'clips', label: 'Lab Clips' }
+        ];
+        var suggestions = ['titration', 'stoichiometry', 'organic', 'bonding', 'equilibrium'];
+
+        var html =
+          '<div class="chapter-kicker"><span>Chapter I · Search Clearing</span></div>' +
+          '<h2 class="chapter-heading">Seek Formulas, Labs &amp; Field Notes</h2>' +
+          '<p class="story-lead">Instant search across monographs, virtual experiments, worked video clips, and adaptive quizzes.</p>' +
+          '<div class="meadow-search-box">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#528265" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+            '<input id="storySearchInput" class="meadow-search-input" type="text" value="' + esc(state.searchQuery) + '" placeholder="Search titration, mole bridge, VSEPR, alcohols..." aria-label="Search chemistry archive" />' +
+            (state.searchQuery ? '<button type="button" class="btn-sage-soft" id="storyClearBtn">Clear</button>' : '') +
+          '</div>';
+
+        html += '<div class="ribbon-row">';
+        for (var f = 0; f < filters.length; f++) {
+          var fl = filters[f];
+          html += '<button type="button" class="ribbon-chip' + (state.searchFilter === fl.id ? ' is-active' : '') + '" data-filter="' + fl.id + '">' + fl.label + '</button>';
+        }
+        html += '</div>';
+
+        html += '<div class="ribbon-row" style="margin-top:-6px;">';
+        for (var s = 0; s < suggestions.length; s++) {
+          html += '<button type="button" class="ribbon-chip" data-suggest="' + suggestions[s] + '">Try: ' + suggestions[s] + '</button>';
+        }
+        html += '</div>';
+
+        if (res.knowledge) {
+          html +=
+            '<section class="knowledge-wash-card">' +
+              '<div class="chapter-kicker" style="color:var(--sky);"><span>Knowledge Vignette</span></div>' +
+              '<h3 class="sub-heading">' + esc(res.knowledge.title) + '</h3>' +
+              '<div class="formula-scroll">' + esc(res.knowledge.formula) + '</div>' +
+              '<p class="story-lead" style="margin-bottom:12px;">' + esc(res.knowledge.summary) + '</p>' +
+              '<button type="button" class="btn-terracotta" id="storyJumpBtn" data-unit="' + esc(res.knowledge.unitId) + '">Follow on Meadow Path &#8594;</button>' +
+            '</section>';
+        }
+
+        html += innerWaveSvg();
+        html += '<div class="chapter-kicker"><span>' + list.length + ' Illuminated Entries</span></div>';
+
+        if (!list.length) {
+          html += '<p class="story-lead">No entries found under this ribbon. Try switching back to All Chapters.</p>';
+        } else {
+          html += '<div class="story-results">';
+          for (var i = 0; i < list.length; i++) {
+            var it = list[i];
+            html +=
+              '<article class="story-result-item kind-' + esc(it.type) + '">' +
+                '<span class="kind-badge">' + esc(it.type) + '</span>' +
+                '<h4 style="margin:0 0 3px;font-family:var(--display);font-size:17px;">' + esc(it.title) + '</h4>' +
+                '<div style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:5px;">' + esc(it.subtitle) + ' · ' + esc(it.meta) + '</div>' +
+                '<p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-soft);">' + esc(it.snippet) + '</p>' +
+              '</article>';
+          }
+          html += '</div>';
+        }
+        return html;
+      }
+
+      function buildWatercolorCurve(vol) {
+        var pts = [];
+        for (var v = 0; v <= 50; v += 1) {
+          var d = ProtoData.calcTitrationPH(v);
+          var x = 24 + (v / 50) * 280;
+          var y = 108 - (d.phNum / 14) * 88;
+          pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+        }
+        var cur = ProtoData.calcTitrationPH(vol);
+        var cx = 24 + (cur.vol / 50) * 280;
+        var cy = 108 - (cur.phNum / 14) * 88;
+        return (
+          '<svg width="100%" viewBox="0 0 320 124" style="display:block;background:rgba(255,251,242,0.85);border-radius:14px;border:1px solid rgba(51,44,38,0.12);" aria-label="Titration pH curve">' +
+            '<line x1="24" y1="18" x2="24" y2="108" stroke="#9B8D80" stroke-width="1.2"/>' +
+            '<line x1="24" y1="108" x2="306" y2="108" stroke="#9B8D80" stroke-width="1.2"/>' +
+            '<line x1="24" y1="64" x2="306" y2="64" stroke="#D46B48" stroke-dasharray="4 4" stroke-width="1"/>' +
+            '<polyline fill="none" stroke="#528265" stroke-width="2.6" stroke-linecap="round" points="' + pts.join(' ') + '"/>' +
+            '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="#D46B48" stroke="#FFFBF2" stroke-width="2"/>' +
+            '<text x="6" y="23" font-size="9" font-weight="700" fill="#6B5E53">14</text>' +
+            '<text x="9" y="67" font-size="9" font-weight="700" fill="#D46B48">7</text>' +
+            '<text x="9" y="110" font-size="9" font-weight="700" fill="#6B5E53">0</text>' +
+            '<text x="152" y="120" font-size="9" font-weight="700" fill="#6B5E53">25.0 mL</text>' +
+          '</svg>'
+        );
+      }
+
+      function renderPath() {
+        var selected = ProtoData.TOPICS[0];
+        for (var i = 0; i < ProtoData.TOPICS.length; i++) {
+          if (ProtoData.TOPICS[i].id === state.selectedTopicId) { selected = ProtoData.TOPICS[i]; break; }
+        }
+        var tit = ProtoData.calcTitrationPH(state.titrationVol);
+
+        var html =
+          '<div class="chapter-kicker"><span>Chapter II · The Winding Meadow Trail</span></div>' +
+          '<h2 class="chapter-heading">Chemistry Learning Path &amp; Titration Flask</h2>' +
+          '<p class="story-lead">Click any stepping stone to inspect its formula, then gently pour NaOH into the acid flask below.</p>';
+
+        html += '<div class="meadow-path-grid">';
+        for (var t = 0; t < ProtoData.TOPICS.length; t++) {
+          var tp = ProtoData.TOPICS[t];
+          var cls = 'stone-' + tp.status + (tp.id === selected.id ? ' is-selected' : '');
+          html +=
+            '<button type="button" class="stone-node ' + cls + '" data-topic-id="' + esc(tp.id) + '">' +
+              '<span class="stone-badge">' + esc(tp.num) + '</span>' +
+              '<span style="min-width:0;">' +
+                '<strong style="display:block;font-size:14px;line-height:1.25;">' + esc(tp.title) + '</strong>' +
+                '<span style="font-size:12px;color:var(--ink-soft);">' + esc(tp.unit) + ' · ' + tp.progress + '% · ' + tp.xp + ' XP</span>' +
+              '</span>' +
+            '</button>';
+        }
+        html += '</div>';
+
+        html +=
+          '<div class="knowledge-wash-card" style="margin-bottom:14px;">' +
+            '<div class="chapter-kicker"><span>Stepping Stone ' + esc(selected.num) + ' · ' + esc(selected.unit) + '</span></div>' +
+            '<h3 class="sub-heading">' + esc(selected.title) + '</h3>' +
+            '<div class="formula-scroll">' + esc(selected.formula) + '</div>' +
+            '<p style="margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-soft);">' + esc(selected.summary) + '</p>' +
+          '</div>';
+
+        html += innerWaveSvg();
+
+        html +=
+          '<div class="titration-meadow-box">' +
+            '<div class="chapter-kicker" style="color:var(--terracotta);"><span>Interactive Titration Bench · 25.0 mL 0.10 M HCl + NaOH</span></div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;margin:6px 0 10px;">' +
+              '<span>Volume: <strong id="storyTitVol" style="color:var(--ink);">' + tit.vol.toFixed(1) + ' mL</strong></span>' +
+              '<span>pH: <strong id="storyTitPh" style="font-family:var(--display);font-size:22px;color:var(--terracotta);">' + tit.ph + '</strong></span>' +
+              '<span id="storyTitInd" style="font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--ivory);border:1px solid rgba(51,44,38,0.14);">' + esc(tit.indicator) + '</span>' +
+            '</div>' +
+            '<input id="storyTitSlider" class="storybook-slider" type="range" min="0" max="50" step="0.5" value="' + tit.vol + '" aria-label="Titration NaOH volume slider" />' +
+            '<div class="ribbon-row" style="margin:8px 0 0;">' +
+              '<button type="button" class="ribbon-chip" data-tit-jump="0">0 mL (Acidic)</button>' +
+              '<button type="button" class="ribbon-chip" data-tit-jump="25">25.0 mL (Equivalence)</button>' +
+              '<button type="button" class="ribbon-chip" data-tit-jump="35">35.0 mL (Overshoot)</button>' +
+            '</div>' +
+            '<div class="titration-split">' +
+              '<div style="text-align:center;">' +
+                '<svg id="storyFlaskSvg" width="94" height="104" viewBox="0 0 94 104">' +
+                  '<path d="M36 10 L58 10 L58 34 L80 86 Q83 94 73 94 L21 94 Q11 94 14 86 L36 34 Z" fill="#FFFBF2" stroke="#332C26" stroke-width="2.2"/>' +
+                  '<path id="storyFlaskLiquid" d="M24 62 L70 62 L78 85 Q80 91 72 91 L22 91 Q14 91 16 85 Z" fill="' + tit.colorHex + '"/>' +
+                  '<ellipse cx="47" cy="10" rx="13" ry="3.5" fill="#FFFBF2" stroke="#332C26" stroke-width="2"/>' +
+                '</svg>' +
+                '<div id="storyTitStage" style="font-size:12px;font-weight:700;color:var(--ink-soft);">' + esc(tit.stage) + '</div>' +
+              '</div>' +
+              '<div id="storyCurveBox">' + buildWatercolorCurve(tit.vol) + '</div>' +
+            '</div>' +
+          '</div>';
+
+        return html;
+      }
+
+      function renderGroups() {
+        var room = getCurrentGroup();
+        var html =
+          '<div class="chapter-kicker"><span>Chapter III · Quiet Study Cottage</span></div>' +
+          '<h2 class="chapter-heading">Zero-Video Co-Working Tables</h2>' +
+          '<p class="story-lead">Share a calm Pomodoro block with fellow learners, set your study ribbon, and swap notes on the cottage board.</p>';
+
+        html += '<div class="cottage-rooms">';
+        for (var i = 0; i < state.groupsData.length; i++) {
+          var g = state.groupsData[i];
+          html +=
+            '<button type="button" class="cottage-card' + (g.id === room.id ? ' is-active' : '') + '" data-group-id="' + esc(g.id) + '">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
+                '<strong style="font-family:var(--display);font-size:15.5px;">' + esc(g.name) + '</strong>' +
+                '<span style="font-size:12px;font-weight:800;color:var(--sage);display:inline-flex;align-items:center;gap:5px;"><span class="lantern-dot"></span>' + g.online + '</span>' +
+              '</div>' +
+              '<div style="font-size:12px;color:var(--ink-soft);">' + esc(g.topic) + '</div>' +
+            '</button>';
+        }
+        html += '</div>';
+
+        var totalTarget = (state.pomoMode === 'focus' ? room.cycleFocus : room.cycleBreak) * 60;
+        var pct = totalTarget > 0 ? Math.max(0, Math.min(1, state.pomoSeconds / totalTarget)) : 0;
+        var circ = 2 * Math.PI * 22;
+        var offset = circ * (1 - pct);
+
+        html += '<div class="cottage-split">';
+        html +=
+          '<div class="cottage-panel">' +
+            '<div class="chapter-kicker"><span>Pomodoro Lantern · ' + esc(room.roomStatus) + '</span></div>' +
+            '<div class="pomo-ring-row">' +
+              '<svg width="56" height="56" viewBox="0 0 56 56">' +
+                '<circle cx="28" cy="28" r="22" fill="none" stroke="rgba(51,44,38,0.12)" stroke-width="5"/>' +
+                '<circle cx="28" cy="28" r="22" fill="none" stroke="#D46B48" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '" transform="rotate(-90 28 28)"/>' +
+              '</svg>' +
+              '<div>' +
+                '<div class="pomo-readout" id="storyPomoClock">' + formatClock(state.pomoSeconds) + '</div>' +
+                '<div style="font-size:12px;font-weight:700;color:var(--ink-soft);">' + (state.pomoMode === 'focus' ? 'Deep Focus Block' : 'Tea & Stretch Break') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;">' +
+              '<button type="button" class="btn-terracotta" id="storyPomoStart">' + (state.pomoRunning ? 'Running' : 'Start') + '</button>' +
+              '<button type="button" class="btn-sage-soft" id="storyPomoPause">Pause</button>' +
+              '<button type="button" class="btn-sage-soft" id="storyPomoReset">Reset</button>' +
+              '<button type="button" class="btn-sage-soft" id="storyPomoToggle">' + (state.pomoMode === 'focus' ? room.cycleBreak + 'm Break' : room.cycleFocus + 'm Focus') + '</button>' +
+            '</div>' +
+            '<div class="chapter-kicker"><span>Your Status Ribbon</span></div>' +
+            '<form id="storyStatusForm" style="display:flex;gap:7px;margin-bottom:12px;">' +
+              '<input id="storyStatusInput" class="linen-input" type="text" maxlength="36" value="' + esc(state.userStatus) + '" aria-label="Edit your study status" />' +
+              '<button type="submit" class="btn-sage-soft">Save</button>' +
+            '</form>' +
+            '<div style="display:flex;flex-direction:column;gap:8px;">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;">' +
+                '<span style="display:inline-flex;align-items:center;gap:7px;"><span class="lantern-dot"></span><strong>You</strong></span>' +
+                '<span style="font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--terracotta-wash);color:var(--terracotta);font-weight:700;">' + esc(state.userStatus) + '</span>' +
+              '</div>';
+        for (var m = 0; m < room.members.length; m++) {
+          var mem = room.members[m];
+          html +=
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;">' +
+              '<span style="display:inline-flex;align-items:center;gap:7px;"><span class="lantern-dot ' + (mem.state === 'helper' ? 'helper' : '') + '"></span>' + esc(mem.name) + '</span>' +
+              '<span style="font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--ivory);color:var(--ink-soft);font-weight:700;">' + esc(mem.status) + '</span>' +
+            '</div>';
+        }
+        html += '</div></div>';
+
+        html +=
+          '<div class="cottage-panel">' +
+            '<div class="chapter-kicker"><span>Cottage Q&amp;A Letterboard</span></div>' +
+            '<form id="storyQaForm" style="display:flex;gap:7px;margin:8px 0 12px;">' +
+              '<input id="storyQaInput" class="linen-input" type="text" placeholder="Pin a chemistry question to the board..." aria-label="Post question" />' +
+              '<button type="submit" class="btn-terracotta">Post</button>' +
+            '</form>';
+        for (var q = 0; q < room.qa.length; q++) {
+          var item = room.qa[q];
+          html +=
+            '<article class="qa-note-bubble">' +
+              '<div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink-soft);margin-bottom:4px;">' +
+                '<span><strong style="color:var(--ink);">' + esc(item.author) + '</strong> · ' + esc(item.tag) + '</span>' +
+                '<span>' + esc(item.time) + '</span>' +
+              '</div>' +
+              '<div style="font-size:13.5px;line-height:1.48;">' + esc(item.text) + '</div>';
+          for (var r = 0; r < item.replies.length; r++) {
+            var rep = item.replies[r];
+            html += '<div class="qa-reply-leaf"><strong>' + esc(rep.author) + ':</strong> ' + esc(rep.text) + '</div>';
+          }
+          html += '</article>';
+        }
+        html += '</div></div>';
+
+        return html;
+      }
+
+      function renderQuiz() {
+        var q = ProtoData.QUIZ_QUESTIONS[state.quizIdx];
+        var chosen = state.quizAnswers[q.id];
+        var answered = typeof chosen === 'number';
+        var letters = ['A', 'B', 'C', 'D'];
+        var score = 0;
+        for (var k = 0; k < ProtoData.QUIZ_QUESTIONS.length; k++) {
+          var qq = ProtoData.QUIZ_QUESTIONS[k];
+          if (state.quizAnswers[qq.id] === qq.correct) score++;
+        }
+
+        var html =
+          '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">' +
+            '<div class="chapter-kicker"><span>Chapter IV · Owl\'s Evening Riddle (' + (state.quizIdx + 1) + ' of ' + ProtoData.QUIZ_QUESTIONS.length + ')</span></div>' +
+            '<span style="font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--honey-wash);color:#8A5612;">Score: ' + score + ' / ' + ProtoData.QUIZ_QUESTIONS.length + '</span>' +
+          '</div>' +
+          '<h2 class="chapter-heading">' + esc(q.topic) + '</h2>' +
+          '<p style="font-size:16px;line-height:1.58;font-weight:700;margin:8px 0;">' + esc(q.prompt) + '</p>' +
+          '<div class="formula-scroll">' + esc(q.formula) + '</div>';
+
+        html += '<div class="riddle-options">';
+        for (var i = 0; i < q.options.length; i++) {
+          var cls = '';
+          if (answered) {
+            if (i === q.correct) cls = ' is-correct';
+            else if (i === chosen) cls = ' is-wrong';
+          }
+          html +=
+            '<button type="button" class="riddle-btn' + cls + '" data-quiz-opt="' + i + '" ' + (answered ? 'disabled' : '') + '>' +
+              '<span class="wax-letter">' + letters[i] + '</span>' +
+              '<span>' + esc(q.options[i]) + '</span>' +
+            '</button>';
+        }
+        html += '</div>';
+
+        if (answered) {
+          var right = chosen === q.correct;
+          html +=
+            '<div class="story-explain" style="' + (right ? '' : 'background:var(--terracotta-wash);border-color:rgba(212,107,72,0.4);') + '">' +
+              '<strong style="display:block;margin-bottom:4px;">' + (right ? 'Correct! Worked Explanation' : 'Let\'s Review Together') + '</strong>' +
+              esc(q.explain) +
+            '</div>';
+        }
+
+        html += '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;">';
+        if (state.quizIdx < ProtoData.QUIZ_QUESTIONS.length - 1) {
+          html += '<button type="button" class="btn-terracotta" id="storyNextQuiz">Next Riddle &#8594;</button>';
+        }
+        html += '<button type="button" class="btn-sage-soft" id="storyResetQuiz">Restart Drill</button>';
+        for (var j = 0; j < ProtoData.QUIZ_QUESTIONS.length; j++) {
+          html += '<button type="button" class="ribbon-chip' + (j === state.quizIdx ? ' is-active' : '') + '" data-quiz-jump="' + j + '">Riddle ' + (j + 1) + '</button>';
+        }
+        html += '</div>';
+
+        return html;
+      }
+
+      function renderLab() {
+        var sim = ProtoData.LAB_SIM;
+        var isStrong = state.labMode === 'strong';
+        var phVal = isStrong ? '2.00' : '3.38';
+        var doneCount = 0;
+        for (var c = 0; c < sim.checklist.length; c++) {
+          if (state.labChecked[sim.checklist[c].id]) doneCount++;
+        }
+
+        var html =
+          '<div class="chapter-kicker"><span>Chapter V · Botanical Glasshouse Lab</span></div>' +
+          '<h2 class="chapter-heading">' + esc(sim.title) + '</h2>' +
+          '<p class="story-lead">' + esc(sim.objective) + '</p>';
+
+        html +=
+          '<div class="glasshouse-frame">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">' +
+              '<div style="display:flex;gap:8px;">' +
+                '<button type="button" class="btn-sage-soft' + (isStrong ? ' is-active' : '') + '" data-lab-mode="strong">Strong Acid (0.010 M)</button>' +
+                '<button type="button" class="btn-sage-soft' + (!isStrong ? ' is-active' : '') + '" data-lab-mode="weak">Weak Acid (0.010 M)</button>' +
+              '</div>' +
+              '<a class="btn-sage-soft" href="' + esc(sim.url) + '" target="_blank" rel="noopener noreferrer">Open PhET Sim &#8599;</a>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-around;gap:18px;flex-wrap:wrap;background:rgba(255,251,242,0.82);border-radius:16px;padding:14px;">' +
+              '<svg width="118" height="106" viewBox="0 0 118 106">' +
+                '<rect x="24" y="34" width="60" height="58" rx="10" fill="#FFFBF2" stroke="#332C26" stroke-width="2"/>' +
+                '<rect x="26" y="54" width="56" height="36" rx="6" fill="' + (isStrong ? 'rgba(212,107,72,0.26)' : 'rgba(82,130,101,0.24)') + '"/>' +
+                '<line x1="66" y1="14" x2="66" y2="74" stroke="#5E94B0" stroke-width="3.2" stroke-linecap="round"/>' +
+                '<rect x="52" y="4" width="28" height="17" rx="6" fill="#332C26"/>' +
+                '<text x="66" y="15.5" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFBF2">' + phVal + '</text>' +
+                '<text x="54" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="#332C26">' + (isStrong ? '100% ionized' : 'Partial HA') + '</text>' +
+              '</svg>' +
+              '<div style="text-align:center;">' +
+                '<svg width="88" height="94" viewBox="0 0 88 94">' +
+                  '<circle cx="44" cy="36" r="22" fill="' + (isStrong ? '#F7C95C' : '#E6DEC8') + '" fill-opacity="' + (isStrong ? '0.95' : '0.5') + '" stroke="#332C26" stroke-width="2"/>' +
+                  '<path d="M36 42 Q44 25 52 42" fill="none" stroke="#332C26" stroke-width="1.8"/>' +
+                  '<rect x="35" y="58" width="18" height="12" rx="3" fill="#9B8D80" stroke="#332C26" stroke-width="1.8"/>' +
+                  '<text x="44" y="86" text-anchor="middle" font-size="10" font-weight="800" fill="#332C26">' + (isStrong ? 'Bright Glow' : 'Dim Glow') + '</text>' +
+                '</svg>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        html += innerWaveSvg();
+        html += '<div class="chapter-kicker"><span>Procedure Checklist (' + doneCount + ' / ' + sim.checklist.length + ')</span></div>';
+
+        for (var i = 0; i < sim.checklist.length; i++) {
+          var step = sim.checklist[i];
+          var checked = !!state.labChecked[step.id];
+          html +=
+            '<label class="step-leaf-row' + (checked ? ' is-done' : '') + '">' +
+              '<input type="checkbox" style="display:none;" data-lab-step="' + esc(step.id) + '" ' + (checked ? 'checked' : '') + ' />' +
+              '<span class="leaf-check">' +
+                (checked ? '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>' : '') +
+              '</span>' +
+              '<span style="font-size:14px;line-height:1.45;">' + esc(step.text) + '</span>' +
+            '</label>';
+        }
+
+        return html;
+      }
+
+      function render() {
+        var navBtns = document.querySelectorAll('#chapterNav .chapter-pill');
+        for (var i = 0; i < navBtns.length; i++) {
+          navBtns[i].classList.toggle('is-active', navBtns[i].getAttribute('data-tab') === state.tab);
+        }
+
+        var canvas = document.getElementById('storyCanvas');
+        if (state.tab === 'search') {
+          canvas.innerHTML = renderSearch();
+          wireSearch();
+        } else if (state.tab === 'path') {
+          canvas.innerHTML = renderPath();
+          wirePath();
+        } else if (state.tab === 'groups') {
+          canvas.innerHTML = renderGroups();
+          wireGroups();
+        } else if (state.tab === 'quiz') {
+          canvas.innerHTML = renderQuiz();
+          wireQuiz();
+        } else {
+          canvas.innerHTML = renderLab();
+          wireLab();
+        }
+        renderMargin();
+      }
+
+      function wireSearch() {
+        var inp = document.getElementById('storySearchInput');
+        if (inp) {
+          inp.addEventListener('input', function () {
+            var pos = inp.selectionStart;
+            state.searchQuery = inp.value;
+            render();
+            var re = document.getElementById('storySearchInput');
+            if (re) { re.focus(); try { re.setSelectionRange(pos, pos); } catch (e) {} }
+          });
+        }
+        var clr = document.getElementById('storyClearBtn');
+        if (clr) clr.addEventListener('click', function () { state.searchQuery = ''; render(); });
+
+        var flts = document.querySelectorAll('[data-filter]');
+        for (var i = 0; i < flts.length; i++) {
+          flts[i].addEventListener('click', function () {
+            state.searchFilter = this.getAttribute('data-filter');
+            render();
+          });
+        }
+        var sugs = document.querySelectorAll('[data-suggest]');
+        for (var s = 0; s < sugs.length; s++) {
+          sugs[s].addEventListener('click', function () {
+            state.searchQuery = this.getAttribute('data-suggest');
+            render();
+          });
+        }
+        var jmp = document.getElementById('storyJumpBtn');
+        if (jmp) {
+          jmp.addEventListener('click', function () {
+            state.selectedTopicId = this.getAttribute('data-unit') || 'acid-base';
+            setTab('path');
+          });
+        }
+      }
+
+      function updateTitration(v) {
+        state.titrationVol = Number(v);
+        var tit = ProtoData.calcTitrationPH(state.titrationVol);
+        var vEl = document.getElementById('storyTitVol');
+        var pEl = document.getElementById('storyTitPh');
+        var iEl = document.getElementById('storyTitInd');
+        var sEl = document.getElementById('storyTitStage');
+        var cEl = document.getElementById('storyCurveBox');
+        var lEl = document.getElementById('storyFlaskLiquid');
+        if (vEl) vEl.textContent = tit.vol.toFixed(1) + ' mL';
+        if (pEl) pEl.textContent = tit.ph;
+        if (iEl) iEl.textContent = tit.indicator;
+        if (sEl) sEl.textContent = tit.stage;
+        if (cEl) cEl.innerHTML = buildWatercolorCurve(tit.vol);
+        if (lEl) lEl.setAttribute('fill', tit.colorHex);
+      }
+
+      function wirePath() {
+        var stones = document.querySelectorAll('[data-topic-id]');
+        for (var i = 0; i < stones.length; i++) {
+          stones[i].addEventListener('click', function () {
+            state.selectedTopicId = this.getAttribute('data-topic-id');
+            render();
+          });
+        }
+        var sl = document.getElementById('storyTitSlider');
+        if (sl) {
+          sl.addEventListener('input', function () {
+            updateTitration(this.value);
+          });
+        }
+        var jmps = document.querySelectorAll('[data-tit-jump]');
+        for (var j = 0; j < jmps.length; j++) {
+          jmps[j].addEventListener('click', function () {
+            var val = Number(this.getAttribute('data-tit-jump'));
+            var slider = document.getElementById('storyTitSlider');
+            if (slider) slider.value = val;
+            updateTitration(val);
+          });
+        }
+      }
+
+      function stopPomo() {
+        if (state.pomoTimerId) {
+          clearInterval(state.pomoTimerId);
+          state.pomoTimerId = null;
+        }
+        state.pomoRunning = false;
+      }
+
+      function wireGroups() {
+        var cards = document.querySelectorAll('[data-group-id]');
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].addEventListener('click', function () {
+            stopPomo();
+            state.groupId = this.getAttribute('data-group-id');
+            var g = getCurrentGroup();
+            state.pomoMode = 'focus';
+            state.pomoSeconds = g.cycleFocus * 60;
+            render();
+          });
+        }
+        var startBtn = document.getElementById('storyPomoStart');
+        var pauseBtn = document.getElementById('storyPomoPause');
+        var resetBtn = document.getElementById('storyPomoReset');
+        var toggleBtn = document.getElementById('storyPomoToggle');
+
+        if (startBtn) {
+          startBtn.addEventListener('click', function () {
+            if (state.pomoRunning) return;
+            state.pomoRunning = true;
+            startBtn.textContent = 'Running';
+            state.pomoTimerId = setInterval(function () {
+              if (state.pomoSeconds > 0) {
+                state.pomoSeconds -= 1;
+                var clk = document.getElementById('storyPomoClock');
+                if (clk) clk.textContent = formatClock(state.pomoSeconds);
+              } else {
+                stopPomo();
+                render();
+              }
+            }, 1000);
+          });
+        }
+        if (pauseBtn) pauseBtn.addEventListener('click', function () { stopPomo(); render(); });
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            stopPomo();
+            var g = getCurrentGroup();
+            state.pomoSeconds = (state.pomoMode === 'focus' ? g.cycleFocus : g.cycleBreak) * 60;
+            render();
+          });
+        }
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            stopPomo();
+            var g = getCurrentGroup();
+            state.pomoMode = state.pomoMode === 'focus' ? 'break' : 'focus';
+            state.pomoSeconds = (state.pomoMode === 'focus' ? g.cycleFocus : g.cycleBreak) * 60;
+            render();
+          });
+        }
+
+        var statusForm = document.getElementById('storyStatusForm');
+        if (statusForm) {
+          statusForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var v = document.getElementById('storyStatusInput').value.trim();
+            if (v) state.userStatus = v;
+            render();
+          });
+        }
+
+        var qaForm = document.getElementById('storyQaForm');
+        if (qaForm) {
+          qaForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var inp = document.getElementById('storyQaInput');
+            var text = inp.value.trim();
+            if (!text) return;
+            var room = getCurrentGroup();
+            room.qa.unshift({
+              id: 'qa-' + Date.now(),
+              author: 'You',
+              tag: state.userStatus,
+              time: 'Just now',
+              text: text,
+              replies: []
+            });
+            render();
+          });
+        }
+      }
+
+      function wireQuiz() {
+        var opts = document.querySelectorAll('[data-quiz-opt]');
+        for (var i = 0; i < opts.length; i++) {
+          opts[i].addEventListener('click', function () {
+            var q = ProtoData.QUIZ_QUESTIONS[state.quizIdx];
+            state.quizAnswers[q.id] = Number(this.getAttribute('data-quiz-opt'));
+            render();
+          });
+        }
+        var jmps = document.querySelectorAll('[data-quiz-jump]');
+        for (var j = 0; j < jmps.length; j++) {
+          jmps[j].addEventListener('click', function () {
+            state.quizIdx = Number(this.getAttribute('data-quiz-jump'));
+            render();
+          });
+        }
+        var nextBtn = document.getElementById('storyNextQuiz');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            state.quizIdx = Math.min(ProtoData.QUIZ_QUESTIONS.length - 1, state.quizIdx + 1);
+            render();
+          });
+        }
+        var resetBtn = document.getElementById('storyResetQuiz');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            state.quizIdx = 0;
+            state.quizAnswers = {};
+            render();
+          });
+        }
+      }
+
+      function wireLab() {
+        var modes = document.querySelectorAll('[data-lab-mode]');
+        for (var i = 0; i < modes.length; i++) {
+          modes[i].addEventListener('click', function () {
+            state.labMode = this.getAttribute('data-lab-mode');
+            render();
+          });
+        }
+        var steps = document.querySelectorAll('[data-lab-step]');
+        for (var j = 0; j < steps.length; j++) {
+          steps[j].addEventListener('change', function () {
+            state.labChecked[this.getAttribute('data-lab-step')] = this.checked;
+            render();
+          });
+        }
+      }
+
+      var navBtns = document.querySelectorAll('#chapterNav .chapter-pill');
+      for (var t = 0; t < navBtns.length; t++) {
+        navBtns[t].addEventListener('click', function () {
+          setTab(this.getAttribute('data-tab'));
+        });
+      }
+
+      render();
+      ProtoKit.mountBar('04');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Learning Labs — Sketchbook &times; 3D Tabletop Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F4EDE0;
+      --paper-2: #EAE0CD;
+      --card: #FFFDF7;
+      --card-2: #F9F4E8;
+      --ink: #0E2148;
+      --ink-soft: #2B4270;
+      --text: #262A32;
+      --muted: #5F6673;
+      --teal: #0F9D8A;
+      --teal-bright: #14C2A3;
+      --teal-hl: #B9F3E4;
+      --amber: #F2A93B;
+      --amber-dark: #C87E15;
+      --amber-hl: #FDE6B1;
+      --coral: #E4624B;
+      --tape: rgba(242, 206, 128, 0.78);
+      --grid-dot: rgba(14, 33, 72, 0.14);
+      --slate-board: #14362E;
+      --slate-rim: #7E5130;
+
+      --f-head: 'Space Grotesk', system-ui, sans-serif;
+      --f-body: 'Inter', system-ui, sans-serif;
+      --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --f-note: 'Caveat', cursive;
+
+      --bw: 2.5px;
+      --shadow-card: 4px 5px 0 var(--ink);
+      --shadow-btn: 0 5px 0 var(--ink);
+    }
+
+    [data-theme="dark"] {
+      --paper: #0B1322;
+      --paper-2: #0F1A2E;
+      --card: #132038;
+      --card-2: #182947;
+      --ink: #6EDAC8;
+      --ink-soft: #4E9F94;
+      --ink-shadow: #050912;
+      --text: #ECF2FC;
+      --muted: #98ACC9;
+      --teal: #14C2A3;
+      --teal-bright: #2CE6C4;
+      --teal-hl: rgba(20, 194, 163, 0.24);
+      --amber: #F7B74A;
+      --amber-dark: #D68B1B;
+      --amber-hl: rgba(247, 183, 74, 0.22);
+      --coral: #F2755E;
+      --tape: rgba(110, 218, 200, 0.25);
+      --grid-dot: rgba(125, 211, 199, 0.12);
+      --slate-board: #0A1D1B;
+      --slate-rim: #5C4332;
+      --shadow-card: 4px 5px 0 #050912;
+      --shadow-btn: 0 5px 0 #050912;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--f-body);
+      color: var(--text);
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--grid-dot) 1.35px, transparent 1.35px);
+      background-size: 22px 22px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    [data-theme="dark"] body {
+      background-image:
+        linear-gradient(to right, rgba(125, 211, 199, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(125, 211, 199, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(125, 211, 199, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(125, 211, 199, 0.03) 1px, transparent 1px);
+      background-size: 88px 88px, 88px 88px, 22px 22px, 22px 22px;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--f-head); margin: 0; letter-spacing: -0.02em; color: var(--ink); }
+    [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, [data-theme="dark"] h4 { color: var(--text); }
+    button { font-family: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    input { font-family: inherit; color: inherit; }
+    .mono { font-family: var(--f-mono); }
+    .note-font { font-family: var(--f-note); }
+    .ic { width: 20px; height: 20px; display: inline-block; vertical-align: middle; flex: none; }
+
+    /* Tactile 3D Card & Button Primitives */
+    .paper-card {
+      background: var(--card);
+      border: var(--bw) solid var(--ink);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: var(--bw) solid var(--ink);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--f-head);
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+    [data-theme="dark"] .btn-3d { color: var(--text); }
+    .btn-3d:hover { transform: translateY(-1px); box-shadow: 0 6px 0 var(--ink); }
+    [data-theme="dark"] .btn-3d:hover { box-shadow: 0 6px 0 #050912; }
+    .btn-3d:active, .btn-3d.is-pressed { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+    [data-theme="dark"] .btn-3d:active, [data-theme="dark"] .btn-3d.is-pressed { box-shadow: 0 1px 0 #050912; }
+    .btn-3d.primary { background: var(--teal-bright); color: #071E1A; }
+    .btn-3d.amber { background: var(--amber); color: #241604; }
+    .btn-3d.coral { background: var(--coral); color: #FFFDF7; }
+    .btn-3d.sm { padding: 7px 12px; font-size: 12.5px; border-radius: 11px; }
+
+    /* Highlighter sweeps & Tape strips */
+    .hl-teal, .hl-amber { position: relative; display: inline-block; z-index: 1; padding: 0 6px; }
+    .hl-teal::before, .hl-amber::before {
+      content: ""; position: absolute; left: -2px; right: -2px; bottom: 2px; height: 55%;
+      z-index: -1; border-radius: 5px; transform: skewX(-6deg) rotate(-0.8deg);
+    }
+    .hl-teal::before { background: var(--teal-hl); }
+    .hl-amber::before { background: var(--amber-hl); }
+
+    .tape {
+      position: absolute; width: 64px; height: 18px; background: var(--tape);
+      border-left: 1.5px dashed rgba(14,33,72,0.22); border-right: 1.5px dashed rgba(14,33,72,0.22);
+      pointer-events: none; z-index: 4;
+    }
+    .tape.tl { top: -8px; left: 16px; transform: rotate(-7deg); }
+    .tape.tr { top: -8px; right: 16px; transform: rotate(6deg); }
+    .tape.top-mid { top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+
+    .rubber-stamp {
+      display: inline-block;
+      font-family: var(--f-mono);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 2.5px dashed var(--teal);
+      color: var(--teal);
+      border-radius: 8px;
+      transform: rotate(-3deg);
+    }
+    .rubber-stamp.amber { border-color: var(--amber-dark); color: var(--amber-dark); }
+    [data-theme="dark"] .rubber-stamp.amber { border-color: var(--amber); color: var(--amber); }
+
+    /* ================= TOP FLOATING GAME HUD ================= */
+    .hud {
+      position: sticky; top: 12px; z-index: 40;
+      max-width: 1320px; width: calc(100% - 28px);
+      margin: 12px auto 0;
+      display: grid;
+      grid-template-columns: auto minmax(200px, 430px) auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .crest-pill {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 12px 6px 8px;
+      background: var(--card); border: var(--bw) solid var(--ink); border-radius: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .crest-badge {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: var(--teal-hl); border: 2px solid var(--ink);
+      display: grid; place-items: center; flex: none;
+    }
+    .rank-meta { display: flex; flex-direction: column; gap: 3px; min-width: 138px; }
+    .rank-title { font-family: var(--f-head); font-size: 12.5px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+    [data-theme="dark"] .rank-title { color: var(--text); }
+    .xp-track {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .xp-bar {
+      width: 78px; height: 9px; border-radius: 99px;
+      background: var(--paper-2); border: 1.8px solid var(--ink); overflow: hidden;
+    }
+    .xp-fill { height: 100%; background: var(--teal-bright); transition: width 0.45s cubic-bezier(0.2, 0.9, 0.3, 1); }
+    .xp-num { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .streak-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 8px; border-radius: 10px;
+      background: var(--amber-hl); border: 2px solid var(--ink);
+      font-family: var(--f-mono); font-size: 12px; font-weight: 700; color: #241604;
+    }
+    [data-theme="dark"] .streak-pill { color: var(--amber); }
+
+    .search-box {
+      position: relative;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--card); border: var(--bw) solid var(--ink); border-radius: 15px;
+      padding: 6px 10px 6px 12px; box-shadow: var(--shadow-card);
+    }
+    .search-box input {
+      width: 100%; border: 0; outline: 0; background: transparent;
+      font-size: 14px; font-weight: 500;
+    }
+    .search-box input::placeholder { color: var(--muted); }
+    .kbd-hint {
+      font-family: var(--f-mono); font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 6px;
+      background: var(--paper-2); border: 1.5px solid var(--ink); color: var(--muted);
+    }
+    .hud-actions { display: flex; align-items: center; gap: 8px; justify-self: end; }
+    .stopwatch-btn { background: var(--ink); color: #FFFDF7; }
+    [data-theme="dark"] .stopwatch-btn { background: var(--card-2); color: var(--amber); }
+    .stopwatch-btn.running { background: var(--amber); color: #241604; }
+    .icon-sq { width: 42px; height: 42px; padding: 0; }
+
+    /* ================= MAIN STAGE ================= */
+    .stage {
+      max-width: 1320px; width: calc(100% - 28px);
+      margin: 14px auto 110px;
+      position: relative;
+    }
+    .slice { display: none; animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1); }
+    .slice.active { display: block; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ================= SLICE 1: 3D CAMPUS DIORAMA ================= */
+    .drafting-mat {
+      position: relative;
+      border: var(--bw) solid var(--ink);
+      border-radius: 26px;
+      background: linear-gradient(180deg, #E8F2EC 0%, var(--card) 100%);
+      box-shadow: 6px 8px 0 var(--ink);
+      overflow: hidden;
+      min-height: 600px;
+      display: grid;
+      place-items: center;
+      perspective: 1400px;
+    }
+    [data-theme="dark"] .drafting-mat {
+      background: radial-gradient(circle at 50% 18%, #1B2F52 0%, #0D172B 78%);
+      box-shadow: 6px 8px 0 #050912;
+    }
+    .mat-corner {
+      position: absolute; width: 16px; height: 16px;
+      border-color: var(--ink-soft); border-style: solid; opacity: 0.45; pointer-events: none; z-index: 3;
+    }
+    .mat-corner.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+    .mat-corner.tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+    .mat-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
+    .mat-corner.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+    /* Daily Quests Sticky Note */
+    .quest-note {
+      position: absolute; top: 20px; left: 20px; z-index: 12;
+      width: 248px; padding: 16px 15px 14px;
+      background: #FFF7D6; color: #241C0C;
+      border: var(--bw) solid var(--ink); border-radius: 14px;
+      box-shadow: 4px 5px 0 var(--ink);
+      transform: rotate(-1.2deg);
+    }
+    [data-theme="dark"] .quest-note {
+      background: #1A2842; color: var(--text); box-shadow: 4px 5px 0 #050912;
+    }
+    .quest-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .quest-head h3 { font-size: 15px; color: inherit; }
+    .quest-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .quest-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 12.5px; font-weight: 500; line-height: 1.35; cursor: pointer;
+    }
+    .q-box {
+      width: 18px; height: 18px; border-radius: 5px;
+      border: 2px solid var(--ink); background: var(--card);
+      display: grid; place-items: center; flex: none; margin-top: 1px;
+    }
+    .quest-item.done .q-box { background: var(--teal-bright); }
+    .quest-item.done span { text-decoration: line-through; opacity: 0.65; }
+    .q-xp { margin-left: auto; font-family: var(--f-mono); font-size: 11px; font-weight: 700; color: var(--teal); flex: none; }
+    [data-theme="dark"] .q-xp { color: var(--amber); }
+
+    /* Margin Doodle Note */
+    .doodle-tip {
+      position: absolute; top: 24px; right: 28px; z-index: 10;
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--f-note); font-size: 22px; font-weight: 700;
+      color: var(--ink); transform: rotate(2deg); pointer-events: none;
+    }
+    [data-theme="dark"] .doodle-tip { color: var(--amber); }
+
+    /* RPG Quest Tooltip Plaque */
+    .quest-plaque {
+      position: absolute; bottom: 20px; left: 20px; z-index: 12;
+      width: 280px; padding: 12px 14px;
+      background: var(--card); border: var(--bw) solid var(--ink); border-radius: 15px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .qp-tag { font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--teal); letter-spacing: 0.06em; }
+    .quest-plaque h4 { font-size: 16px; margin: 2px 0 3px; }
+    .quest-plaque p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+    /* Zoom Controls */
+    .cam-controls {
+      position: absolute; bottom: 18px; right: 18px; z-index: 12;
+      display: flex; gap: 6px;
+    }
+
+    /* Isometric Stage Tilt Wrapper */
+    .diorama-wrap {
+      width: 100%; max-width: 1040px;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+      display: grid; place-items: center;
+      padding: 12px;
+    }
+    .campus-svg {
+      width: 100%; height: auto; max-height: 610px;
+      overflow: visible; user-select: none;
+    }
+    /* Campus SVG Ink Styling */
+    .iso-stroke { stroke: var(--ink); stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round; }
+    .iso-thin { stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    [data-theme="dark"] .iso-stroke { stroke: #6EDAC8; }
+    [data-theme="dark"] .iso-thin { stroke: #6EDAC8; }
+
+    .g-top { fill: #D2E8CC; } .g-l { fill: #B3D2AB; } .g-r { fill: #98BD90; }
+    .w-l { fill: #FFFDF7; } .w-r { fill: #E7DEC9; } .w-t { fill: #FFFFFF; }
+    .path-fill { fill: #EFE4CE; } .plaza-fill { fill: #E9DAC0; }
+    .win-fill { fill: #3E5E9B; } .win-lit { fill: #5378BE; }
+    .hatch-overlay { fill: url(#hatch-light); pointer-events: none; }
+    .lamp-cone { opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+
+    [data-theme="dark"] .g-top { fill: #15253E; } [data-theme="dark"] .g-l { fill: #0E1A2D; } [data-theme="dark"] .g-r { fill: #0A1322; }
+    [data-theme="dark"] .w-l { fill: #1C2E4F; } [data-theme="dark"] .w-r { fill: #14223B; } [data-theme="dark"] .w-t { fill: #253C66; }
+    [data-theme="dark"] .path-fill { fill: #203152; } [data-theme="dark"] .plaza-fill { fill: #263A61; }
+    [data-theme="dark"] .win-fill { fill: #16233D; } [data-theme="dark"] .win-lit { fill: #F7B74A; }
+    [data-theme="dark"] .hatch-overlay { fill: url(#hatch-dark); }
+    [data-theme="dark"] .lamp-cone { opacity: 0.42; }
+
+    .bld { cursor: pointer; outline: none; }
+    .bld-pop { transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); }
+    .bld:hover .bld-pop, .bld.hot .bld-pop, .bld:focus-visible .bld-pop { transform: translateY(-10px); }
+    .path-glow { opacity: 0; transition: opacity 0.2s; stroke: var(--amber); stroke-width: 4; stroke-dasharray: 7 6; fill: none; }
+    .path-glow.hot { opacity: 1; }
+
+    .plaque-bg { fill: var(--card); stroke: var(--ink); stroke-width: 2.3; }
+    .bld.hot .plaque-bg, .bld:hover .plaque-bg { fill: var(--amber); }
+    .plaque-txt { font-family: var(--f-head); font-weight: 700; font-size: 13px; fill: var(--ink); }
+    [data-theme="dark"] .plaque-txt { fill: var(--text); }
+    [data-theme="dark"] .bld.hot .plaque-txt, [data-theme="dark"] .bld:hover .plaque-txt { fill: #241604; }
+
+    /* Campus Animations */
+    @keyframes floatEq { 0% { opacity: 0; transform: translateY(4px); } 35% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-22px); } }
+    .chalk-eq { font-family: var(--f-mono); font-size: 11px; font-weight: 700; fill: var(--teal); animation: floatEq 3.4s ease-out infinite; }
+    [data-theme="dark"] .chalk-eq { fill: #6EDAC8; }
+    @keyframes bubbleRise { 0% { transform: translateY(0) scale(0.7); opacity: 0.9; } 100% { transform: translateY(-20px) scale(1.2); opacity: 0; } }
+    .potion-bubble { animation: bubbleRise 2.1s ease-in infinite; }
+    @keyframes puff { 0% { transform: translate(0,0) scale(0.6); opacity: 0.75; } 100% { transform: translate(12px,-28px) scale(1.7); opacity: 0; } }
+    .chimney-puff { animation: puff 3s ease-out infinite; }
+    @keyframes rippleOut { 0% { transform: scale(0.5); opacity: 0.85; } 100% { transform: scale(1.7); opacity: 0; } }
+    .fountain-ripple { transform-box: fill-box; transform-origin: center; animation: rippleOut 2.4s ease-out infinite; }
+    @keyframes mascotBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .mascot-sprite { animation: mascotBob 1.6s ease-in-out infinite; }
+    .mascot-walker { transition: transform 0.42s cubic-bezier(0.35, 0.9, 0.35, 1); }
+
+    /* ================= SLICE 2: OPEN LAB NOTEBOOK ================= */
+    .notebook-spread {
+      display: grid; grid-template-columns: 1fr 28px 1fr;
+      background: var(--card); border: var(--bw) solid var(--ink); border-radius: 22px;
+      box-shadow: 6px 8px 0 var(--ink); overflow: hidden;
+    }
+    [data-theme="dark"] .notebook-spread { box-shadow: 6px 8px 0 #050912; }
+    .nb-page {
+      padding: 26px 28px; position: relative;
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, rgba(14, 33, 72, 0.06) 29px, rgba(14, 33, 72, 0.06) 30px);
+    }
+    [data-theme="dark"] .nb-page {
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, rgba(110, 218, 200, 0.06) 29px, rgba(110, 218, 200, 0.06) 30px);
+    }
+    .nb-page.right { border-left: 2px solid rgba(228, 98, 75, 0.35); padding-left: 34px; }
+    .nb-spine {
+      background: var(--paper-2);
+      border-left: 2px solid var(--ink); border-right: 2px solid var(--ink);
+      display: flex; flex-direction: column; justify-content: space-around; align-items: center; padding: 18px 0;
+    }
+    .spiral-ring {
+      width: 24px; height: 11px; border-radius: 99px;
+      border: 2.2px solid var(--ink); background: var(--card);
+    }
+
+    /* Chalkboard Explainer */
+    .chalkboard {
+      background: var(--slate-board);
+      border: 8px solid var(--slate-rim);
+      outline: 2.5px solid var(--ink);
+      border-radius: 14px;
+      color: #ECF7F2;
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+    .chalk-svg { width: 100%; height: 220px; display: block; }
+    .chalk-curve { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1.3s ease-in-out; }
+    .chalk-curve.drawn { stroke-dashoffset: 0; }
+    @keyframes dropFall { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(34px); opacity: 0; } }
+    .burette-drop { animation: dropFall 1.1s ease-in infinite; }
+    .chalk-caption {
+      font-family: var(--f-note); font-size: 22px; color: #FDE6B1;
+      margin: 8px 0 10px; min-height: 28px;
+    }
+    .chalk-controls {
+      display: flex; align-items: center; gap: 10px;
+      padding-top: 10px; border-top: 1.5px dashed rgba(255,255,255,0.22);
+    }
+    .chalk-prog { flex: 1; height: 8px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .chalk-prog i { display: block; height: 100%; width: 25%; background: var(--teal-bright); transition: width 0.3s; }
+
+    /* Sticky-Note Formula Cards */
+    .sticky-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+    .sticky-card {
+      position: relative; padding: 16px 14px 12px;
+      border: var(--bw) solid var(--ink); border-radius: 12px;
+      box-shadow: 3px 4px 0 var(--ink);
+      background: #FFF7D6; color: #241C0C;
+      transform: rotate(-1.2deg);
+    }
+    .sticky-card.teal { background: #DFF9F2; transform: rotate(1.1deg); }
+    [data-theme="dark"] .sticky-card { background: #262519; color: var(--text); box-shadow: 3px 4px 0 #050912; }
+    [data-theme="dark"] .sticky-card.teal { background: #132C2B; }
+    .sticky-eq { font-family: var(--f-mono); font-size: 16px; font-weight: 700; margin: 6px 0 4px; display: block; }
+    .margin-doodle {
+      font-family: var(--f-note); font-size: 20px; font-weight: 700;
+      color: var(--coral); display: inline-block; transform: rotate(-3deg);
+    }
+
+    /* ================= SLICE 3: BOSS QUIZ ARENA ================= */
+    .quiz-arena { max-width: 820px; margin: 0 auto; }
+    .arena-hud {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .combo-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 12px;
+      border: var(--bw) solid var(--ink); background: var(--card);
+      font-family: var(--f-mono); font-weight: 700; font-size: 13px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .combo-pill.hot { background: var(--amber); color: #241604; }
+    .shields { display: flex; align-items: center; gap: 6px; }
+    .shield-flask { transition: opacity 0.25s, transform 0.25s; }
+    .shield-flask.cracked { opacity: 0.28; transform: scale(0.88) rotate(-8deg); }
+    .quiz-card { padding: 26px; }
+    .q-prompt { font-family: var(--f-head); font-size: 22px; line-height: 1.35; margin: 14px 0 20px; }
+    .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ans-tile {
+      display: flex; align-items: center; gap: 12px; text-align: left;
+      padding: 14px 16px; border-radius: 15px;
+      border: var(--bw) solid var(--ink); background: var(--card-2);
+      box-shadow: var(--shadow-btn);
+      font-weight: 600; font-size: 15px;
+      transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s;
+    }
+    .ans-tile:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink); background: var(--card); }
+    .ans-tile:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+    .ans-tile.correct { background: var(--teal-bright); color: #06211C; }
+    .ans-tile.wrong { background: var(--coral); color: #FFFDF7; animation: shake 0.3s ease; }
+    @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .ans-key {
+      width: 28px; height: 28px; border-radius: 8px; flex: none;
+      border: 2px solid var(--ink); background: var(--card); color: var(--ink);
+      display: grid; place-items: center; font-family: var(--f-mono); font-size: 12px; font-weight: 700;
+    }
+    .clue-cards { margin-top: 18px; display: grid; gap: 8px; }
+    .clue-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 14px; border-radius: 12px;
+      background: var(--card-2); border: 2px solid var(--ink);
+      font-size: 13.5px; animation: popIn 0.25s ease both;
+    }
+    .clue-n {
+      width: 22px; height: 22px; border-radius: 6px; flex: none;
+      background: var(--ink); color: #FFFDF7; font-family: var(--f-mono); font-size: 11px; font-weight: 700;
+      display: grid; place-items: center;
+    }
+    [data-theme="dark"] .clue-n { background: var(--teal-bright); color: #051D19; }
+
+    /* ================= BOTTOM 3D KEYCAP DOCK ================= */
+    .dock {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50;
+      display: flex; gap: 10px; padding: 10px 12px;
+      background: var(--card); border: var(--bw) solid var(--ink); border-radius: 22px;
+      box-shadow: 5px 6px 0 var(--ink);
+    }
+    [data-theme="dark"] .dock { box-shadow: 5px 6px 0 #050912; }
+    .keycap {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 13px;
+      border: var(--bw) solid var(--ink); background: var(--card-2);
+      box-shadow: 0 4px 0 var(--ink);
+      font-family: var(--f-head); font-weight: 700; font-size: 13.5px;
+      transition: transform 0.1s, box-shadow 0.1s, background-color 0.15s;
+    }
+    [data-theme="dark"] .keycap { box-shadow: 0 4px 0 #050912; }
+    .keycap:hover { transform: translateY(-1px); }
+    .keycap:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+    .keycap.active { background: var(--amber); color: #241604; transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+    .kc-num {
+      font-family: var(--f-mono); font-size: 10.5px; font-weight: 700;
+      padding: 1px 5px; border-radius: 5px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
+    }
+
+    /* ================= FLOATING DESK CHRONOMETER & CASSETTE ================= */
+    .gadget {
+      position: fixed; right: 20px; bottom: 92px; z-index: 55;
+      width: 310px; padding: 16px;
+      background: var(--card); border: var(--bw) solid var(--ink); border-radius: 22px;
+      box-shadow: 6px 7px 0 var(--ink);
+      display: none; animation: popIn 0.2s ease;
+    }
+    [data-theme="dark"] .gadget { box-shadow: 6px 7px 0 #050912; }
+    .gadget.open { display: block; }
+    .gadget-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .clock-face {
+      background: var(--paper-2); border: var(--bw) solid var(--ink); border-radius: 14px;
+      padding: 12px; text-align: center; margin-bottom: 12px;
+    }
+    .clock-readout { font-family: var(--f-mono); font-size: 40px; font-weight: 700; line-height: 1; color: var(--ink); }
+    [data-theme="dark"] .clock-readout { color: var(--amber); }
+    .cassette-bay {
+      margin-top: 12px; padding: 10px; border-radius: 14px;
+      background: var(--paper-2); border: var(--bw) solid var(--ink);
+    }
+    .cassette-shell {
+      background: var(--card); border: 2px solid var(--ink); border-radius: 10px;
+      padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .reel { transform-box: fill-box; transform-origin: center; }
+    @keyframes spinReel { to { transform: rotate(360deg); } }
+    .cassette-shell.playing .reel { animation: spinReel 2.2s linear infinite; }
+    .tape-label { font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; text-align: center; flex: 1; }
+
+    /* ================= TOAST & XP POPUP ================= */
+    .toast-box {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 70;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast {
+      padding: 9px 16px; border-radius: 12px;
+      background: var(--card); border: var(--bw) solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink); font-weight: 600; font-size: 13.5px;
+      animation: popIn 0.2s ease;
+    }
+    .xp-pop {
+      position: fixed; z-index: 80; pointer-events: none;
+      font-family: var(--f-mono); font-weight: 700; font-size: 15px;
+      padding: 4px 10px; border-radius: 10px;
+      background: var(--amber); color: #241604; border: 2px solid var(--ink);
+      box-shadow: 2px 3px 0 var(--ink);
+      animation: floatUp 0.95s ease-out forwards;
+    }
+    @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.9); } 100% { opacity: 0; transform: translateY(-44px) scale(1.08); } }
+
+    /* ================= RESPONSIVE MOBILE ================= */
+    @media (max-width: 900px) {
+      .hud { grid-template-columns: 1fr auto; }
+      .search-box { grid-column: 1 / -1; order: 3; }
+      .notebook-spread { grid-template-columns: 1fr; }
+      .nb-spine { display: none; }
+      .nb-page.right { border-left: 0; border-top: var(--bw) solid var(--ink); padding-left: 24px; }
+      .quest-note { position: static; width: 100%; transform: none; margin: 12px 0 0; }
+      .quest-plaque { position: static; width: 100%; margin-top: 12px; }
+      .cam-controls { position: static; justify-content: flex-end; margin-top: 10px; }
+      .drafting-mat { display: block; padding: 12px; min-height: auto; }
+      .doodle-tip { display: none; }
+    }
+    @media (max-width: 760px) {
+      .hud { width: calc(100% - 20px); gap: 8px; }
+      .stage { width: calc(100% - 20px); }
+      .crest-pill { padding: 5px 8px 5px 6px; gap: 7px; }
+      .crest-badge { width: 32px; height: 32px; }
+      .rank-meta { min-width: 0; }
+      .xp-bar { width: 46px; }
+      .xp-num { display: none; }
+      .hud-actions { gap: 5px; }
+      .stopwatch-btn { padding: 8px 10px; font-size: 12.5px; }
+      .icon-sq { width: 36px; height: 36px; }
+      .answer-grid, .sticky-row { grid-template-columns: 1fr; }
+      .dock {
+        left: 10px; right: 10px; bottom: 10px; transform: none;
+        justify-content: space-between; gap: 6px; padding: 8px; border-radius: 18px;
+      }
+      .keycap { flex: 1; justify-content: center; padding: 9px 6px; font-size: 12px; }
+      .kc-num { display: none; }
+      .gadget { left: 10px; right: 10px; width: auto; bottom: 78px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Global Hand-Inked Patterns & Sketch Filter -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="hatch-light" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#0E2148" stroke-width="1.35" stroke-opacity="0.22" />
+      </pattern>
+      <pattern id="hatch-dark" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#6EDAC8" stroke-width="1.2" stroke-opacity="0.22" />
+      </pattern>
+      <filter id="ink-sketch" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.25" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- TOP FLOATING GAME HUD -->
+  <header class="hud">
+    <div class="crest-pill">
+      <div class="crest-badge" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5h8M14 5v7L7 24a2.5 2.5 0 0 0 2.2 3.8h13.6A2.5 2.5 0 0 0 25 24L18 12V5" />
+          <path d="M9.5 21h13" stroke="#0F9D8A" />
+          <circle cx="15" cy="24" r="1.5" fill="#F2A93B" stroke="none" />
+        </svg>
+      </div>
+      <div class="rank-meta">
+        <span class="rank-title" id="rankTitle">Lv.4 Titration Scout</span>
+        <div class="xp-track">
+          <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:68%"></div></div>
+          <span class="xp-num mono" id="xpText">340/500</span>
+        </div>
+      </div>
+      <span class="streak-pill" title="Study streak">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="#E4624B" stroke="currentColor" stroke-width="2">
+          <path d="M12 2c1 4 5 6 5 11a5 5 0 1 1-10 0c0-2 1-4 2-5 0 2 1.5 3 2.5 3 0-3-.5-6 .5-9Z" />
+        </svg>
+        <span id="streakNum">12</span>
+      </span>
+    </div>
+
+    <form class="search-box" id="hudSearch">
+      <span class="tape tl"></span>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search any topic — try Titration or Stoich..." aria-label="Search chemistry topics" />
+      <span class="kbd-hint">/</span>
+    </form>
+
+    <div class="hud-actions">
+      <button class="btn-3d stopwatch-btn" id="timerBtn" title="Desk Chronometer (T)">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 3h5"/></svg>
+        <span class="mono" id="hudClock">25:00</span>
+      </button>
+      <button class="btn-3d icon-sq" id="sfxBtn" aria-label="Toggle sound effects" title="Sound FX">
+        <svg id="sfxIcon" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+      </button>
+      <button class="btn-3d icon-sq" id="themeBtn" aria-label="Toggle Drafting Lamp" title="Daylight Desk / Midnight Blueprint">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- ============== SLICE 1: PLAYABLE 3D CAMPUS DIORAMA ============== -->
+    <section class="slice active" id="slice-campus" aria-label="Campus Map">
+      <div class="drafting-mat" id="draftingMat">
+        <span class="mat-corner tl"></span><span class="mat-corner tr"></span>
+        <span class="mat-corner bl"></span><span class="mat-corner br"></span>
+
+        <div class="doodle-tip" aria-hidden="true">
+          <span>Click a building to walk over!</span>
+          <svg width="46" height="30" viewBox="0 0 46 30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M4 5c14 0 24 6 32 18" /><path d="M29 22l8 2-2-8" />
+          </svg>
+        </div>
+
+        <div class="diorama-wrap" id="dioramaWrap">
+          <svg class="campus-svg" id="campusSvg" viewBox="-520 -205 1040 760" role="img" aria-label="Hand-inked 3D isometric campus"></svg>
+        </div>
+
+        <aside class="quest-note" id="questNote">
+          <span class="tape top-mid"></span>
+          <div class="quest-head">
+            <h3>Daily Quests</h3>
+            <span class="rubber-stamp amber">3 TODAY</span>
+          </div>
+          <ul class="quest-list" id="questList">
+            <li class="quest-item" data-q="study"><i class="q-box"></i><span>Mark a Notebook page studied</span><b class="q-xp">+50 XP</b></li>
+            <li class="quest-item" data-q="quiz"><i class="q-box"></i><span>Hit a 2x combo in Boss Quiz</span><b class="q-xp">+40 XP</b></li>
+            <li class="quest-item" data-q="lofi"><i class="q-box"></i><span>Spin the Lofi Cassette</span><b class="q-xp">+20 XP</b></li>
+          </ul>
+        </aside>
+
+        <div class="quest-plaque" id="questPlaque">
+          <span class="qp-tag" id="qpTag">CAMPUS PLAZA</span>
+          <h4 id="qpTitle">Welcome to Chemistry Campus</h4>
+          <p id="qpDesc">Hover any building to preview a room, or click to send your chemist walking over.</p>
+        </div>
+
+        <div class="cam-controls">
+          <button class="btn-3d sm" id="zoomOut" aria-label="Zoom out">-</button>
+          <button class="btn-3d sm" id="zoomReset">100%</button>
+          <button class="btn-3d sm" id="zoomIn" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== SLICE 2: THE CLASSROOM (OPEN LAB NOTEBOOK) ============== -->
+    <section class="slice" id="slice-notebook" aria-label="The Classroom Notebook">
+      <div class="notebook-spread">
+        <div class="nb-page left">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span class="rubber-stamp">CACHED · 0 AI CALLS</span>
+            <span class="mono" style="font-size:12px;color:var(--muted)">UNIT 7 · LESSON 02</span>
+          </div>
+          <h2 style="font-size:28px;margin-top:10px">Acids, Bases &amp; <span class="hl-teal">Titration</span></h2>
+          <p style="margin:6px 0 0;color:var(--muted);font-size:14.5px">Chalkboard walkthrough: watch the pH curve jump at equivalence.</p>
+
+          <div class="chalkboard">
+            <svg class="chalk-svg" viewBox="0 0 420 210" id="chalkSvg">
+              <!-- Axes -->
+              <g stroke="#DCECE4" stroke-width="2.4" stroke-linecap="round" fill="none">
+                <path d="M52 24v150h220" />
+                <text x="20" y="102" fill="#DCECE4" stroke="none" font-family="JetBrains Mono" font-size="12">pH</text>
+                <text x="132" y="196" fill="#DCECE4" stroke="none" font-family="JetBrains Mono" font-size="11">mL NaOH added</text>
+                <line x1="46" y1="100" x2="265" y2="100" stroke-dasharray="5 5" stroke-opacity="0.35" />
+                <text x="26" y="104" fill="#FDE6B1" stroke="none" font-family="JetBrains Mono" font-size="11">7</text>
+              </g>
+              <!-- Titration S-Curve -->
+              <path id="chalkCurve" class="chalk-curve" d="M56 162 C95 160, 128 156, 146 144 C160 132, 160 66, 174 52 C192 38, 224 36, 260 35" fill="none" stroke="#2CE6C4" stroke-width="4" stroke-linecap="round" />
+              <!-- Equivalence Marker -->
+              <g id="eqMark" opacity="0" style="transition:opacity 0.4s">
+                <circle cx="161" cy="99" r="14" fill="none" stroke="#F7B74A" stroke-width="2.6" stroke-dasharray="4 3" />
+                <circle cx="161" cy="99" r="4.5" fill="#F7B74A" />
+                <text x="180" y="96" fill="#F7B74A" font-family="Caveat" font-size="19" font-weight="700">Equivalence!</text>
+              </g>
+              <!-- Hand-sketched Burette & Flask on right -->
+              <g transform="translate(300,12)" stroke="#DCECE4" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M36 4h14v76l-5 12h-4l-5-12V4Z" fill="rgba(44,230,196,0.16)" />
+                <line x1="34" y1="74" x2="52" y2="74" stroke="#F7B74A" />
+                <circle id="chalkDrop" class="burette-drop" cx="43" cy="98" r="3.5" fill="#2CE6C4" stroke="none" />
+                <path d="M36 132h14v12l16 32a5 5 0 0 1-4.5 7H24.5a5 5 0 0 1-4.5-7l16-32v-12Z" />
+                <path d="M23 168h40" stroke="#F7B74A" />
+              </g>
+            </svg>
+            <div class="chalk-caption" id="chalkCap">Press Play to draw the titration curve step by step.</div>
+            <div class="chalk-controls">
+              <button class="btn-3d amber sm" id="chalkPlay">Play Walkthrough</button>
+              <div class="chalk-prog"><i id="chalkProgBar"></i></div>
+              <span class="mono" id="chalkStep" style="font-size:12px">1/4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nb-spine" aria-hidden="true">
+          <span class="spiral-ring"></span><span class="spiral-ring"></span><span class="spiral-ring"></span>
+          <span class="spiral-ring"></span><span class="spiral-ring"></span><span class="spiral-ring"></span>
+          <span class="spiral-ring"></span><span class="spiral-ring"></span>
+        </div>
+
+        <div class="nb-page right">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="margin-doodle">exam favourite!</span>
+            <span class="rubber-stamp" id="studiedStamp" style="opacity:0;transition:opacity 0.25s">STUDIED</span>
+          </div>
+          <h3 style="font-size:20px;margin:10px 0 8px">Field Notes</h3>
+          <p style="font-size:15px;line-height:1.65">
+            Acids donate protons (H<sup>+</sup>) and bases accept them. In a titration, you drip a solution of known molarity into an unknown until <span class="hl-amber">moles of acid = moles of base</span>.
+          </p>
+          <p style="font-size:15px;line-height:1.65">
+            Because pH is logarithmic, each 1-unit drop is a <strong>10&times; jump</strong> in acidity. Pick an indicator that shifts right across the steep vertical wall.
+          </p>
+
+          <div class="sticky-row">
+            <div class="sticky-card">
+              <span class="tape top-mid"></span>
+              <span class="mono" style="font-size:10.5px;opacity:0.7">pH SCALE</span>
+              <code class="sticky-eq">pH = -log[H3O+]</code>
+              <button class="btn-3d sm copy-eq" data-eq="pH = -log[H3O+]">Copy</button>
+            </div>
+            <div class="sticky-card teal">
+              <span class="tape top-mid"></span>
+              <span class="mono" style="font-size:10.5px;opacity:0.7">EQUIVALENCE (1:1)</span>
+              <code class="sticky-eq">MaVa = MbVb</code>
+              <button class="btn-3d sm copy-eq" data-eq="MaVa = MbVb">Copy</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn-3d primary" id="markStudied">Mark Page Studied (+50 XP)</button>
+            <button class="btn-3d" id="jumpQuiz">Challenge Quiz Arena</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== SLICE 3: BOSS QUIZ ARENA ============== -->
+    <section class="slice" id="slice-quiz" aria-label="Boss Quiz Arena">
+      <div class="quiz-arena">
+        <div class="arena-hud">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="combo-pill" id="comboPill">COMBO 1x</span>
+            <span class="mono" id="qCounter" style="font-weight:700;font-size:13px">QUEST 1 / 3</span>
+          </div>
+          <div class="shields" id="shields" aria-label="Flask shields">
+            <svg class="shield-flask" width="24" height="24" viewBox="0 0 24 24" fill="#14C2A3" stroke="currentColor" stroke-width="2.2"><path d="M9 3h6M10 3v5L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19L14 8V3"/></svg>
+            <svg class="shield-flask" width="24" height="24" viewBox="0 0 24 24" fill="#14C2A3" stroke="currentColor" stroke-width="2.2"><path d="M9 3h6M10 3v5L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19L14 8V3"/></svg>
+            <svg class="shield-flask" width="24" height="24" viewBox="0 0 24 24" fill="#14C2A3" stroke="currentColor" stroke-width="2.2"><path d="M9 3h6M10 3v5L5 19a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 19L14 8V3"/></svg>
+          </div>
+        </div>
+        <div class="paper-card quiz-card" id="quizBody">
+          <span class="tape tr"></span>
+          <div id="quizInner"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING DESK CHRONOMETER & CASSETTE DECK -->
+  <aside class="gadget" id="gadget" aria-label="Desk Chronometer">
+    <div class="gadget-head">
+      <strong style="font-family:var(--f-head);font-size:15px">Desk Chronometer</strong>
+      <div style="display:flex;gap:6px">
+        <button class="btn-3d sm" id="demoModeBtn" title="Switch between 25m and 5s demo">5s Demo</button>
+        <button class="btn-3d sm" id="closeGadget" aria-label="Close">X</button>
+      </div>
+    </div>
+    <div class="clock-face">
+      <div class="mono" style="font-size:11px;color:var(--muted);margin-bottom:4px" id="timerModeTag">FOCUS SESSION</div>
+      <div class="clock-readout" id="gadgetClock">25:00</div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="btn-3d primary sm" id="timerPlay">Start</button>
+      <button class="btn-3d sm" id="timerReset">Reset</button>
+    </div>
+    <div class="cassette-bay">
+      <div class="cassette-shell" id="cassetteShell">
+        <svg width="30" height="30" viewBox="0 0 32 32" class="reel" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3.5"/><path d="M16 5v6M16 21v6M5 16h6M21 16h6"/>
+        </svg>
+        <div class="tape-label" id="tapeLabel">TAPE: OFF</div>
+        <svg width="30" height="30" viewBox="0 0 32 32" class="reel" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3.5"/><path d="M16 5v6M16 21v6M5 16h6M21 16h6"/>
+        </svg>
+      </div>
+      <div style="display:flex;gap:6px;justify-content:center">
+        <button class="btn-3d sm tape-btn is-pressed" data-tape="off">Off</button>
+        <button class="btn-3d sm tape-btn" data-tape="lofi">Lofi</button>
+        <button class="btn-3d sm tape-btn" data-tape="rain">Rain</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BOTTOM 3D KEYCAP DOCK -->
+  <nav class="dock" aria-label="Campus hotbar">
+    <button class="keycap active" data-view="campus">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7Z"/><path d="M9 4v13M15 7v13"/></svg>
+      <span>Campus</span><span class="kc-num">1</span>
+    </button>
+    <button class="keycap" data-view="notebook">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Z"/><path d="M9 7h6M9 11h4"/></svg>
+      <span>Notebook</span><span class="kc-num">2</span>
+    </button>
+    <button class="keycap" data-view="quiz">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+      <span>Boss Quiz</span><span class="kc-num">3</span>
+    </button>
+    <button class="keycap" id="dockTimer">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/></svg>
+      <span>Timer</span><span class="kc-num">4</span>
+    </button>
+  </nav>
+
+  <div class="toast-box" id="toastBox" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+      /* ==================== STATE ==================== */
+      const state = {
+        xp: 340, maxXp: 500, level: 4, sfx: true, theme: 'light',
+        quests: { study: false, quiz: false, lofi: false },
+        view: 'campus', zoom: 1, studied: false
+      };
+
+      /* ==================== 0-KB WEB AUDIO SFX + AMBIENT ==================== */
+      let actx = null, tapeNodes = [], tapeTimers = [], tapeMode = 'off';
+      function getAudio() {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === 'suspended') actx.resume();
+        return actx;
+      }
+      function playSfx(kind, combo = 1) {
+        if (!state.sfx) return;
+        try {
+          const c = getAudio(), t = c.currentTime;
+          const tone = (freq, dur, type = 'triangle', vol = 0.12, delay = 0) => {
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = type; o.frequency.setValueAtTime(freq, t + delay);
+            g.gain.setValueAtTime(0.001, t + delay);
+            g.gain.linearRampToValueAtTime(vol, t + delay + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + delay + dur);
+            o.connect(g); g.connect(c.destination);
+            o.start(t + delay); o.stop(t + delay + dur + 0.02);
+          };
+          if (kind === 'click') tone(420, 0.055, 'triangle', 0.08);
+          else if (kind === 'flip') { tone(260, 0.06, 'sine', 0.06); tone(390, 0.07, 'sine', 0.05, 0.04); }
+          else if (kind === 'correct') {
+            const base = 440 * Math.pow(1.12, Math.min(combo - 1, 4));
+            tone(base, 0.16, 'triangle', 0.14);
+            tone(base * 1.25, 0.22, 'triangle', 0.14, 0.08);
+          } else if (kind === 'wrong') { tone(165, 0.18, 'sawtooth', 0.07); tone(135, 0.22, 'triangle', 0.08, 0.06); }
+          else if (kind === 'xp') { tone(660, 0.12, 'sine', 0.1); tone(990, 0.2, 'sine', 0.11, 0.06); }
+          else if (kind === 'stamp') { tone(140, 0.09, 'square', 0.08); tone(523, 0.18, 'triangle', 0.12, 0.05); }
+        } catch (e) {}
+      }
+
+      function setTape(mode) {
+        tapeTimers.forEach(clearInterval); tapeTimers = [];
+        tapeNodes.forEach((n) => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {} });
+        tapeNodes = [];
+        tapeMode = mode;
+        const shell = $('#cassetteShell');
+        shell.classList.toggle('playing', mode !== 'off');
+        $('#tapeLabel').textContent = mode === 'lofi' ? 'SIDE A · LOFI LABS' : mode === 'rain' ? 'RAIN ON GLASS' : 'TAPE: OFF';
+        $$('.tape-btn').forEach((b) => b.classList.toggle('is-pressed', b.dataset.tape === mode));
+        if (mode === 'off') return;
+        completeQuest('lofi');
+        try {
+          const c = getAudio();
+          const master = c.createGain(); master.gain.value = 0.22; master.connect(c.destination);
+          tapeNodes.push(master);
+          if (mode === 'rain') {
+            const len = c.sampleRate * 2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+            let last = 0; for (let i = 0; i < len; i++) { last = (last + 0.03 * (Math.random() * 2 - 1)) / 1.03; d[i] = last * 3.2; }
+            const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+            const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 950; bp.Q.value = 0.6;
+            src.connect(bp); bp.connect(master); src.start(); tapeNodes.push(src, bp);
+          } else {
+            const chords = [[261.63, 329.63, 392, 493.88], [220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63]];
+            const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 820; lp.connect(master); tapeNodes.push(lp);
+            let idx = 0;
+            const step = () => {
+              const t = c.currentTime, ch = chords[idx++ % chords.length];
+              ch.forEach((f) => {
+                const o = c.createOscillator(), g = c.createGain();
+                o.type = 'triangle'; o.frequency.value = f;
+                g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.14, t + 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.1);
+                o.connect(g); g.connect(lp); o.start(t); o.stop(t + 3.2);
+              });
+            };
+            step(); tapeTimers.push(setInterval(step, 3200));
+          }
+        } catch (e) {}
+      }
+
+      /* ==================== HUD & PROGRESSION ==================== */
+      function toast(msg) {
+        const box = $('#toastBox'), el = document.createElement('div');
+        el.className = 'toast'; el.textContent = msg; box.appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      }
+      function spawnXp(amount, anchor) {
+        const pop = document.createElement('div');
+        pop.className = 'xp-pop'; pop.textContent = '+' + amount + ' XP';
+        const r = anchor ? anchor.getBoundingClientRect() : { left: innerWidth / 2, top: 120, width: 0 };
+        pop.style.left = Math.min(innerWidth - 90, Math.max(12, r.left + r.width / 2 - 28)) + 'px';
+        pop.style.top = Math.max(60, r.top - 10) + 'px';
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 950);
+      }
+      function addXp(amount, anchor) {
+        state.xp += amount;
+        if (state.xp >= state.maxXp) { state.xp -= state.maxXp; state.level++; toast('Rank Up! Level ' + state.level + ' Reaction Alchemist'); }
+        $('#xpFill').style.width = Math.round((state.xp / state.maxXp) * 100) + '%';
+        $('#xpText').textContent = state.xp + '/' + state.maxXp;
+        $('#rankTitle').textContent = 'Lv.' + state.level + (state.level > 4 ? ' Reaction Alchemist' : ' Titration Scout');
+        spawnXp(amount, anchor);
+        playSfx('xp');
+      }
+      function completeQuest(key) {
+        if (state.quests[key]) return;
+        state.quests[key] = true;
+        const row = $('.quest-item[data-q="' + key + '"]');
+        if (row) {
+          row.classList.add('done');
+          row.querySelector('.q-box').innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="#071E1A" stroke-width="2.6" stroke-linecap="round"><path d="M3 8.5 6.5 12 13 4"/></svg>';
+        }
+      }
+
+      /* ==================== VIEW SWITCHING ==================== */
+      function switchView(name) {
+        state.view = name;
+        $$('.slice').forEach((s) => s.classList.toggle('active', s.id === 'slice-' + name));
+        $$('.keycap[data-view]').forEach((k) => k.classList.toggle('active', k.dataset.view === name));
+        playSfx('flip');
+      }
+      $$('.keycap[data-view]').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+      /* ==================== SLICE 1: 3D HAND-INKED CAMPUS ==================== */
+      const U = 6, C = 0.8660254 * U, S = 0.5 * U;
+      const P = (x, y, z = 0) => [(x - y) * C, (x + y) * S - z * U];
+      const pt = (p) => p[0].toFixed(1) + ',' + p[1].toFixed(1);
+      const poly = (pts, cls, style = '') => '<polygon class="' + cls + '" points="' + pts.map(pt).join(' ') + '"' + (style ? ' style="' + style + '"' : '') + '/>';
+
+      function box(x, y, w, d, h, z0 = 0, o = {}) {
+        const z1 = z0 + h;
+        let out = '';
+        out += poly([P(x, y + d, z0), P(x + w, y + d, z0), P(x + w, y + d, z1), P(x, y + d, z1)], (o.l || 'w-l') + ' iso-stroke', o.ls);
+        out += poly([P(x + w, y, z0), P(x + w, y + d, z0), P(x + w, y + d, z1), P(x + w, y, z1)], (o.r || 'w-r') + ' iso-stroke', o.rs);
+        out += poly([P(x + w, y, z0), P(x + w, y + d, z0), P(x + w, y + d, z1), P(x + w, y, z1)], 'hatch-overlay');
+        if (!o.noTop) out += poly([P(x, y, z1), P(x + w, y, z1), P(x + w, y + d, z1), P(x, y + d, z1)], (o.t || 'w-t') + ' iso-stroke', o.ts);
+        return out;
+      }
+
+      function buildCampus() {
+        const ROOMS = {
+          classroom: { tag: 'THE CLASSROOM', title: 'Open Field Notebook', desc: 'Notes, taped formula cards & chalkboard titration walkthrough.', door: P(28, 36, 0), action: () => switchView('notebook') },
+          lab: { tag: 'LABORATORIUM', title: 'Virtual PhET Bench', desc: 'Bubbling reactions & lab clipboard worksheets (loads on demand).', door: P(64, 34, 0), action: () => toast('In full app: enters Laboratorium PhET Workbench') },
+          quiz: { tag: 'QUIZ ARENA', title: 'Adaptive Boss Run', desc: '3-question card battle with combo multipliers and clue cards.', door: P(20, 60, 0), action: () => switchView('quiz') },
+          groups: { tag: 'THE AUDITORIUM', title: 'Study Guild Table', desc: '28 students studying together with a shared desk clock.', door: P(68, 56, 0), action: () => toast('In full app: joins Auditorium Study Table (28 live)') },
+          cafe: { tag: 'BOARDGAME CAFE', title: '5-Minute Break Lounge', desc: 'Element Match memory tiles between Pomodoro sprints.', door: P(40, 68, 0), action: () => toast('In full app: enters Boardgame Cafe') }
+        };
+
+        let svg = '';
+        // Ground Slab
+        svg += box(-2, -2, 104, 104, 5, -5, { t: 'g-top', l: 'g-l', r: 'g-r' });
+        // Cobblestone Paths
+        svg += poly([P(46, 0), P(54, 0), P(54, 100), P(46, 100)], 'path-fill iso-thin');
+        svg += poly([P(0, 46), P(100, 46), P(100, 54), P(0, 54)], 'path-fill iso-thin');
+        svg += poly([P(26, 33), P(30, 33), P(30, 46), P(26, 46)], 'path-fill iso-thin');
+        svg += poly([P(54, 28), P(66, 28), P(66, 32), P(54, 32)], 'path-fill iso-thin');
+        svg += poly([P(18, 54), P(22, 54), P(22, 60), P(18, 60)], 'path-fill iso-thin');
+        svg += poly([P(34, 66), P(46, 66), P(46, 70), P(34, 70)], 'path-fill iso-thin');
+
+        // Path highlights on hover
+        const paths = {
+          classroom: [P(50, 50), P(28, 50), P(28, 35)],
+          lab: [P(50, 50), P(50, 30), P(65, 30)],
+          quiz: [P(50, 50), P(20, 50), P(20, 60)],
+          groups: [P(50, 50), P(68, 50), P(68, 56)],
+          cafe: [P(50, 50), P(50, 68), P(40, 68)]
+        };
+        Object.keys(paths).forEach((k) => {
+          svg += '<polyline class="path-glow" data-pg="' + k + '" points="' + paths[k].map(pt).join(' ') + '"/>';
+        });
+
+        // Central Alchemist Fountain
+        const pc = P(50, 50);
+        svg += '<ellipse cx="' + pc[0] + '" cy="' + pc[1] + '" rx="68" ry="38" class="plaza-fill iso-stroke"/>';
+        svg += '<ellipse cx="' + pc[0] + '" cy="' + (pc[1] - 4) + '" rx="32" ry="18" class="w-r iso-stroke"/>';
+        svg += '<ellipse cx="' + pc[0] + '" cy="' + (pc[1] - 8) + '" rx="26" ry="14" fill="#14C2A3" class="iso-stroke"/>';
+        svg += '<ellipse cx="' + pc[0] + '" cy="' + (pc[1] - 8) + '" rx="12" ry="6" fill="none" stroke="#FFFDF7" stroke-width="2" class="fountain-ripple"/>';
+
+        // 1. Classroom
+        let cls = box(14, 12, 26, 19, 15, 0);
+        cls += poly([P(13.5, 31, 15), P(40.5, 31, 15), P(40.5, 21.5, 23), P(13.5, 21.5, 23)], 'iso-stroke', 'fill:#1F3D78');
+        cls += poly([P(40, 12, 15), P(40, 31, 15), P(40, 21.5, 23)], 'w-r iso-stroke');
+        for (let i = 0; i < 4; i++) cls += box(17 + i * 5.6, 31, 1.8, 3, 11, 0);
+        const eqp = P(26, 22, 25);
+        cls += '<text x="' + (eqp[0] - 24) + '" y="' + eqp[1] + '" class="chalk-eq">PV = nRT</text>';
+        cls += '<text x="' + (eqp[0] + 10) + '" y="' + (eqp[1] - 10) + '" class="chalk-eq" style="animation-delay:-1.4s">H2O</text>';
+
+        // 2. Laboratorium
+        let lab = box(60, 10, 23, 19, 18, 0);
+        lab += box(60, 29, 23, 0.1, 2.5, 8, { ls: 'fill:#14C2A3', noTop: true });
+        const dp = P(70, 19, 18);
+        lab += '<path d="M' + (dp[0] - 32) + ',' + dp[1] + ' A32,30 0 0 1 ' + (dp[0] + 32) + ',' + dp[1] + ' A32,16 0 0 1 ' + (dp[0] - 32) + ',' + dp[1] + 'Z" fill="#5EEAD4" fill-opacity="0.72" class="iso-stroke"/>';
+        lab += '<circle cx="' + (dp[0] - 8) + '" cy="' + (dp[1] - 8) + '" r="3.5" fill="#F2A93B" class="potion-bubble"/>';
+        lab += '<circle cx="' + (dp[0] + 7) + '" cy="' + (dp[1] - 6) + '" r="2.8" fill="#FFFDF7" class="potion-bubble" style="animation-delay:-0.9s"/>';
+        lab += box(78, 12, 3, 3, 7, 18, { ts: 'fill:#F2A93B' });
+        const ch = P(79.5, 13.5, 25);
+        lab += '<circle cx="' + ch[0] + '" cy="' + (ch[1] - 4) + '" r="4.5" fill="#DCECE4" class="iso-thin chimney-puff"/>';
+
+        // 3. Quiz Arena
+        let qz = box(10, 58, 20, 20, 13, 0);
+        qz += box(13, 61, 8, 8, 13, 13);
+        const apx = P(17, 65, 33);
+        qz += poly([P(12.5, 69.5, 26), P(21.5, 69.5, 26), apx], 'iso-stroke', 'fill:#F2A93B');
+        qz += poly([P(21.5, 60.5, 26), P(21.5, 69.5, 26), apx], 'iso-stroke', 'fill:#C87E15');
+        qz += '<circle cx="' + apx[0] + '" cy="' + (apx[1] - 11) + '" r="7" fill="#E4624B" class="iso-stroke"/>';
+        qz += '<circle cx="' + apx[0] + '" cy="' + (apx[1] - 11) + '" r="3" fill="#FFFDF7"/>';
+
+        // 4. The Auditorium
+        let aud = box(58, 56, 26, 23, 12, 0);
+        const gp = P(70, 79, 6);
+        aud += '<polygon points="' + pt(P(62, 79, 2)) + ' ' + pt(P(80, 79, 2)) + ' ' + pt(P(80, 79, 10)) + ' ' + pt(P(62, 79, 10)) + '" class="win-lit iso-stroke"/>';
+        aud += box(61, 59, 20, 17, 4, 12, { t: '', ts: 'fill:#5562C8' });
+
+        // 5. Boardgame Cafe
+        let caf = box(33, 66, 12, 11, 8, 0, { ts: 'fill:#E4624B' });
+        const cp = P(39, 71, 10);
+        caf += '<path d="M' + (cp[0] - 10) + ',' + cp[1] + ' h20 v7 a10,8 0 0 1-20,0Z" fill="#FFFDF7" class="iso-stroke"/>';
+        caf += '<path d="M' + (cp[0] + 10) + ',' + (cp[1] + 2) + ' a4,4 0 0 1 0,6" fill="none" class="iso-stroke"/>';
+
+        const blds = [
+          { k: 'classroom', depth: 27 + 21, svg: cls, label: 'The Classroom', pos: P(27, 20, 30) },
+          { k: 'lab', depth: 71 + 19, svg: lab, label: 'Laboratorium', pos: P(71, 18, 32) },
+          { k: 'quiz', depth: 20 + 68, svg: qz, label: 'Quiz Arena', pos: P(18, 65, 37) },
+          { k: 'cafe', depth: 39 + 71, svg: caf, label: 'Boardgame Cafe', pos: P(38, 70, 17) },
+          { k: 'groups', depth: 71 + 67, svg: aud, label: 'Auditorium (28)', pos: P(71, 66, 25) }
+        ];
+        const items = [];
+        blds.forEach((b) => {
+          items.push({
+            depth: b.depth,
+            svg: '<g class="bld" data-room="' + b.k + '" tabindex="0" role="button" aria-label="Enter ' + b.label + '"><g class="bld-pop">' + b.svg + '</g></g>'
+          });
+        });
+
+        // Trees & Lampposts (depth-sorted alongside buildings so nothing clips in front)
+        [[6, 8], [8, 38], [43, 6], [92, 8], [92, 42], [92, 92], [8, 92], [44, 92]].forEach(([tx, ty]) => {
+          const b = P(tx, ty, 0), t = P(tx, ty, 5);
+          items.push({
+            depth: tx + ty,
+            svg: '<line x1="' + b[0] + '" y1="' + b[1] + '" x2="' + t[0] + '" y2="' + t[1] + '" stroke="#7E5130" stroke-width="4" stroke-linecap="round"/><circle cx="' + t[0] + '" cy="' + (t[1] - 8) + '" r="12" fill="#3FB59B" class="iso-stroke"/>'
+          });
+        });
+        [[45, 22], [55, 78], [22, 45], [78, 55]].forEach(([lx, ly]) => {
+          const b = P(lx, ly, 0), t = P(lx, ly, 6);
+          items.push({
+            depth: lx + ly,
+            svg: '<line x1="' + b[0] + '" y1="' + b[1] + '" x2="' + t[0] + '" y2="' + t[1] + '" class="iso-stroke"/><polygon class="lamp-cone" points="' + t[0] + ',' + t[1] + ' ' + (b[0] - 22) + ',' + (b[1] + 6) + ' ' + (b[0] + 22) + ',' + (b[1] + 6) + '" fill="#F7B74A"/><circle cx="' + t[0] + '" cy="' + t[1] + '" r="4" fill="#F7B74A" class="iso-thin"/>'
+          });
+        });
+        items.sort((a, b) => a.depth - b.depth).forEach((it) => { svg += it.svg; });
+
+        // Walkable Chemist Mascot
+        const start = P(46, 52, 0);
+        svg += '<g id="mascot" class="mascot-walker" transform="translate(' + start[0].toFixed(1) + ',' + start[1].toFixed(1) + ')">' +
+          '<ellipse cx="0" cy="2" rx="9" ry="4.5" fill="rgba(14,33,72,0.22)"/>' +
+          '<g class="mascot-sprite">' +
+          '<rect x="-7" y="-17" width="14" height="16" rx="6" fill="#FFFDF7" class="iso-stroke"/>' +
+          '<path d="M-6,-15 h12 v4 h-12z" fill="#14C2A3" class="iso-thin"/>' +
+          '<circle cx="0" cy="-24" r="7.5" fill="#F3C9A2" class="iso-stroke"/>' +
+          '<rect x="-6.5" y="-27" width="5.5" height="4.5" rx="2" fill="#B9F3E4" class="iso-thin"/>' +
+          '<rect x="1" y="-27" width="5.5" height="4.5" rx="2" fill="#B9F3E4" class="iso-thin"/>' +
+          '</g></g>';
+
+        // Floating Building Plaques (always rendered on top of geometry)
+        blds.forEach((b) => {
+          const w = b.label.length * 7.6 + 24;
+          svg += '<g class="bld" data-room="' + b.k + '" transform="translate(' + b.pos[0].toFixed(1) + ',' + b.pos[1].toFixed(1) + ')">' +
+            '<g class="bld-pop"><rect x="' + (-w / 2) + '" y="-26" width="' + w + '" height="24" rx="10" class="plaque-bg"/>' +
+            '<text x="0" y="-10" text-anchor="middle" class="plaque-txt">' + b.label + '</text></g></g>';
+        });
+
+        const svgEl = $('#campusSvg');
+        svgEl.innerHTML = svg;
+
+        const setHover = (k) => {
+          $$('.bld', svgEl).forEach((n) => n.classList.toggle('hot', n.dataset.room === k));
+          $$('.path-glow', svgEl).forEach((n) => n.classList.toggle('hot', n.dataset.pg === k));
+          const info = k ? ROOMS[k] : { tag: 'CAMPUS PLAZA', title: 'Welcome to Chemistry Campus', desc: 'Hover any building to preview a room, or click to send your chemist walking over.' };
+          $('#qpTag').textContent = info.tag; $('#qpTitle').textContent = info.title; $('#qpDesc').textContent = info.desc;
+        };
+
+        let walking = false;
+        $$('.bld', svgEl).forEach((n) => {
+          const k = n.dataset.room;
+          n.addEventListener('mouseenter', () => setHover(k));
+          n.addEventListener('mouseleave', () => setHover(null));
+          const go = () => {
+            if (walking) return;
+            walking = true; playSfx('click');
+            const dest = ROOMS[k].door;
+            $('#mascot').setAttribute('transform', 'translate(' + dest[0].toFixed(1) + ',' + dest[1].toFixed(1) + ')');
+            const instant = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            setTimeout(() => { walking = false; ROOMS[k].action(); }, instant ? 40 : 420);
+          };
+          n.addEventListener('click', go);
+          n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+        });
+      }
+      buildCampus();
+
+      // Subtle 3D tilt + zoom on drafting mat
+      const mat = $('#draftingMat'), wrap = $('#dioramaWrap');
+      const applyWrap = (rx = 0, ry = 0) => { wrap.style.transform = 'scale(' + state.zoom + ') rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)'; };
+      mat.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const r = mat.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - 0.5;
+        const dy = (e.clientY - r.top) / r.height - 0.5;
+        applyWrap((-dy * 5).toFixed(2), (dx * 5).toFixed(2));
+      });
+      mat.addEventListener('pointerleave', () => applyWrap(0, 0));
+      $('#zoomIn').addEventListener('click', () => { state.zoom = Math.min(1.25, +(state.zoom + 0.1).toFixed(2)); $('#zoomReset').textContent = Math.round(state.zoom * 100) + '%'; applyWrap(); playSfx('click'); });
+      $('#zoomOut').addEventListener('click', () => { state.zoom = Math.max(0.8, +(state.zoom - 0.1).toFixed(2)); $('#zoomReset').textContent = Math.round(state.zoom * 100) + '%'; applyWrap(); playSfx('click'); });
+      $('#zoomReset').addEventListener('click', () => { state.zoom = 1; $('#zoomReset').textContent = '100%'; applyWrap(); playSfx('click'); });
+
+      /* ==================== SLICE 2: CHALKBOARD & NOTEBOOK ==================== */
+      const chalkScenes = [
+        { cap: '1. Start acidic: [H3O+] is high, so pH starts low near 1.5.', draw: false, eq: false },
+        { cap: '2. Dripping NaOH neutralizes H3O+ slowly at first.', draw: true, eq: false },
+        { cap: '3. At Equivalence, moles of acid = moles of base: pH shoots straight up!', draw: true, eq: true },
+        { cap: '4. Excess OH- levels off the curve near pH 12.5.', draw: true, eq: true }
+      ];
+      let cIdx = 0, cTimer = null;
+      function showChalk(i) {
+        cIdx = i;
+        const sc = chalkScenes[i];
+        $('#chalkCap').textContent = sc.cap;
+        $('#chalkCurve').classList.toggle('drawn', sc.draw);
+        $('#eqMark').setAttribute('opacity', sc.eq ? '1' : '0');
+        $('#chalkProgBar').style.width = ((i + 1) / chalkScenes.length) * 100 + '%';
+        $('#chalkStep').textContent = (i + 1) + '/' + chalkScenes.length;
+      }
+      $('#chalkPlay').addEventListener('click', () => {
+        playSfx('click');
+        if (cTimer) { clearInterval(cTimer); cTimer = null; $('#chalkPlay').textContent = 'Play Walkthrough'; return; }
+        $('#chalkPlay').textContent = 'Pause';
+        cIdx = 0; showChalk(0);
+        cTimer = setInterval(() => {
+          if (cIdx >= chalkScenes.length - 1) { clearInterval(cTimer); cTimer = null; $('#chalkPlay').textContent = 'Replay'; return; }
+          showChalk(cIdx + 1);
+        }, 1450);
+      });
+      $$('.copy-eq').forEach((b) => b.addEventListener('click', () => {
+        navigator.clipboard && navigator.clipboard.writeText(b.dataset.eq);
+        playSfx('click'); toast('Formula copied: ' + b.dataset.eq);
+      }));
+      $('#markStudied').addEventListener('click', (e) => {
+        if (state.studied) { toast('Page already stamped!'); return; }
+        state.studied = true;
+        $('#studiedStamp').style.opacity = '1';
+        e.currentTarget.textContent = 'Page Studied';
+        playSfx('stamp');
+        completeQuest('study');
+        addXp(50, e.currentTarget);
+      });
+      $('#jumpQuiz').addEventListener('click', () => switchView('quiz'));
+
+      /* ==================== SLICE 3: BOSS QUIZ ARENA ==================== */
+      const QUESTIONS = [
+        { topic: 'Acids & Bases', q: 'What is the pH of a 0.010 M HCl (strong acid) solution?', opts: ['1.00', '2.00', '12.00', '0.010'], a: 1,
+          steps: ['HCl ionizes 100%, so [H3O+] = 0.010 M = 10^-2 M.', 'Use pH = -log(10^-2).', 'The negative exponent gives pH = 2.00.'] },
+        { topic: 'Titration', q: '25.0 mL of 0.100 M NaOH neutralizes 0.125 M HCl. Volume of HCl used?', opts: ['15.6 mL', '20.0 mL', '25.0 mL', '31.3 mL'], a: 1,
+          steps: ['Use MaVa = MbVb for 1:1 reaction.', 'V(HCl) = (0.100 x 25.0 mL) / 0.125.', 'V(HCl) = 2.50 / 0.125 = 20.0 mL.'] },
+        { topic: 'Stoichiometry', q: 'In 2H2 + O2 -> 2H2O, you mix 4.0 mol H2 with 1.5 mol O2. Limiting reagent?', opts: ['H2', 'O2', 'H2O', 'Neither'], a: 1,
+          steps: ['Ratio is 2 mol H2 per 1 mol O2.', '4.0 mol H2 needs 2.0 mol O2 to react fully.', 'Only 1.5 mol O2 is present, so O2 runs out first.'] }
+      ];
+      let qIdx = 0, combo = 1, shields = 3, score = 0, runXp = 0;
+      function renderQuestion() {
+        const q = QUESTIONS[qIdx];
+        $('#qCounter').textContent = 'QUEST ' + (qIdx + 1) + ' / ' + QUESTIONS.length;
+        $('#comboPill').textContent = 'COMBO ' + combo + 'x';
+        $('#comboPill').classList.toggle('hot', combo >= 2);
+        $('#quizInner').innerHTML =
+          '<span class="rubber-stamp">' + q.topic + '</span>' +
+          '<h2 class="q-prompt">' + q.q + '</h2>' +
+          '<div class="answer-grid">' +
+          q.opts.map((o, i) => '<button class="ans-tile" data-i="' + i + '"><span class="ans-key">' + 'ABCD'[i] + '</span><span>' + o + '</span></button>').join('') +
+          '</div><div id="clueSlot"></div>';
+
+        $$('.ans-tile', $('#quizInner')).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pick = +btn.dataset.i, ok = pick === q.a;
+            $$('.ans-tile', $('#quizInner')).forEach((b, k) => {
+              b.disabled = true;
+              if (k === q.a) b.classList.add('correct');
+              else if (k === pick) b.classList.add('wrong');
+            });
+            if (ok) {
+              score++;
+              const gain = 25 * combo; runXp += gain;
+              playSfx('correct', combo);
+              addXp(gain, btn);
+              if (combo >= 2) completeQuest('quiz');
+              combo = Math.min(3, combo + 1);
+            } else {
+              combo = 1;
+              if (shields > 0) {
+                shields--;
+                const sf = $$('#shields .shield-flask')[shields];
+                if (sf) sf.classList.add('cracked');
+              }
+              playSfx('wrong');
+            }
+            $('#comboPill').textContent = 'COMBO ' + combo + 'x';
+            $('#comboPill').classList.toggle('hot', combo >= 2);
+            $('#clueSlot').innerHTML =
+              '<div class="clue-cards">' +
+              q.steps.map((s, idx) => '<div class="clue-card"><span class="clue-n">' + (idx + 1) + '</span><span>' + s + '</span></div>').join('') +
+              '</div><div style="margin-top:16px;display:flex;justify-content:flex-end">' +
+              '<button class="btn-3d primary" id="nextQ">' + (qIdx < QUESTIONS.length - 1 ? 'Next Question' : 'Claim Loot') + '</button></div>';
+            $('#nextQ').addEventListener('click', () => {
+              playSfx('click');
+              if (qIdx < QUESTIONS.length - 1) { qIdx++; renderQuestion(); } else renderResults();
+            });
+          });
+        });
+      }
+      function renderResults() {
+        $('#quizInner').innerHTML =
+          '<span class="rubber-stamp amber">BOSS CLEARED</span>' +
+          '<h2 style="font-size:28px;margin:12px 0 6px">' + score + ' / ' + QUESTIONS.length + ' Correct!</h2>' +
+          '<p style="color:var(--muted);margin:0 0 18px">Earned <strong class="mono">+' + runXp + ' XP</strong> across Acids, Titration &amp; Stoichiometry.</p>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+          '<button class="btn-3d amber" id="playAgain">Play Again</button>' +
+          '<button class="btn-3d" id="backCampus">Back to Campus</button></div>';
+        $('#playAgain').addEventListener('click', () => {
+          qIdx = 0; combo = 1; shields = 3; score = 0; runXp = 0;
+          $$('#shields .shield-flask').forEach((f) => f.classList.remove('cracked'));
+          playSfx('click'); renderQuestion();
+        });
+        $('#backCampus').addEventListener('click', () => switchView('campus'));
+      }
+      renderQuestion();
+
+      /* ==================== DESK CHRONOMETER & CONTROLS ==================== */
+      let demoSec = false, tLeft = 25 * 60, tRun = false, tIv = null;
+      const fmtT = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      function paintClock() {
+        $('#hudClock').textContent = fmtT(tLeft);
+        $('#gadgetClock').textContent = fmtT(tLeft);
+        $('#timerBtn').classList.toggle('running', tRun);
+      }
+      function toggleTimer() {
+        playSfx('click');
+        if (tRun) { clearInterval(tIv); tRun = false; $('#timerPlay').textContent = 'Start'; paintClock(); return; }
+        tRun = true; $('#timerPlay').textContent = 'Pause';
+        tIv = setInterval(() => {
+          tLeft = Math.max(0, tLeft - 1); paintClock();
+          if (tLeft === 0) {
+            clearInterval(tIv); tRun = false; $('#timerPlay').textContent = 'Start';
+            playSfx('stamp'); addXp(40, $('#timerBtn'));
+            toast('Sprint done (+40 XP)! Take 5 at the Boardgame Cafe.');
+            tLeft = demoSec ? 5 : 25 * 60; paintClock();
+          }
+        }, 1000);
+        paintClock();
+      }
+      const toggleGadget = () => { playSfx('click'); $('#gadget').classList.toggle('open'); };
+      $('#timerBtn').addEventListener('click', toggleGadget);
+      $('#dockTimer').addEventListener('click', toggleGadget);
+      $('#closeGadget').addEventListener('click', toggleGadget);
+      $('#timerPlay').addEventListener('click', toggleTimer);
+      $('#timerReset').addEventListener('click', () => { clearInterval(tIv); tRun = false; $('#timerPlay').textContent = 'Start'; tLeft = demoSec ? 5 : 25 * 60; paintClock(); playSfx('click'); });
+      $('#demoModeBtn').addEventListener('click', (e) => {
+        demoSec = !demoSec; clearInterval(tIv); tRun = false; $('#timerPlay').textContent = 'Start';
+        tLeft = demoSec ? 5 : 25 * 60; e.currentTarget.classList.toggle('is-pressed', demoSec);
+        $('#timerModeTag').textContent = demoSec ? '5-SEC DEMO MODE' : 'FOCUS SESSION';
+        paintClock(); playSfx('click');
+      });
+      $$('.tape-btn').forEach((b) => b.addEventListener('click', () => { playSfx('click'); setTape(b.dataset.tape); }));
+
+      /* ==================== THEME, SFX, SEARCH, KEYS ==================== */
+      $('#themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        playSfx('click');
+        toast(state.theme === 'dark' ? 'Midnight Blueprint Lab' : 'Daylight Drafting Desk');
+      });
+      $('#sfxBtn').addEventListener('click', () => {
+        state.sfx = !state.sfx;
+        $('#sfxIcon').innerHTML = state.sfx
+          ? '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>'
+          : '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m21 9-5 6m0-6 5 6"/>';
+        if (state.sfx) playSfx('click');
+      });
+      $('#hudSearch').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = $('#searchInput').value.trim() || 'Acid-Base Titration';
+        playSfx('flip');
+        toast('In full overhaul: opens Research Dossier for "' + q + '"');
+      });
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'input') { if (e.key === 'Escape') e.target.blur(); return; }
+        if (e.key === '/') { e.preventDefault(); $('#searchInput').focus(); }
+        else if (e.key === '1') switchView('campus');
+        else if (e.key === '2') switchView('notebook');
+        else if (e.key === '3') switchView('quiz');
+        else if (e.key === '4' || e.key.toLowerCase() === 't') toggleGadget();
+      });
+    })();
+  </script>
+</body>
+</html>

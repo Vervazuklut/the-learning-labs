@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06 / Indie Risograph Zine — The Learning Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stock: #F4EFE4;
+      --paper: #FCF9F2;
+      --navy: #172347;
+      --cobalt: #1B4DFF;
+      --coral: #FF5A36;
+      --violet: #6228B5;
+      --font-display: 'Syne', system-ui, sans-serif;
+      --font-body: 'Work Sans', system-ui, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--stock);
+      color: var(--navy);
+      font-family: var(--font-body);
+      line-height: 1.5;
+    }
+
+    body {
+      padding-bottom: 88px;
+      background-image:
+        radial-gradient(rgba(23, 35, 71, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* ---- Halftone Bands & Overprint Utilities ---- */
+    .halftone-band {
+      height: 14px;
+      width: 100%;
+      background-image:
+        radial-gradient(rgba(27, 77, 255, 0.45) 1.8px, transparent 1.8px),
+        radial-gradient(rgba(255, 90, 54, 0.42) 1.6px, transparent 1.6px);
+      background-size: 9px 9px;
+      background-position: 0 0, 4px 4px;
+      border-top: 2px solid var(--navy);
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .halftone-panel {
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(27, 77, 255, 0.14) 1.2px, transparent 1.2px);
+      background-size: 10px 10px;
+    }
+
+    .riso-card {
+      background: var(--paper);
+      border: 2.5px solid var(--navy);
+      box-shadow: 5px 5px 0 var(--cobalt);
+    }
+
+    .riso-card-coral {
+      background: var(--paper);
+      border: 2.5px solid var(--navy);
+      box-shadow: 5px 5px 0 var(--coral);
+    }
+
+    .riso-card-duo {
+      background: var(--paper);
+      border: 2.5px solid var(--navy);
+      box-shadow: 4px 4px 0 var(--coral), 8px 8px 0 var(--cobalt);
+    }
+
+    .zine-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+    }
+
+    /* ---- Zine Cover Masthead ---- */
+    .zine-header {
+      position: relative;
+      background: var(--paper);
+      border: 3px solid var(--navy);
+      box-shadow: 6px 6px 0 var(--cobalt), 11px 11px 0 var(--coral);
+      padding: 20px 24px 18px;
+      margin-bottom: 26px;
+    }
+
+    .reg-mark {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 16px;
+      text-align: center;
+      color: var(--coral);
+      pointer-events: none;
+    }
+    .reg-tl { top: 4px; left: 6px; }
+    .reg-tr { top: 4px; right: 6px; }
+    .reg-bl { bottom: 4px; left: 6px; }
+    .reg-br { bottom: 4px; right: 6px; }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .ink-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border: 2px solid var(--navy);
+      background: var(--stock);
+    }
+
+    .ink-stamp.is-rotated-l {
+      transform: rotate(-1.8deg);
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    .ink-stamp.is-rotated-r {
+      transform: rotate(1.6deg);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .overprint-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .zine-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.5vw, 52px);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      margin: 0;
+      position: relative;
+      color: var(--navy);
+      text-shadow: 3px 2px 0 rgba(255, 90, 54, 0.55), -2px -1px 0 rgba(27, 77, 255, 0.35);
+    }
+
+    .merit-strip {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .merit-badge {
+      padding: 7px 12px;
+      border: 2px solid var(--navy);
+      background: var(--stock);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--coral);
+    }
+
+    /* ---- Staggered Stamp Navigation ---- */
+    .stamp-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+
+    .stamp-tab {
+      appearance: none;
+      cursor: pointer;
+      border: 2.5px solid var(--navy);
+      background: var(--paper);
+      color: var(--navy);
+      padding: 10px 16px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      box-shadow: 4px 4px 0 var(--cobalt);
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stamp-tab[data-tilt="1"] { transform: rotate(-1.3deg); }
+    .stamp-tab[data-tilt="2"] { transform: rotate(0.9deg); }
+    .stamp-tab[data-tilt="3"] { transform: rotate(-0.8deg); }
+    .stamp-tab[data-tilt="4"] { transform: rotate(1.2deg); }
+    .stamp-tab[data-tilt="5"] { transform: rotate(-1deg); }
+
+    .stamp-tab:hover {
+      transform: rotate(0deg) translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--coral);
+    }
+
+    .stamp-tab.is-active {
+      transform: rotate(0deg) translate(2px, 2px);
+      background: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 3px 3px 0 var(--coral);
+    }
+
+    .stamp-tab.is-active .tab-code {
+      background: var(--coral);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    .tab-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border: 1.5px solid var(--navy);
+      background: var(--stock);
+      color: var(--navy);
+    }
+
+    /* ---- Buttons & Inputs ---- */
+    .btn-riso {
+      appearance: none;
+      cursor: pointer;
+      border: 2px solid var(--navy);
+      background: var(--paper);
+      color: var(--navy);
+      padding: 9px 14px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0 var(--cobalt);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-riso:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--coral);
+    }
+
+    .btn-riso.is-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 3px 3px 0 var(--navy);
+    }
+
+    .btn-riso.is-cobalt {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 3px 3px 0 var(--coral);
+    }
+
+    .hub-section {
+      display: none;
+    }
+
+    .hub-section.is-active {
+      display: block;
+    }
+
+    /* ---- HUB 1: SEARCH BROADSHEET ---- */
+    .search-broadside {
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .search-headline {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .search-bar-riso {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .search-field {
+      flex: 1;
+      min-width: 220px;
+      border: 2.5px solid var(--navy);
+      background: #FFFFFF;
+      padding: 13px 16px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      box-shadow: 4px 4px 0 var(--coral);
+      outline: none;
+    }
+
+    .search-field:focus {
+      box-shadow: 4px 4px 0 var(--cobalt);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .riso-chip {
+      cursor: pointer;
+      border: 2px solid var(--navy);
+      background: var(--stock);
+      color: var(--navy);
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .riso-chip.is-active {
+      background: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 2px 2px 0 var(--cobalt);
+    }
+
+    .knowledge-broadside {
+      position: relative;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      background: var(--paper);
+      border: 2.5px solid var(--navy);
+      box-shadow: 5px 5px 0 var(--coral), 10px 10px 0 rgba(27, 77, 255, 0.85);
+    }
+
+    .tape-label {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      padding: 3px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      border: 2px solid var(--navy);
+      transform: rotate(1.8deg);
+    }
+
+    .formula-pill {
+      display: inline-block;
+      margin: 8px 0 10px;
+      padding: 7px 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--stock);
+      border: 2px dashed var(--cobalt);
+      color: var(--navy);
+    }
+
+    .zine-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .zine-result-card {
+      padding: 16px 18px;
+      background: var(--paper);
+      border: 2.5px solid var(--navy);
+      box-shadow: 4px 4px 0 var(--cobalt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .zine-result-card:nth-child(even) {
+      box-shadow: 4px 4px 0 var(--coral);
+    }
+
+    .type-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: 1.5px solid var(--navy);
+      background: var(--stock);
+    }
+
+    /* ---- HUB 2: PATH + TITRATION ---- */
+    .path-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .pip-callout {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      background: var(--paper);
+      border: 2.5px solid var(--navy);
+      box-shadow: 5px 5px 0 var(--coral);
+    }
+
+    .zig-trail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .trail-step {
+      width: 86%;
+      padding: 14px 16px;
+      background: var(--paper);
+      border: 2.5px solid var(--navy);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .trail-step.pos-left {
+      align-self: flex-start;
+      box-shadow: 5px 5px 0 var(--cobalt);
+    }
+
+    .trail-step.pos-right {
+      align-self: flex-end;
+      box-shadow: 5px 5px 0 var(--coral);
+    }
+
+    .trail-step.is-active {
+      background: #FFFFFF;
+      border-width: 3px;
+      box-shadow: 4px 4px 0 var(--coral), 8px 8px 0 var(--cobalt);
+    }
+
+    .trail-step.is-locked {
+      opacity: 0.72;
+      background: var(--stock);
+    }
+
+    .trail-progress {
+      height: 8px;
+      border: 1.5px solid var(--navy);
+      background: var(--stock);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .trail-fill {
+      height: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--cobalt),
+        var(--cobalt) 6px,
+        var(--coral) 6px,
+        var(--coral) 12px
+      );
+    }
+
+    .titration-zine-box {
+      padding: 20px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .flask-stage {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 14px;
+      border: 2px solid var(--navy);
+      background: var(--stock);
+      margin: 14px 0;
+    }
+
+    .riso-slider {
+      width: 100%;
+      appearance: none;
+      height: 10px;
+      background: var(--stock);
+      border: 2px solid var(--navy);
+      outline: none;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+
+    .riso-slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      background: var(--coral);
+      border: 2.5px solid var(--navy);
+      box-shadow: 2px 2px 0 var(--cobalt);
+      cursor: pointer;
+    }
+
+    .riso-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      background: var(--coral);
+      border: 2.5px solid var(--navy);
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    /* ---- HUB 3: STUDY GROUPS ---- */
+    .ticket-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .room-ticket {
+      text-align: left;
+      cursor: pointer;
+      padding: 12px 14px;
+      border: 2.5px dashed var(--navy);
+      background: var(--paper);
+      box-shadow: 4px 4px 0 var(--cobalt);
+      transition: transform 0.12s ease;
+    }
+
+    .room-ticket:hover {
+      transform: translateY(-2px);
+    }
+
+    .room-ticket.is-active {
+      border-style: solid;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 5px 5px 0 var(--coral);
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--coral);
+      border: 1.5px solid var(--navy);
+      margin-right: 5px;
+    }
+
+    .groups-board {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .pomo-zine-card {
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .pomo-ring-wrap {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      margin: 10px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pomo-time-text {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+    }
+
+    .qa-pin-card {
+      padding: 14px 16px;
+      border: 2px solid var(--navy);
+      background: var(--paper);
+      box-shadow: 4px 4px 0 var(--coral);
+      margin-bottom: 14px;
+    }
+
+    .qa-pin-card:nth-child(even) {
+      box-shadow: 4px 4px 0 var(--cobalt);
+    }
+
+    /* ---- HUB 4: QUIZ ---- */
+    .quiz-spread {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .quiz-choice {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      padding: 13px 16px;
+      border: 2.5px solid var(--navy);
+      background: var(--paper);
+      box-shadow: 4px 4px 0 var(--cobalt);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .quiz-choice:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--coral);
+    }
+
+    .quiz-choice.is-correct {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 4px 4px 0 var(--coral);
+    }
+
+    .quiz-choice.is-wrong {
+      background: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 4px 4px 0 var(--navy);
+    }
+
+    .choice-stamp {
+      font-family: var(--font-display);
+      font-weight: 800;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ---- HUB 5: LAB ---- */
+    .lab-spread {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .check-ticket {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border: 2px solid var(--navy);
+      background: var(--paper);
+      box-shadow: 3px 3px 0 var(--cobalt);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .check-ticket.is-done {
+      background: var(--stock);
+      box-shadow: 3px 3px 0 var(--coral);
+    }
+
+    .check-stamp-box {
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+
+    .check-ticket.is-done .check-stamp-box {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 900px) {
+      .zine-results-grid,
+      .path-layout,
+      .groups-board,
+      .quiz-spread,
+      .lab-spread,
+      .ticket-strip {
+        grid-template-columns: 1fr;
+      }
+      .trail-step {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="halftone-band"></div>
+  <div class="zine-wrap">
+    <!-- Zine Cover Header -->
+    <header class="zine-header">
+      <span class="reg-mark reg-tl">+</span>
+      <span class="reg-mark reg-tr">+</span>
+      <span class="reg-mark reg-bl">+</span>
+      <span class="reg-mark reg-br">+</span>
+
+      <div class="header-top">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <span class="ink-stamp is-rotated-l">ISSUE NO. 06 // RISOGRAPH ZINE</span>
+          <span class="ink-stamp is-rotated-r">INK: COBALT #1B4DFF + CORAL #FF5A36</span>
+        </div>
+        <div class="merit-strip">
+          <span class="merit-badge">STREAK: 12 DAYS</span>
+          <span class="merit-badge" style="box-shadow:3px 3px 0 var(--cobalt);">XP: 690</span>
+        </div>
+      </div>
+
+      <div class="overprint-title-row">
+        <div>
+          <h1 class="zine-title">The Learning Labs</h1>
+          <div style="font-size:14px;font-weight:600;margin-top:6px;color:var(--cobalt);">
+            Two-Ink Print Edition · Chemistry Search, Trail, Co-op Desks &amp; Virtual Lab
+          </div>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:11px;text-align:right;">
+          <div>PRESS: RECYCLED 120GSM STOCK</div>
+          <div>OVERPRINT MODE: DUOTONE</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Staggered Zine Stamp Navigation -->
+    <nav class="stamp-nav" aria-label="Zine sections">
+      <button type="button" class="stamp-tab is-active" data-tab="search" data-tilt="1">
+        <span class="tab-code">01</span> Search Zine
+      </button>
+      <button type="button" class="stamp-tab" data-tab="path" data-tilt="2">
+        <span class="tab-code">02</span> Chem Trail
+      </button>
+      <button type="button" class="stamp-tab" data-tab="groups" data-tilt="3">
+        <span class="tab-code">03</span> Co-op Rooms
+      </button>
+      <button type="button" class="stamp-tab" data-tab="quiz" data-tilt="4">
+        <span class="tab-code">04</span> Quiz Zine
+      </button>
+      <button type="button" class="stamp-tab" data-tab="lab" data-tilt="5">
+        <span class="tab-code">05</span> Lab Bench
+      </button>
+    </nav>
+
+    <!-- HUB 01: SEARCH -->
+    <section class="hub-section is-active" id="hub-search">
+      <div class="riso-card-duo halftone-panel search-broadside">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 class="search-headline">Chemistry Zine Search Engine</h2>
+          <span class="ink-stamp is-rotated-r" id="searchCountStamp">11 PRINTED CARDS</span>
+        </div>
+        <p style="margin:0;font-size:14px;">
+          Instant index lookup across chemistry notes, PhET labs, adaptive drills, and short technique clips.
+        </p>
+
+        <div class="search-bar-riso">
+          <input type="text" id="risoSearchInput" class="search-field" placeholder="Type titration, stoichiometry, organic, bonding, equilibrium..." aria-label="Search chemistry zine" />
+          <button type="button" id="risoClearBtn" class="btn-riso is-coral">Reset</button>
+        </div>
+
+        <div class="chip-row" id="risoFilters">
+          <button type="button" class="riso-chip is-active" data-filter="all">All</button>
+          <button type="button" class="riso-chip" data-filter="notes">Notes</button>
+          <button type="button" class="riso-chip" data-filter="labs">Labs</button>
+          <button type="button" class="riso-chip" data-filter="quizzes">Quizzes</button>
+          <button type="button" class="riso-chip" data-filter="clips">Clips</button>
+          <span style="margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:700;">QUICK:</span>
+          <button type="button" class="riso-chip" data-quick="titration">titration</button>
+          <button type="button" class="riso-chip" data-quick="stoichiometry">stoichiometry</button>
+          <button type="button" class="riso-chip" data-quick="organic">organic</button>
+        </div>
+      </div>
+
+      <div id="risoKnowledgeWrap"></div>
+      <div class="zine-results-grid" id="risoResultsGrid"></div>
+    </section>
+
+    <!-- HUB 02: PATH + TITRATION -->
+    <section class="hub-section" id="hub-path">
+      <div class="path-layout">
+        <div>
+          <div class="pip-callout">
+            <div id="pipZinePath"></div>
+            <div>
+              <div style="font-family:var(--font-display);font-weight:800;font-size:16px;">Pip // Lab Print Guide</div>
+              <div id="pipZinePathText" style="font-size:13px;margin-top:2px;">
+                Follow the zig-zag trail! Unit 05 Titration is open — adjust the burette slider to hit pH 7.00.
+              </div>
+            </div>
+          </div>
+
+          <div class="zig-trail" id="zigTrail"></div>
+        </div>
+
+        <aside class="riso-card-duo titration-zine-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="ink-stamp is-rotated-l">UNIT 05 BENCH</span>
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;">25.0 mL 0.10 M HCl</span>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:22px;margin:10px 0 4px;">Titration Overprint</h3>
+          <p style="margin:0;font-size:13px;">Slide NaOH volume to watch the flask indicator and live pH readout shift.</p>
+
+          <div class="flask-stage">
+            <svg viewBox="0 0 110 120" width="110" height="120" aria-label="Titration Erlenmeyer flask">
+              <rect x="47" y="4" width="16" height="28" fill="#FCF9F2" stroke="#172347" stroke-width="2.5" />
+              <line x1="55" y1="32" x2="55" y2="44" stroke="#1B4DFF" stroke-width="2" stroke-dasharray="3 3" />
+              <path d="M44 46 L66 46 L66 64 L92 106 C94 110 90 114 84 114 L26 114 C20 114 16 110 18 106 L44 64 Z" fill="#FCF9F2" stroke="#172347" stroke-width="3" />
+              <path id="zineFlaskLiquid" d="M31 86 L79 86 L90 106 C92 109 89 112 84 112 L26 112 C21 112 18 109 20 106 Z" fill="#E8F4FA" stroke="#172347" stroke-width="1.5" />
+            </svg>
+            <div>
+              <div style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;">Live pH Reading</div>
+              <div id="zinePhBig" style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:1;color:var(--cobalt);">1.85</div>
+              <div id="zineStageBadge" style="font-family:var(--font-mono);font-size:12px;font-weight:700;margin-top:6px;color:var(--coral);">Acidic (excess H+)</div>
+              <div id="zineIndicatorBadge" style="font-size:12px;font-weight:600;">Indicator: Colorless</div>
+            </div>
+          </div>
+
+          <label for="zineTitSlider" style="font-family:var(--font-mono);font-size:12px;font-weight:700;">
+            NaOH Added: <span id="zineTitVol">18.0 mL</span>
+          </label>
+          <input type="range" id="zineTitSlider" class="riso-slider" min="0" max="50" step="0.5" value="18" />
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+            <button type="button" class="btn-riso" data-zvol="0">0 mL</button>
+            <button type="button" class="btn-riso" data-zvol="24">24 mL</button>
+            <button type="button" class="btn-riso is-coral" data-zvol="25">25 mL Eq</button>
+            <button type="button" class="btn-riso" data-zvol="32">32 mL</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HUB 03: VIRTUAL STUDY GROUPS -->
+    <section class="hub-section" id="hub-groups">
+      <div class="ticket-strip" id="zineRoomTickets"></div>
+
+      <div class="groups-board">
+        <div>
+          <!-- Desk Tag Editor -->
+          <div class="riso-card" style="padding:16px;margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-family:var(--font-display);font-weight:800;font-size:16px;">Your Desk Tag</span>
+              <span class="ink-stamp" style="border-color:var(--coral);color:var(--coral);">LIVE PRESENCE</span>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="zineStatusInput" value="Grinding Organic Chem" maxlength="40" aria-label="Your status tag" style="flex:1;border:2px solid var(--navy);padding:9px 10px;font-family:var(--font-body);font-weight:600;background:#FFFFFF;" />
+              <button type="button" id="zineStatusBtn" class="btn-riso is-cobalt">Tag</button>
+            </div>
+            <div id="zineMyTagPreview" style="font-family:var(--font-mono);font-size:11px;margin-top:8px;font-weight:700;">
+              ACTIVE: YOU · Grinding Organic Chem
+            </div>
+          </div>
+
+          <!-- Circular Pomodoro Zine Clock -->
+          <div class="riso-card-coral pomo-zine-card halftone-panel">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;" id="zineRoomTitle">
+              ORGANIC CHEM &amp; MECHANISMS HALL
+            </div>
+            <div class="pomo-ring-wrap">
+              <svg viewBox="0 0 140 140" width="156" height="156" style="position:absolute;inset:0;transform:rotate(-90deg);">
+                <circle cx="70" cy="70" r="58" fill="#FCF9F2" stroke="#172347" stroke-width="4" />
+                <circle id="zinePomoArc" cx="70" cy="70" r="58" fill="none" stroke="#FF5A36" stroke-width="8" stroke-dasharray="364.4" stroke-dashoffset="0" />
+              </svg>
+              <div class="pomo-time-text" id="zinePomoTime">50:00</div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-riso is-coral" id="zPomoStart">Start</button>
+              <button type="button" class="btn-riso" id="zPomoPause">Pause</button>
+              <button type="button" class="btn-riso" id="zPomoReset">Reset</button>
+            </div>
+          </div>
+
+          <!-- Active Peers -->
+          <div class="riso-card" style="padding:16px;">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:15px;margin-bottom:10px;">
+              Quiet Desks Checked In
+            </div>
+            <div id="zinePeerList"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="riso-card-duo" style="padding:18px;margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3 style="font-family:var(--font-display);font-size:20px;margin:0;">Co-op Q&amp;A Pinboard</h3>
+              <span class="ink-stamp is-rotated-r">NO VIDEO · TEXT ONLY</span>
+            </div>
+            <form id="zineQaForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" id="zineQaInput" placeholder="Pin a question or quick chemistry mnemonic..." aria-label="Pin a question" style="flex:1;min-width:200px;border:2px solid var(--navy);padding:11px 12px;background:#FFFFFF;font-size:14px;" />
+              <button type="submit" class="btn-riso is-coral">Pin Note</button>
+            </form>
+          </div>
+          <div id="zineQaBoard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUB 04: QUIZ -->
+    <section class="hub-section" id="hub-quiz">
+      <div class="quiz-spread">
+        <div class="riso-card-duo" style="padding:22px;" id="zineQuizCard"></div>
+
+        <div>
+          <div class="riso-card" style="padding:18px;margin-bottom:18px;">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;">ZINE DRILL SCORE</div>
+            <div id="zineQuizScore" style="font-family:var(--font-display);font-size:44px;font-weight:800;color:var(--cobalt);line-height:1.05;">0 / 3</div>
+            <div id="zineQuizStatus" style="font-family:var(--font-mono);font-size:12px;color:var(--coral);font-weight:700;margin-top:4px;">CARD 1 OF 3</div>
+          </div>
+          <div class="riso-card-coral" style="padding:16px;display:flex;align-items:center;gap:14px;">
+            <div id="pipZineQuiz"></div>
+            <div id="pipZineQuizMsg" style="font-size:13px;font-weight:600;">
+              Pip is inked up and ready! Pick A, B, C, or D to stamp your answer.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUB 05: VIRTUAL LAB -->
+    <section class="hub-section" id="hub-lab">
+      <div class="lab-spread">
+        <div class="riso-card-duo" style="padding:16px;position:relative;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <span style="font-family:var(--font-display);font-weight:800;font-size:17px;" id="zineLabTitle"></span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-riso is-cobalt" id="zLabBenchBtn" style="padding:6px 10px;font-size:11px;">Print Bench</button>
+              <button type="button" class="btn-riso" id="zLabEmbedBtn" style="padding:6px 10px;font-size:11px;">Live PhET</button>
+            </div>
+          </div>
+          <div id="zineLabStage"></div>
+        </div>
+
+        <div class="riso-card" style="padding:18px;">
+          <span class="ink-stamp is-rotated-l">LAB PROCEDURE</span>
+          <h3 style="font-family:var(--font-display);font-size:21px;margin:12px 0 6px;">3-Step Bench Check</h3>
+          <p id="zineLabObjective" style="font-size:13px;margin:0 0 14px;"></p>
+          <div id="zineLabSteps"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px;">
+            <span id="zineLabCount" style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--coral);">0 / 3 STAMPED</span>
+            <a id="zineLabExt" href="#" target="_blank" rel="noopener noreferrer" class="btn-riso">Launch PhET -&gt;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="shared-data.js"></script>
+  <script>
+    (function () {
+      var validTabs = ['search', 'path', 'groups', 'quiz', 'lab'];
+      var currentTab = ProtoKit.getInitialTab('search');
+
+      function switchTab(tab) {
+        if (validTabs.indexOf(tab) === -1) tab = 'search';
+        currentTab = tab;
+        document.querySelectorAll('.stamp-tab').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-tab') === tab);
+        });
+        document.querySelectorAll('.hub-section').forEach(function (sec) {
+          sec.classList.toggle('is-active', sec.id === 'hub-' + tab);
+        });
+      }
+
+      document.querySelectorAll('.stamp-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      /* ---- HUB 1: SEARCH ---- */
+      var activeFilter = 'all';
+      var searchInput = document.getElementById('risoSearchInput');
+
+      function renderSearch() {
+        var res = ProtoData.search(searchInput.value);
+        var items = res.results.filter(function (r) {
+          return activeFilter === 'all' || r.type === activeFilter;
+        });
+
+        var kWrap = document.getElementById('risoKnowledgeWrap');
+        if (res.knowledge) {
+          var k = res.knowledge;
+          kWrap.innerHTML =
+            '<div class="knowledge-broadside">' +
+              '<span class="tape-label">BROADSIDE CARD</span>' +
+              '<h3 style="font-family:var(--font-display);font-size:22px;margin:0;">' + k.title + '</h3>' +
+              '<div class="formula-pill">' + k.formula + '</div>' +
+              '<p style="margin:0 0 12px;font-size:14px;">' + k.summary + '</p>' +
+              '<button type="button" class="btn-riso is-cobalt" id="zJumpPathBtn">Inspect in Chem Trail -&gt;</button>' +
+            '</div>';
+          document.getElementById('zJumpPathBtn').addEventListener('click', function () {
+            selectedTopicId = k.unitId;
+            renderPath();
+            switchTab('path');
+          });
+        } else {
+          kWrap.innerHTML = '';
+        }
+
+        document.getElementById('searchCountStamp').textContent = items.length + ' PRINTED CARDS';
+        var grid = document.getElementById('risoResultsGrid');
+        if (!items.length) {
+          grid.innerHTML = '<div class="riso-card" style="padding:20px;grid-column:1/-1;">No matching risograph cards found. Try "titration", "mole", or "organic".</div>';
+          return;
+        }
+        grid.innerHTML = items.map(function (item, idx) {
+          return (
+            '<article class="zine-result-card">' +
+              '<div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+                  '<span class="type-badge">' + item.type + '</span>' +
+                  '<span style="font-family:var(--font-mono);font-size:11px;color:var(--coral);font-weight:700;">PLATE #' + (idx + 1) + '</span>' +
+                '</div>' +
+                '<h4 style="font-family:var(--font-display);font-size:18px;margin:0 0 4px;">' + item.title + '</h4>' +
+                '<div style="font-family:var(--font-mono);font-size:11px;color:var(--cobalt);margin-bottom:8px;">' + item.subtitle + '</div>' +
+                '<p style="margin:0;font-size:13.5px;">' + item.snippet + '</p>' +
+              '</div>' +
+              '<div style="margin-top:12px;padding-top:8px;border-top:1.5px dashed var(--navy);font-family:var(--font-mono);font-size:11px;">' +
+                item.meta +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      searchInput.addEventListener('input', renderSearch);
+      document.getElementById('risoClearBtn').addEventListener('click', function () {
+        searchInput.value = '';
+        activeFilter = 'all';
+        document.querySelectorAll('#risoFilters [data-filter]').forEach(function (c) {
+          c.classList.toggle('is-active', c.getAttribute('data-filter') === 'all');
+        });
+        renderSearch();
+      });
+
+      document.querySelectorAll('#risoFilters [data-filter]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('#risoFilters [data-filter]').forEach(function (c) {
+            c.classList.toggle('is-active', c === chip);
+          });
+          renderSearch();
+        });
+      });
+
+      document.querySelectorAll('#risoFilters [data-quick]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          searchInput.value = chip.getAttribute('data-quick');
+          renderSearch();
+        });
+      });
+
+      /* ---- HUB 2: PATH + TITRATION ---- */
+      var selectedTopicId = 'acid-base';
+
+      function paintPip(id, mood) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = ProtoKit.pipSvg({
+            size: 60,
+            accent: '#1B4DFF',
+            ink: '#172347',
+            body: '#FCF9F2',
+            trim: '#FF5A36',
+            mood: mood || 'idle'
+          });
+        }
+      }
+
+      function renderPath() {
+        var trail = document.getElementById('zigTrail');
+        trail.innerHTML = ProtoData.TOPICS.map(function (t, i) {
+          var sideCls = i % 2 === 0 ? 'pos-left' : 'pos-right';
+          var stateCls = t.id === selectedTopicId ? ' is-active' : (t.status === 'locked' ? ' is-locked' : '');
+          var statusTxt = t.status === 'done' ? 'INKED 100%' : (t.status === 'active' ? 'IN PRESS ' + t.progress + '%' : 'LOCKED');
+          return (
+            '<div class="trail-step ' + sideCls + stateCls + '" data-topic="' + t.id + '">' +
+              '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">' +
+                '<span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--coral);">UNIT ' + t.num + ' · ' + t.unit.toUpperCase() + '</span>' +
+                '<span class="type-badge">' + statusTxt + '</span>' +
+              '</div>' +
+              '<h4 style="font-family:var(--font-display);font-size:18px;margin:4px 0;">' + t.title + '</h4>' +
+              '<div style="font-family:var(--font-mono);font-size:11px;color:var(--cobalt);margin-bottom:6px;">' + t.formula + '</div>' +
+              '<p style="margin:0;font-size:13px;">' + t.summary + '</p>' +
+              '<div class="trail-progress"><div class="trail-fill" style="width:' + t.progress + '%;"></div></div>' +
+            '</div>'
+          );
+        }).join('');
+
+        var sel = ProtoData.TOPICS.find(function (t) { return t.id === selectedTopicId; }) || ProtoData.TOPICS[4];
+        document.getElementById('pipZinePathText').textContent =
+          'Unit ' + sel.num + ' (' + sel.title + ') — ' + sel.formula;
+
+        trail.querySelectorAll('.trail-step').forEach(function (card) {
+          card.addEventListener('click', function () {
+            selectedTopicId = card.getAttribute('data-topic');
+            renderPath();
+          });
+        });
+      }
+
+      function updateTitration(vol) {
+        var r = ProtoData.calcTitrationPH(vol);
+        document.getElementById('zineTitVol').textContent = r.vol.toFixed(1) + ' mL';
+        document.getElementById('zinePhBig').textContent = r.ph;
+        document.getElementById('zineStageBadge').textContent = r.stage;
+        document.getElementById('zineIndicatorBadge').textContent = 'Indicator: ' + r.indicator;
+        document.getElementById('zineFlaskLiquid').setAttribute('fill', r.colorHex);
+      }
+
+      var zSlider = document.getElementById('zineTitSlider');
+      zSlider.addEventListener('input', function () {
+        updateTitration(zSlider.value);
+      });
+      document.querySelectorAll('[data-zvol]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          zSlider.value = b.getAttribute('data-zvol');
+          updateTitration(zSlider.value);
+        });
+      });
+
+      /* ---- HUB 3: STUDY GROUPS ---- */
+      var zRooms = ProtoData.STUDY_GROUPS.map(function (g) {
+        return {
+          id: g.id,
+          name: g.name,
+          topic: g.topic,
+          online: g.online,
+          cycleFocus: g.cycleFocus,
+          cycleBreak: g.cycleBreak,
+          roomStatus: g.roomStatus,
+          members: g.members.slice(),
+          qa: g.qa.map(function (q) {
+            return { id: q.id, author: q.author, tag: q.tag, time: q.time, text: q.text, replies: q.replies.slice() };
+          })
+        };
+      });
+      var zActiveRoomId = zRooms[0].id;
+      var zMyTag = 'Grinding Organic Chem';
+      var zTotalSec = zRooms[0].cycleFocus * 60;
+      var zRemainSec = zTotalSec;
+      var zTimer = null;
+
+      function currentZRoom() {
+        return zRooms.find(function (r) { return r.id === zActiveRoomId; }) || zRooms[0];
+      }
+
+      function fmtTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function stopZTimer() {
+        if (zTimer) {
+          clearInterval(zTimer);
+          zTimer = null;
+        }
+      }
+
+      function paintZClock() {
+        document.getElementById('zinePomoTime').textContent = fmtTime(zRemainSec);
+        var ratio = zTotalSec > 0 ? (1 - zRemainSec / zTotalSec) : 0;
+        var circ = 364.4;
+        document.getElementById('zinePomoArc').setAttribute('stroke-dashoffset', (circ * ratio).toFixed(1));
+      }
+
+      function renderGroups() {
+        var room = currentZRoom();
+        document.getElementById('zineRoomTickets').innerHTML = zRooms.map(function (r) {
+          return (
+            '<button type="button" class="room-ticket ' + (r.id === zActiveRoomId ? 'is-active' : '') + '" data-zroom="' + r.id + '">' +
+              '<div style="font-family:var(--font-mono);font-size:10px;font-weight:700;margin-bottom:4px;">' +
+                '<span class="pulse-dot"></span>' + r.online + ' ONLINE · ' + r.cycleFocus + '/' + r.cycleBreak +
+              '</div>' +
+              '<div style="font-family:var(--font-display);font-size:14px;font-weight:800;">' + r.name + '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-zroom]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            zActiveRoomId = btn.getAttribute('data-zroom');
+            stopZTimer();
+            zTotalSec = currentZRoom().cycleFocus * 60;
+            zRemainSec = zTotalSec;
+            renderGroups();
+          });
+        });
+
+        document.getElementById('zineRoomTitle').textContent = room.name.toUpperCase() + ' · ' + room.roomStatus.toUpperCase();
+        paintZClock();
+
+        var peers = [{ name: 'You (This Desk)', initials: 'ME', status: zMyTag, state: 'focus', color: '#FF5A36' }].concat(room.members);
+        document.getElementById('zinePeerList').innerHTML = peers.map(function (p) {
+          return (
+            '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1.5px dashed var(--navy);">' +
+              '<div>' +
+                '<div style="font-weight:700;font-size:13.5px;"><span class="pulse-dot" style="background:' + p.color + ';"></span>' + p.name + '</div>' +
+                '<div style="font-family:var(--font-mono);font-size:11px;color:var(--cobalt);">' + p.status + '</div>' +
+              '</div>' +
+              '<span class="type-badge">' + p.initials + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('zineQaBoard').innerHTML = room.qa.map(function (q) {
+          var reps = q.replies.map(function (rp) {
+            return '<div style="margin-top:8px;padding:8px 10px;background:var(--stock);border-left:3px solid var(--cobalt);font-size:13px;"><strong>' + rp.author + ':</strong> ' + rp.text + '</div>';
+          }).join('');
+          return (
+            '<div class="qa-pin-card">' +
+              '<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;margin-bottom:5px;">' +
+                '<span><strong>' + q.author + '</strong> · [' + q.tag + ']</span>' +
+                '<span style="color:var(--coral);">' + q.time + '</span>' +
+              '</div>' +
+              '<div style="font-size:14.5px;font-weight:500;">' + q.text + '</div>' +
+              reps +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('zineStatusBtn').addEventListener('click', function () {
+        var val = document.getElementById('zineStatusInput').value.trim();
+        zMyTag = val || 'Grinding Organic Chem';
+        document.getElementById('zineMyTagPreview').textContent = 'ACTIVE: YOU · ' + zMyTag;
+        renderGroups();
+      });
+
+      document.getElementById('zPomoStart').addEventListener('click', function () {
+        if (zTimer) return;
+        zTimer = setInterval(function () {
+          if (zRemainSec > 0) {
+            zRemainSec -= 1;
+            paintZClock();
+          } else {
+            stopZTimer();
+          }
+        }, 1000);
+      });
+      document.getElementById('zPomoPause').addEventListener('click', stopZTimer);
+      document.getElementById('zPomoReset').addEventListener('click', function () {
+        stopZTimer();
+        zTotalSec = currentZRoom().cycleFocus * 60;
+        zRemainSec = zTotalSec;
+        paintZClock();
+      });
+
+      document.getElementById('zineQaForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('zineQaInput');
+        var txt = input.value.trim();
+        if (!txt) return;
+        currentZRoom().qa.unshift({
+          id: 'zqa-' + Date.now(),
+          author: 'You',
+          tag: zMyTag,
+          time: 'Just now',
+          text: txt,
+          replies: []
+        });
+        input.value = '';
+        renderGroups();
+      });
+
+      /* ---- HUB 4: QUIZ ---- */
+      var zQuizIdx = 0;
+      var zQuizAns = {};
+      var optLetters = ['A', 'B', 'C', 'D'];
+
+      function renderQuiz() {
+        var qs = ProtoData.QUIZ_QUESTIONS;
+        var score = 0;
+        qs.forEach(function (q, i) { if (zQuizAns[i] === q.correct) score += 1; });
+
+        document.getElementById('zineQuizScore').textContent = score + ' / ' + qs.length;
+        document.getElementById('zineQuizStatus').textContent = 'CARD ' + (zQuizIdx + 1) + ' OF ' + qs.length;
+
+        var q = qs[zQuizIdx];
+        var pick = zQuizAns[zQuizIdx];
+        var hasPick = typeof pick === 'number';
+        var right = hasPick && pick === q.correct;
+
+        paintPip('pipZineQuiz', right ? 'cheer' : 'idle');
+        document.getElementById('pipZineQuizMsg').textContent = !hasPick
+          ? 'Pip is inked up and ready! Pick A, B, C, or D to stamp your answer.'
+          : (right
+            ? 'Direct hit! Two-ink stamp approved — check the proof and move onward.'
+            : 'Close! Read the worked proof printed below to spot the limiting step.');
+
+        var choicesHtml = q.options.map(function (opt, idx) {
+          var cls = '';
+          if (hasPick) {
+            if (idx === q.correct) cls = ' is-correct';
+            else if (idx === pick) cls = ' is-wrong';
+          }
+          return (
+            '<button type="button" class="quiz-choice' + cls + '" data-zopt="' + idx + '" ' + (hasPick ? 'disabled' : '') + '>' +
+              '<span class="choice-stamp">' + optLetters[idx] + '</span>' +
+              '<span>' + opt + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var proofHtml = hasPick
+          ? '<div style="margin-top:12px;padding:12px 14px;border:2px dashed var(--navy);background:var(--stock);font-size:13.5px;">' +
+              '<strong style="color:var(--coral);">WORKED PROOF:</strong> ' + q.explain +
+            '</div>'
+          : '';
+
+        document.getElementById('zineQuizCard').innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+            '<span class="ink-stamp is-rotated-l">' + q.topic.toUpperCase() + '</span>' +
+            '<span style="font-family:var(--font-mono);font-size:11px;font-weight:700;">DRILL 0' + (zQuizIdx + 1) + '</span>' +
+          '</div>' +
+          '<h3 style="font-family:var(--font-display);font-size:21px;line-height:1.3;margin:0 0 10px;">' + q.prompt + '</h3>' +
+          '<div class="formula-pill">' + q.formula + '</div>' +
+          '<div style="margin-top:12px;">' + choicesHtml + '</div>' +
+          proofHtml +
+          '<div style="display:flex;justify-content:space-between;margin-top:16px;">' +
+            '<button type="button" class="btn-riso" id="zQuizPrev" ' + (zQuizIdx === 0 ? 'disabled style="opacity:0.45;"' : '') + '>&lt;- Prev</button>' +
+            (zQuizIdx < qs.length - 1
+              ? '<button type="button" class="btn-riso is-coral" id="zQuizNext">Next Card -&gt;</button>'
+              : '<button type="button" class="btn-riso is-cobalt" id="zQuizReset">Reset Zine Drill</button>') +
+          '</div>';
+
+        document.querySelectorAll('[data-zopt]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            zQuizAns[zQuizIdx] = Number(btn.getAttribute('data-zopt'));
+            renderQuiz();
+          });
+        });
+        var p = document.getElementById('zQuizPrev');
+        if (p && zQuizIdx > 0) p.addEventListener('click', function () { zQuizIdx -= 1; renderQuiz(); });
+        var n = document.getElementById('zQuizNext');
+        if (n) n.addEventListener('click', function () { zQuizIdx += 1; renderQuiz(); });
+        var r = document.getElementById('zQuizReset');
+        if (r) r.addEventListener('click', function () { zQuizIdx = 0; zQuizAns = {}; renderQuiz(); });
+      }
+
+      /* ---- HUB 5: VIRTUAL LAB ---- */
+      var zLabDone = {};
+      var zLabView = 'bench';
+      var zLabAcid = 'strong';
+
+      function renderLabStage() {
+        var stage = document.getElementById('zineLabStage');
+        if (zLabView === 'embed') {
+          stage.innerHTML = '<iframe src="' + ProtoData.LAB_SIM.url + '" title="PhET Acid-Base Solutions" style="width:100%;height:420px;border:2px solid #172347;background:#FCF9F2;"></iframe>';
+          return;
+        }
+        var strong = zLabAcid === 'strong';
+        stage.innerHTML =
+          '<div style="border:2px solid var(--navy);padding:16px;background:var(--stock);">' +
+            '<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn-riso ' + (strong ? 'is-coral' : '') + '" id="zAcidStrong">Strong Acid (0.010 M)</button>' +
+              '<button type="button" class="btn-riso ' + (!strong ? 'is-cobalt' : '') + '" id="zAcidWeak">Weak Acid (0.010 M)</button>' +
+            '</div>' +
+            '<svg viewBox="0 0 540 260" style="width:100%;height:auto;border:2px solid #172347;background:#FCF9F2;display:block;">' +
+              '<rect x="28" y="34" width="136" height="72" fill="#FFFFFF" stroke="#172347" stroke-width="2.5" />' +
+              '<text x="42" y="55" font-family="monospace" font-size="11" fill="#172347">pH PROBE</text>' +
+              '<text x="42" y="90" font-family="Syne, sans-serif" font-size="30" font-weight="800" fill="' + (strong ? '#FF5A36' : '#1B4DFF') + '">' + (strong ? '2.00' : '3.38') + '</text>' +
+              '<path d="M164 70 L236 70 L236 168" fill="none" stroke="#172347" stroke-width="2.5" />' +
+              '<rect x="196" y="90" width="150" height="136" fill="#FFFFFF" stroke="#172347" stroke-width="3" />' +
+              '<rect x="199" y="138" width="144" height="85" fill="' + (strong ? 'rgba(255,90,54,0.22)' : 'rgba(27,77,255,0.18)') + '" />' +
+              '<text x="210" y="176" font-family="monospace" font-size="11" font-weight="700" fill="#172347">' + (strong ? 'H3O+  A-  H3O+  A-' : 'HA   HA  H3O+   A-') + '</text>' +
+              '<text x="210" y="206" font-family="monospace" font-size="10" fill="#172347">' + (strong ? 'FULL DISSOCIATION' : 'PARTIAL IONIZATION') + '</text>' +
+              '<circle cx="446" cy="84" r="30" fill="' + (strong ? '#FF5A36' : '#D9D3C4') + '" stroke="#172347" stroke-width="3" />' +
+              '<path d="M316 176 L316 84 L416 84" fill="none" stroke="#172347" stroke-width="2.5" />' +
+              '<text x="394" y="136" font-family="monospace" font-size="11" font-weight="700" fill="#172347">BULB: ' + (strong ? 'BRIGHT' : 'DIM') + '</text>' +
+            '</svg>' +
+          '</div>';
+        document.getElementById('zAcidStrong').addEventListener('click', function () { zLabAcid = 'strong'; renderLabStage(); });
+        document.getElementById('zAcidWeak').addEventListener('click', function () { zLabAcid = 'weak'; renderLabStage(); });
+      }
+
+      function renderLab() {
+        var lab = ProtoData.LAB_SIM;
+        document.getElementById('zineLabTitle').textContent = lab.title;
+        document.getElementById('zineLabObjective').textContent = lab.objective;
+        document.getElementById('zineLabExt').setAttribute('href', lab.url);
+
+        var done = 0;
+        lab.checklist.forEach(function (c) { if (zLabDone[c.id]) done += 1; });
+        document.getElementById('zineLabCount').textContent = done + ' / ' + lab.checklist.length + ' STAMPED';
+
+        document.getElementById('zineLabSteps').innerHTML = lab.checklist.map(function (c, idx) {
+          var on = !!zLabDone[c.id];
+          return (
+            '<div class="check-ticket' + (on ? ' is-done' : '') + '" data-zstep="' + c.id + '">' +
+              '<div class="check-stamp-box">' + (on ? 'OK' : (idx + 1)) + '</div>' +
+              '<div style="font-size:13.5px;' + (on ? 'text-decoration:line-through;opacity:0.75;' : '') + '">' + c.text + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-zstep]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var id = el.getAttribute('data-zstep');
+            zLabDone[id] = !zLabDone[id];
+            renderLab();
+          });
+        });
+        renderLabStage();
+      }
+
+      document.getElementById('zLabBenchBtn').addEventListener('click', function () {
+        zLabView = 'bench';
+        this.classList.add('is-cobalt');
+        document.getElementById('zLabEmbedBtn').classList.remove('is-cobalt');
+        renderLabStage();
+      });
+      document.getElementById('zLabEmbedBtn').addEventListener('click', function () {
+        zLabView = 'embed';
+        this.classList.add('is-cobalt');
+        document.getElementById('zLabBenchBtn').classList.remove('is-cobalt');
+        renderLabStage();
+      });
+
+      /* ---- INIT ---- */
+      switchTab(currentTab);
+      paintPip('pipZinePath', 'idle');
+      renderSearch();
+      renderPath();
+      updateTitration(18);
+      renderGroups();
+      renderQuiz();
+      renderLab();
+      ProtoKit.mountBar('06');
+    })();
+  </script>
+</body>
+</html>

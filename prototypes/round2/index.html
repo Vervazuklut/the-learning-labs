@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Learning Labs — Round 2: 8 Fusion Templates (01 + 07 + 05)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #F3F2EE;
+      color: #141414;
+      font: 14px/1.45 'Space Grotesk', system-ui, sans-serif;
+    }
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 20px 20px 44px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding-bottom: 14px; border-bottom: 1.5px solid #141414; margin-bottom: 14px;
+    }
+    .title-area h1 { margin: 0 0 2px; font-size: 24px; letter-spacing: -0.02em; }
+    .sub { font: 600 12px/1.3 'JetBrains Mono', monospace; color: #52525B; }
+    .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill-link {
+      text-decoration: none; color: #141414; background: #FFFFFF;
+      border: 1.5px solid #141414; padding: 7px 12px; font-weight: 700; font-size: 12.5px;
+    }
+    .hub-strip {
+      display: flex; align-items: center; gap: 4px; background: #FFFFFF;
+      border: 1.5px solid #141414; padding: 3px;
+    }
+    .hub-btn {
+      border: 0; background: transparent; padding: 6px 10px; font: 700 12px/1 'Space Grotesk', sans-serif;
+      cursor: pointer; color: #52525B;
+    }
+    .hub-btn.on { background: #141414; color: #FFFFFF; }
+    .shortlist {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #FFFFFF; border: 1.5px solid #141414; padding: 10px 14px; margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .copy-btn {
+      border: 1.5px solid #141414; background: #F3F2EE; padding: 6px 11px;
+      font: 700 12px/1 'JetBrains Mono', monospace; cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 1120px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: #FFFFFF; border: 1.5px solid #141414;
+      display: flex; flex-direction: column;
+      transition: transform .1s ease;
+    }
+    .card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #141414; }
+    .swatch { display: grid; grid-template-columns: 2fr 2fr 1.2fr 1.2fr 1.2fr; height: 42px; border-bottom: 1.5px solid #141414; }
+    .body { padding: 13px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .code {
+      font: 700 11.5px/1 'JetBrains Mono', monospace; background: #141414; color: #FFFFFF;
+      padding: 4px 7px;
+    }
+    .blend { font: 600 11px/1 'JetBrains Mono', monospace; color: #52525B; }
+    .card h2 { margin: 0; font-size: 17px; letter-spacing: -0.015em; }
+    .tag { margin: 0; font-size: 12.5px; color: #3F3F46; line-height: 1.38; }
+    .fonts { margin-top: auto; padding-top: 8px; border-top: 1px solid #E4E4E7; font: 600 11px/1 'JetBrains Mono', monospace; color: #52525B; }
+    .actions { display: flex; gap: 6px; margin-top: 2px; }
+    .open {
+      flex: 1; text-align: center; text-decoration: none; padding: 9px 10px;
+      background: #141414; color: #FFFFFF; font-weight: 700; font-size: 12.5px;
+      border-bottom: 3px solid #FF4F00;
+    }
+    .open:hover { background: #FF4F00; border-bottom-color: #141414; }
+    .fav {
+      border: 1.5px solid #141414; background: #FFFFFF; padding: 0 11px;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .fav.on { background: #FF4F00; color: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="title-area">
+        <div class="sub">ROUND 2 FUSION STUDIO // MERGING #01 DUOLINGO CERAMIC + #07 TEENAGE HARDWARE + #05 SWISS VIGNELLI</div>
+        <h1>8 Zero-Deadspace, Non-Wordy Templates</h1>
+      </div>
+      <div class="nav-right">
+        <div class="hub-strip" aria-label="Default opening hub">
+          <button class="hub-btn on" data-hub="search">Search</button>
+          <button class="hub-btn" data-hub="path">Path</button>
+          <button class="hub-btn" data-hub="groups">Study Groups</button>
+          <button class="hub-btn" data-hub="quiz">Quiz</button>
+          <button class="hub-btn" data-hub="lab">Lab</button>
+        </div>
+        <a class="pill-link" href="../index.html">Round 1 (16)</a>
+        <a class="pill-link" href="../../index.html">3D Campus</a>
+      </div>
+    </header>
+
+    <div class="shortlist">
+      <span id="shortText"><strong>Shortlist:</strong> Bookmark favorites with ☆ across F01–F08.</span>
+      <button class="copy-btn" id="copyBtn" type="button">Copy Picks</button>
+    </div>
+
+    <main class="grid" id="grid"></main>
+  </div>
+
+  <script src="r2-kit.js"></script>
+  <script>
+    (function () {
+      var openHub = 'search';
+      var grid = document.getElementById('grid');
+      var shortText = document.getElementById('shortText');
+
+      function render() {
+        var favs = R2Kit.getFavs();
+        shortText.innerHTML = favs.length
+          ? '<strong>Shortlist:</strong> ' + favs.join(' · ')
+          : '<strong>Shortlist:</strong> Click ☆ on any F01–F08 card or bottom bar to save favorites.';
+
+        grid.innerHTML = R2Kit.STYLES.map(function (s) {
+          var on = favs.indexOf(s.id) !== -1;
+          var sw = s.palette.map(function (c) {
+            return '<div style="background:' + c + '"></div>';
+          }).join('');
+          return (
+            '<article class="card">' +
+              '<div class="swatch">' + sw + '</div>' +
+              '<div class="body">' +
+                '<div class="row-top"><span class="code">' + s.id + '</span><span class="blend">' + s.blend + '</span></div>' +
+                '<h2>' + s.name + '</h2>' +
+                '<p class="tag">' + s.tagline + '</p>' +
+                '<div class="fonts">' + s.fonts + '</div>' +
+                '<div class="actions">' +
+                  '<a class="open" href="' + s.file + '?tab=' + openHub + '">Launch ' + s.id + ' &#8594;</a>' +
+                  '<button class="fav ' + (on ? 'on' : '') + '" data-fav="' + s.id + '" type="button">' + (on ? '★' : '☆') + '</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-fav]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            R2Kit.toggleFav(b.dataset.fav);
+            render();
+          });
+        });
+      }
+
+      document.querySelectorAll('.hub-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          openHub = b.dataset.hub;
+          document.querySelectorAll('.hub-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+          render();
+        });
+      });
+
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        var favs = R2Kit.getFavs();
+        var msg = favs.length ? ('Round 2 picks: ' + favs.join(', ')) : 'No Round 2 picks saved.';
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () {});
+        this.textContent = 'Copied';
+        var btn = this;
+        setTimeout(function () { btn.textContent = 'Copy Picks'; }, 1200);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

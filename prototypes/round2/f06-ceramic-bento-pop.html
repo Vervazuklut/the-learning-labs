@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChemCraft F06 — Duolingo Grown-Up Pure Ceramic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F8FAFC;
+    --ink: #18181B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --lip: #CBD5E1;
+    --cobalt: #2563EB;
+    --cobalt-lip: #1D4ED8;
+    --lime: #65A30D;
+    --lime-lip: #4D7C0F;
+    --tangerine: #FF6B2B;
+    --tangerine-lip: #D94E14;
+    --display: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* Slim Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 2px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: var(--cobalt);
+    display: inline-block;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-tab {
+    appearance: none;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .nav-tab:hover {
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .nav-tab.active {
+    color: var(--cobalt);
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+  }
+
+  /* Tactile 3D Ceramic Button Mixin */
+  .ceramic-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 20px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    background: #FFFFFF;
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.08s, border-bottom-width 0.08s;
+  }
+  .ceramic-btn:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+  .ceramic-btn.cobalt {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    border-bottom-color: var(--cobalt-lip);
+    color: #FFFFFF;
+  }
+  .ceramic-btn.lime {
+    background: var(--lime);
+    border-color: var(--lime);
+    border-bottom-color: var(--lime-lip);
+    color: #FFFFFF;
+  }
+  .ceramic-btn.tangerine {
+    background: var(--tangerine);
+    border-color: var(--tangerine);
+    border-bottom-color: var(--tangerine-lip);
+    color: #FFFFFF;
+  }
+
+  /* Stage */
+  .stage {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 34px 24px 92px;
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* SEARCH HUB (Ultra-calm pure ceramic landing) */
+  .search-hero {
+    min-height: calc(100vh - 180px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .search-hero.has-results {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-top: 8px;
+  }
+  .hero-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(28px, 3.8vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  /* Chunky 3D-lip ceramic search bar */
+  .ceramic-search-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 6px 6px 18px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    border-radius: 18px;
+    transition: border-color 0.15s;
+  }
+  .ceramic-search-bar:focus-within {
+    border-color: var(--cobalt);
+    border-bottom-color: var(--cobalt-lip);
+  }
+  .ceramic-input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 10px 0;
+  }
+  .ceramic-input::placeholder { color: #94A3B8; }
+
+  .starter-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  /* Search Results Panel (Hidden until queried) */
+  .results-panel {
+    width: 100%;
+    margin-top: 28px;
+    display: none;
+  }
+  .results-panel.visible { display: block; }
+
+  .knowledge-card {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+  .knowledge-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .knowledge-title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .formula-chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cobalt);
+    background: #EFF6FF;
+    border: 1.5px solid #BFDBFE;
+    padding: 6px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .knowledge-summary {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #334155;
+  }
+
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-pill {
+    appearance: none;
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .filter-pill.active {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #FFFFFF;
+  }
+
+  .result-stack {
+    display: grid;
+    gap: 10px;
+  }
+  .result-tile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 3px solid var(--lip);
+    border-radius: 14px;
+  }
+  .result-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .result-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 2px;
+  }
+  .result-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* LEARN HUB */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .pip-cheer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 8px;
+    border-radius: 999px;
+    background: #F7FEE7;
+    border: 2px solid #BEF264;
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 600;
+    color: #365314;
+  }
+
+  .trail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 860px) {
+    .trail-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .trail-grid { grid-template-columns: 1fr; }
+  }
+  .trail-tile {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .trail-tile.active-tile {
+    border-color: var(--cobalt);
+    border-bottom-color: var(--cobalt-lip);
+  }
+  .trail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .step-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .step-badge.done {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: #FFFFFF;
+  }
+  .step-badge.active {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #FFFFFF;
+  }
+  .step-status {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .step-status.done { color: var(--lime); }
+  .step-status.active { color: var(--cobalt); }
+  .trail-title {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  /* Titration Flask Drawer */
+  .flask-drawer {
+    display: none;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    border-radius: 20px;
+    padding: 26px;
+  }
+  .flask-drawer.open { display: block; }
+  .drawer-split {
+    display: grid;
+    grid-template-columns: 1fr 230px;
+    gap: 26px;
+    align-items: center;
+    margin-top: 18px;
+  }
+  @media (max-width: 720px) {
+    .drawer-split { grid-template-columns: 1fr; }
+  }
+  .metric-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .metric-chip {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 16px;
+    min-width: 125px;
+  }
+  .metric-lbl {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .metric-num {
+    font-family: var(--mono);
+    font-size: 21px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .ceramic-slider {
+    width: 100%;
+    accent-color: var(--cobalt);
+    height: 8px;
+    cursor: pointer;
+  }
+  .flask-well {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* GROUPS HUB */
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 720px) {
+    .rooms-grid { grid-template-columns: 1fr; }
+  }
+  .room-card {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .room-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ECFDF5;
+    border: 1.5px solid #A7F3D0;
+    color: #15803D;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+  }
+  .room-name {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .status-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .status-pill {
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 5px 11px;
+    color: #334155;
+  }
+
+  /* Inside Room */
+  .room-inside { display: none; }
+  .room-inside.open { display: block; }
+  .pomo-card {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    border-radius: 20px;
+    padding: 30px 24px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .pomo-clock {
+    font-family: var(--mono);
+    font-size: clamp(48px, 8vw, 72px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin: 8px 0 18px;
+  }
+  .pomo-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .inside-split {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 18px;
+  }
+  @media (max-width: 780px) {
+    .inside-split { grid-template-columns: 1fr; }
+  }
+  .bento-box {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .box-label {
+    margin: 0 0 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .inline-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .field-input {
+    flex: 1;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    outline: 0;
+  }
+  .field-input:focus { border-color: var(--cobalt); }
+  .mate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .mate-row:last-child { border-bottom: 0; }
+  .qa-row {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .qa-row:last-child { border-bottom: 0; }
+
+  /* QUIZ HUB */
+  .quiz-card {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .quiz-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .quiz-prog {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cobalt);
+    background: #EFF6FF;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .quiz-q {
+    margin: 0 0 20px;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .keycap-grid {
+    display: grid;
+    gap: 10px;
+  }
+  .keycap-opt {
+    appearance: none;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    border-radius: 14px;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+  }
+  .keycap-opt:hover:not(:disabled) {
+    border-color: var(--cobalt);
+    border-bottom-color: var(--cobalt-lip);
+  }
+  .keycap-opt.correct {
+    background: #F7FEE7;
+    border-color: var(--lime);
+    border-bottom-color: var(--lime-lip);
+  }
+  .keycap-opt.wrong {
+    background: #FFF1F2;
+    border-color: #E11D48;
+    border-bottom-color: #BE123C;
+  }
+  .keycap-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .explain-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #EFF6FF;
+    border: 2px solid #BFDBFE;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  /* LAB HUB */
+  .lab-card {
+    max-width: 740px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-bottom: 4px solid var(--lip);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .lab-banner {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .lab-checks {
+    display: grid;
+    gap: 10px;
+  }
+  .lab-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-bottom: 3px solid var(--lip);
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    background: #FFFFFF;
+  }
+  .lab-check input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--lime);
+    cursor: pointer;
+  }
+  .lab-check.done {
+    background: #F7FEE7;
+    border-color: var(--lime);
+    border-bottom-color: var(--lime-lip);
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>ChemCraft</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Main hubs">
+        <button class="nav-tab" data-tab="search">Search</button>
+        <button class="nav-tab" data-tab="path">Learn</button>
+        <button class="nav-tab" data-tab="groups">Groups</button>
+        <button class="nav-tab" data-tab="quiz">Quiz</button>
+        <button class="nav-tab" data-tab="lab">Lab</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- TAB 1: SEARCH (Pure ceramic ultra-calm landing) -->
+    <section id="view-search" class="view">
+      <div id="searchHero" class="search-hero">
+        <div class="hero-head">
+          <span id="pipSearch"></span>
+          <h1 class="hero-title">What are we mastering?</h1>
+        </div>
+
+        <form id="searchForm" class="ceramic-search-bar">
+          <input id="searchInput" class="ceramic-input" type="text" placeholder="Search titration, moles, organic..." autocomplete="off">
+          <button type="submit" class="ceramic-btn cobalt" style="padding:10px 20px;">Go</button>
+        </form>
+
+        <div class="starter-row">
+          <button type="button" class="ceramic-btn cobalt starter-search" data-q="titration">Titration</button>
+          <button type="button" class="ceramic-btn lime starter-search" data-q="organic">Organic</button>
+          <button type="button" class="ceramic-btn tangerine starter-nav" data-go="groups">Study Groups · 14</button>
+          <button type="button" class="ceramic-btn starter-nav" data-go="quiz">Quick Quiz</button>
+        </div>
+
+        <div id="resultsPanel" class="results-panel"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEARN -->
+    <section id="view-path" class="view">
+      <div class="section-head">
+        <h2 class="section-title">Skill Trail</h2>
+        <div class="pip-cheer-pill">
+          <span id="pipLearn"></span>
+          <span>Keep the streak alive</span>
+        </div>
+      </div>
+      <div id="trailGrid" class="trail-grid"></div>
+      <div id="flaskDrawer" class="flask-drawer"></div>
+    </section>
+
+    <!-- TAB 3: STUDY GROUPS -->
+    <section id="view-groups" class="view">
+      <div id="groupsLobby">
+        <div class="section-head">
+          <h2 class="section-title">Study Rooms</h2>
+        </div>
+        <div id="roomsGrid" class="rooms-grid"></div>
+      </div>
+      <div id="roomInside" class="room-inside"></div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section id="view-quiz" class="view">
+      <div id="quizMount" class="quiz-card"></div>
+    </section>
+
+    <!-- TAB 5: LAB -->
+    <section id="view-lab" class="view">
+      <div id="labMount" class="lab-card"></div>
+    </section>
+  </main>
+
+  <script src="../shared-data.js"></script>
+  <script src="r2-kit.js"></script>
+  <script>
+  (function () {
+    var SHORT_TITLES = {
+      'atomic-structure': 'Atomic Orbitals',
+      'chemical-bonding': 'Chemical Bonding',
+      'stoichiometry': 'Mole Ratios',
+      'gas-laws': 'Ideal Gases',
+      'acid-base': 'Acids & Titration',
+      'equilibrium': 'Equilibrium Shift',
+      'thermochemistry': 'Enthalpy & Redox',
+      'organic-foundations': 'Organic Groups'
+    };
+
+    var state = {
+      tab: ProtoKit.getInitialTab('search'),
+      query: '',
+      filter: 'all',
+      hasSearched: false,
+      drawerTopic: null,
+      titrationVol: 25.0,
+      activeRoomId: null,
+      myStatus: 'Grinding Organic Chem',
+      timerRunning: false,
+      timerSec: 50 * 60,
+      timerHandle: null,
+      customQa: {},
+      quizIdx: 0,
+      quizSelected: null,
+      quizScore: 0,
+      quizDone: false,
+      labChecks: {}
+    };
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function oneSentence(text) {
+      var s = String(text || '').trim();
+      var idx = s.indexOf('. ');
+      return idx !== -1 ? s.slice(0, idx + 1) : s;
+    }
+
+    /* ---- TAB SWITCHING ---- */
+    function switchTab(nextTab) {
+      state.tab = nextTab;
+      document.querySelectorAll('.nav-tab').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === nextTab);
+      });
+      document.querySelectorAll('.view').forEach(function (v) {
+        v.classList.toggle('active', v.id === 'view-' + nextTab);
+      });
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    /* ---- SEARCH HUB ---- */
+    document.getElementById('pipSearch').innerHTML = ProtoKit.pipSvg({
+      size: 56, accent: '#2563EB', ink: '#18181B', trim: '#FF6B2B'
+    });
+
+    var searchHero = document.getElementById('searchHero');
+    var searchInput = document.getElementById('searchInput');
+    var resultsPanel = document.getElementById('resultsPanel');
+
+    function runSearch(q) {
+      state.query = String(q || '').trim();
+      if (!state.query) {
+        clearSearch();
+        return;
+      }
+      state.hasSearched = true;
+      searchInput.value = state.query;
+      renderSearchResults();
+    }
+
+    function clearSearch() {
+      state.query = '';
+      state.filter = 'all';
+      state.hasSearched = false;
+      searchInput.value = '';
+      searchHero.classList.remove('has-results');
+      resultsPanel.classList.remove('visible');
+      resultsPanel.innerHTML = '';
+    }
+
+    function renderSearchResults() {
+      if (!state.hasSearched) return;
+      searchHero.classList.add('has-results');
+      resultsPanel.classList.add('visible');
+
+      var data = ProtoData.search(state.query);
+      var filtered = data.results.filter(function (item) {
+        return state.filter === 'all' || item.type === state.filter;
+      }).slice(0, 5);
+
+      var html = '';
+      if (data.knowledge) {
+        html += '<div class="knowledge-card">' +
+          '<div class="knowledge-top">' +
+            '<h3 class="knowledge-title">' + esc(data.knowledge.title) + '</h3>' +
+            '<button type="button" class="ceramic-btn" id="clearSearchBtn" style="padding:6px 14px;font-size:13px;">Clear</button>' +
+          '</div>' +
+          '<div class="formula-chip">' + esc(data.knowledge.formula) + '</div>' +
+          '<p class="knowledge-summary">' + esc(oneSentence(data.knowledge.summary)) + '</p>' +
+        '</div>';
+      }
+
+      var filters = [
+        { id: 'all', label: 'All' },
+        { id: 'notes', label: 'Notes' },
+        { id: 'labs', label: 'Labs' },
+        { id: 'quizzes', label: 'Quizzes' },
+        { id: 'clips', label: 'Clips' }
+      ];
+      html += '<div class="filter-bar"><div class="filter-pills">';
+      filters.forEach(function (f) {
+        html += '<button type="button" class="filter-pill ' + (state.filter === f.id ? 'active' : '') + '" data-filter="' + f.id + '">' + f.label + '</button>';
+      });
+      html += '</div>';
+      if (!data.knowledge) {
+        html += '<button type="button" class="ceramic-btn" id="clearSearchBtn" style="padding:6px 14px;font-size:13px;">Clear</button>';
+      }
+      html += '</div>';
+
+      if (filtered.length) {
+        html += '<div class="result-stack">';
+        filtered.forEach(function (r) {
+          html += '<div class="result-tile">' +
+            '<span class="result-tag">' + esc(r.type) + '</span>' +
+            '<div>' +
+              '<div class="result-title">' + esc(r.title) + '</div>' +
+              '<div class="result-meta">' + esc(r.meta) + '</div>' +
+            '</div>' +
+          '</div>';
+        });
+        html += '</div>';
+      } else {
+        html += '<div class="result-stack"><div class="result-tile"><span class="result-meta">No results in this filter.</span></div></div>';
+      }
+
+      resultsPanel.innerHTML = html;
+      var clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) clearBtn.addEventListener('click', clearSearch);
+      resultsPanel.querySelectorAll('.filter-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          state.filter = pill.getAttribute('data-filter');
+          renderSearchResults();
+        });
+      });
+    }
+
+    document.getElementById('searchForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      runSearch(searchInput.value);
+    });
+    searchInput.addEventListener('input', function () {
+      var val = searchInput.value.trim();
+      if (!val) clearSearch();
+      else {
+        state.query = val;
+        state.hasSearched = true;
+        renderSearchResults();
+      }
+    });
+    document.querySelectorAll('.starter-search').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.filter = 'all';
+        runSearch(btn.getAttribute('data-q'));
+      });
+    });
+    document.querySelectorAll('.starter-nav').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchTab(btn.getAttribute('data-go'));
+      });
+    });
+
+    /* ---- LEARN HUB ---- */
+    document.getElementById('pipLearn').innerHTML = ProtoKit.pipSvg({
+      size: 34, accent: '#65A30D', ink: '#18181B', trim: '#FF6B2B', mood: 'cheer'
+    });
+
+    function renderLearn() {
+      var grid = document.getElementById('trailGrid');
+      var drawer = document.getElementById('flaskDrawer');
+
+      if (state.drawerTopic) {
+        grid.style.display = 'none';
+        drawer.classList.add('open');
+        var t = state.drawerTopic;
+        var sim = ProtoData.calcTitrationPH(state.titrationVol);
+        drawer.innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
+            '<div>' +
+              '<span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--cobalt);">UNIT ' + esc(t.num) + ' · TITRATION LAB</span>' +
+              '<h3 style="margin:4px 0 0;font-family:var(--display);font-size:24px;">' + esc(SHORT_TITLES[t.id] || t.title) + '</h3>' +
+            '</div>' +
+            '<button type="button" class="ceramic-btn" id="drawerBackBtn" style="padding:8px 16px;">Back</button>' +
+          '</div>' +
+          '<div class="formula-chip" style="margin-top:12px;">' + esc(t.formula) + '</div>' +
+          '<div class="drawer-split">' +
+            '<div>' +
+              '<div class="metric-row">' +
+                '<div class="metric-chip"><div class="metric-lbl">NaOH Vol</div><div class="metric-num" id="volVal">' + sim.vol.toFixed(1) + ' mL</div></div>' +
+                '<div class="metric-chip"><div class="metric-lbl">Live pH</div><div class="metric-num" id="phVal">pH ' + sim.ph + '</div></div>' +
+                '<div class="metric-chip"><div class="metric-lbl">Stage</div><div class="metric-num" style="font-size:14px;padding-top:4px;" id="stageVal">' + esc(sim.stage) + '</div></div>' +
+              '</div>' +
+              '<label style="display:block;font-size:13.5px;font-weight:700;margin-bottom:8px;">Slide Burette (0.0 – 50.0 mL NaOH into 25.0 mL HCl)</label>' +
+              '<input type="range" min="0" max="50" step="0.5" value="' + state.titrationVol + '" id="titrationSlider" class="ceramic-slider">' +
+            '</div>' +
+            '<div class="flask-well">' +
+              '<svg width="110" height="128" viewBox="0 0 110 128" aria-label="Titration flask">' +
+                '<path d="M42 12 L68 12 L68 38 L94 104 Q97 114 87 116 L23 116 Q13 114 16 104 L42 38 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>' +
+                '<path id="flaskLiquid" d="M24 84 L86 84 L92 104 Q94 112 85 113 L25 113 Q16 112 18 104 Z" fill="' + sim.colorHex + '"/>' +
+                '<rect x="39" y="8" width="32" height="6" rx="2" fill="#18181B"/>' +
+              '</svg>' +
+              '<div id="indicatorVal" style="margin-top:8px;font-family:var(--mono);font-size:12px;font-weight:700;">' + esc(sim.indicator) + '</div>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('drawerBackBtn').addEventListener('click', function () {
+          state.drawerTopic = null;
+          renderLearn();
+        });
+        document.getElementById('titrationSlider').addEventListener('input', function (e) {
+          state.titrationVol = parseFloat(e.target.value);
+          var upd = ProtoData.calcTitrationPH(state.titrationVol);
+          document.getElementById('volVal').textContent = upd.vol.toFixed(1) + ' mL';
+          document.getElementById('phVal').textContent = 'pH ' + upd.ph;
+          document.getElementById('stageVal').textContent = upd.stage;
+          document.getElementById('indicatorVal').textContent = upd.indicator;
+          document.getElementById('flaskLiquid').setAttribute('fill', upd.colorHex);
+        });
+        return;
+      }
+
+      drawer.classList.remove('open');
+      drawer.innerHTML = '';
+      grid.style.display = 'grid';
+
+      var html = '';
+      ProtoData.TOPICS.forEach(function (t) {
+        var isDone = t.status === 'done';
+        var isActive = t.status === 'active';
+        var statusTxt = isDone ? 'Done' : (isActive ? 'Active' : 'Ready');
+        var btnCls = isActive ? 'cobalt' : (isDone ? 'lime' : '');
+        html += '<div class="trail-tile ' + (isActive ? 'active-tile' : '') + '">' +
+          '<div class="trail-top">' +
+            '<span class="step-badge ' + esc(t.status) + '">' + esc(t.num) + '</span>' +
+            '<span class="step-status ' + esc(t.status) + '">' + statusTxt + '</span>' +
+          '</div>' +
+          '<h3 class="trail-title">' + esc(SHORT_TITLES[t.id] || t.title) + '</h3>' +
+          '<button type="button" class="ceramic-btn ' + btnCls + ' start-topic-btn" data-topic="' + esc(t.id) + '" style="margin-top:auto;padding:8px 14px;">Start</button>' +
+        '</div>';
+      });
+      grid.innerHTML = html;
+      grid.querySelectorAll('.start-topic-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-topic');
+          state.drawerTopic = ProtoData.TOPICS.find(function (x) { return x.id === id; }) || ProtoData.TOPICS[4];
+          renderLearn();
+        });
+      });
+    }
+
+    /* ---- STUDY GROUPS HUB ---- */
+    function formatTimer(sec) {
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function stopTimer() {
+      state.timerRunning = false;
+      if (state.timerHandle) {
+        clearInterval(state.timerHandle);
+        state.timerHandle = null;
+      }
+    }
+
+    function renderGroups() {
+      var lobby = document.getElementById('groupsLobby');
+      var inside = document.getElementById('roomInside');
+
+      if (!state.activeRoomId) {
+        inside.classList.remove('open');
+        inside.innerHTML = '';
+        lobby.style.display = 'block';
+
+        var joinColors = ['cobalt', 'lime', 'tangerine', 'cobalt'];
+        var html = '';
+        ProtoData.STUDY_GROUPS.forEach(function (g, idx) {
+          var tags = g.members.slice(0, 2);
+          html += '<div class="room-card">' +
+            '<div class="room-top">' +
+              '<span class="live-badge"><span class="live-dot"></span>' + g.online + ' Online</span>' +
+              '<span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);">' + g.cycleFocus + '/' + g.cycleBreak + 'm</span>' +
+            '</div>' +
+            '<h3 class="room-name">' + esc(g.name) + '</h3>' +
+            '<div class="status-pills">' +
+              tags.map(function (m) { return '<span class="status-pill">' + esc(m.status) + '</span>'; }).join('') +
+            '</div>' +
+            '<button type="button" class="ceramic-btn ' + joinColors[idx % 4] + ' join-room-btn" data-room="' + esc(g.id) + '" style="align-self:flex-start;padding:9px 20px;">Join</button>' +
+          '</div>';
+        });
+        document.getElementById('roomsGrid').innerHTML = html;
+        document.querySelectorAll('.join-room-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var room = ProtoData.STUDY_GROUPS.find(function (x) { return x.id === b.getAttribute('data-room'); });
+            stopTimer();
+            state.activeRoomId = room.id;
+            state.timerSec = room.cycleFocus * 60;
+            renderGroups();
+          });
+        });
+        return;
+      }
+
+      var room = ProtoData.STUDY_GROUPS.find(function (x) { return x.id === state.activeRoomId; });
+      lobby.style.display = 'none';
+      inside.classList.add('open');
+
+      var allQa = (state.customQa[room.id] || []).concat(room.qa);
+      inside.innerHTML =
+        '<div class="section-head">' +
+          '<button type="button" class="ceramic-btn" id="leaveRoomBtn" style="padding:8px 14px;font-size:14px;">&lt;- All Rooms</button>' +
+          '<h2 class="section-title">' + esc(room.name) + '</h2>' +
+          '<span class="live-badge"><span class="live-dot"></span>' + room.online + ' Online</span>' +
+        '</div>' +
+        '<div class="pomo-card">' +
+          '<div style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);">SHARED FOCUS SPRINT</div>' +
+          '<div class="pomo-clock" id="timerDisplay">' + formatTimer(state.timerSec) + '</div>' +
+          '<div class="pomo-actions">' +
+            '<button type="button" class="ceramic-btn lime" id="timerToggleBtn">' + (state.timerRunning ? 'Pause' : 'Start') + '</button>' +
+            '<button type="button" class="ceramic-btn" id="timerResetBtn">Reset</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="inside-split">' +
+          '<div class="bento-box">' +
+            '<h4 class="box-label">Your Tag &amp; Classmates</h4>' +
+            '<div class="inline-form">' +
+              '<input type="text" id="myStatusInput" class="field-input" value="' + esc(state.myStatus) + '" maxlength="36">' +
+            '</div>' +
+            '<div class="mate-row"><strong>You</strong><span class="status-pill" id="myStatusBadge">' + esc(state.myStatus) + '</span></div>' +
+            room.members.map(function (m) {
+              return '<div class="mate-row"><span>' + esc(m.name) + '</span><span class="status-pill">' + esc(m.status) + '</span></div>';
+            }).join('') +
+          '</div>' +
+          '<div class="bento-box">' +
+            '<h4 class="box-label">Room Q&amp;A Board</h4>' +
+            '<form id="qaForm" class="inline-form">' +
+              '<input type="text" id="qaInput" class="field-input" placeholder="Post a quick question...">' +
+              '<button type="submit" class="ceramic-btn cobalt" style="padding:8px 16px;font-size:14px;">Post</button>' +
+            '</form>' +
+            allQa.map(function (q) {
+              return '<div class="qa-row">' +
+                '<div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px;">' + esc(q.author) + ' · ' + esc(q.tag) + '</div>' +
+                '<p style="margin:0;font-size:13.5px;line-height:1.45;">' + esc(q.text) + '</p>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+
+      document.getElementById('leaveRoomBtn').addEventListener('click', function () {
+        stopTimer();
+        state.activeRoomId = null;
+        renderGroups();
+      });
+      document.getElementById('timerToggleBtn').addEventListener('click', function () {
+        if (state.timerRunning) {
+          stopTimer();
+          document.getElementById('timerToggleBtn').textContent = 'Start';
+        } else {
+          state.timerRunning = true;
+          document.getElementById('timerToggleBtn').textContent = 'Pause';
+          state.timerHandle = setInterval(function () {
+            if (state.timerSec > 0) state.timerSec -= 1;
+            else stopTimer();
+            var el = document.getElementById('timerDisplay');
+            if (el) el.textContent = formatTimer(state.timerSec);
+          }, 1000);
+        }
+      });
+      document.getElementById('timerResetBtn').addEventListener('click', function () {
+        stopTimer();
+        state.timerSec = room.cycleFocus * 60;
+        document.getElementById('timerDisplay').textContent = formatTimer(state.timerSec);
+        document.getElementById('timerToggleBtn').textContent = 'Start';
+      });
+      document.getElementById('myStatusInput').addEventListener('input', function (e) {
+        state.myStatus = e.target.value || 'Studying';
+        document.getElementById('myStatusBadge').textContent = state.myStatus;
+      });
+      document.getElementById('qaForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var txt = document.getElementById('qaInput').value.trim();
+        if (!txt) return;
+        if (!state.customQa[room.id]) state.customQa[room.id] = [];
+        state.customQa[room.id].unshift({ author: 'You', tag: state.myStatus, text: txt });
+        renderGroups();
+      });
+    }
+
+    /* ---- QUIZ HUB ---- */
+    function renderQuiz() {
+      var mount = document.getElementById('quizMount');
+      var qs = ProtoData.QUIZ_QUESTIONS;
+      if (state.quizDone) {
+        mount.innerHTML =
+          '<div style="text-align:center;padding:12px 0;">' +
+            ProtoKit.pipSvg({ size: 68, accent: '#65A30D', ink: '#18181B', trim: '#FF6B2B', mood: 'cheer' }) +
+            '<h3 style="margin:14px 0 6px;font-family:var(--display);font-size:28px;">' + state.quizScore + ' / ' + qs.length + ' Correct</h3>' +
+            '<p style="margin:0 0 20px;color:var(--muted);font-size:14.5px;">Drill complete.</p>' +
+            '<button type="button" class="ceramic-btn cobalt" id="quizRetryBtn">Retry Drill</button>' +
+          '</div>';
+        document.getElementById('quizRetryBtn').addEventListener('click', function () {
+          state.quizIdx = 0;
+          state.quizSelected = null;
+          state.quizScore = 0;
+          state.quizDone = false;
+          renderQuiz();
+        });
+        return;
+      }
+
+      var q = qs[state.quizIdx];
+      var answered = state.quizSelected !== null;
+      var isCorrect = answered && state.quizSelected === q.correct;
+      var keys = ['A', 'B', 'C', 'D'];
+
+      mount.innerHTML =
+        '<div class="quiz-head">' +
+          '<span class="quiz-prog">' + (state.quizIdx + 1) + ' / ' + qs.length + ' · SCORE ' + state.quizScore + '</span>' +
+          ProtoKit.pipSvg({ size: 44, accent: '#2563EB', ink: '#18181B', trim: '#FF6B2B', mood: isCorrect ? 'cheer' : 'idle' }) +
+        '</div>' +
+        '<p class="quiz-q">' + esc(q.prompt) + '</p>' +
+        '<div class="keycap-grid">' +
+          q.options.map(function (opt, idx) {
+            var cls = '';
+            if (answered) {
+              if (idx === q.correct) cls = 'correct';
+              else if (idx === state.quizSelected) cls = 'wrong';
+            }
+            return '<button type="button" class="keycap-opt ' + cls + '" data-opt="' + idx + '" ' + (answered ? 'disabled' : '') + '>' +
+              '<span class="keycap-letter">' + keys[idx] + '</span>' +
+              '<span>' + esc(opt) + '</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+        (answered
+          ? '<div class="explain-box"><strong>' + (isCorrect ? 'Nice work. ' : 'Note: ') + '</strong>' + esc(q.explain) + '</div>' +
+            '<div style="margin-top:16px;text-align:right;"><button type="button" class="ceramic-btn cobalt" id="quizNextBtn">' +
+              (state.quizIdx + 1 < qs.length ? 'Next' : 'Finish') +
+            '</button></div>'
+          : '');
+
+      mount.querySelectorAll('.keycap-opt').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var pick = parseInt(b.getAttribute('data-opt'), 10);
+          state.quizSelected = pick;
+          if (pick === q.correct) state.quizScore += 1;
+          renderQuiz();
+        });
+      });
+      var nextBtn = document.getElementById('quizNextBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          state.quizSelected = null;
+          if (state.quizIdx + 1 < qs.length) state.quizIdx += 1;
+          else state.quizDone = true;
+          renderQuiz();
+        });
+      }
+    }
+
+    /* ---- LAB HUB ---- */
+    function renderLab() {
+      var lab = ProtoData.LAB_SIM;
+      var mount = document.getElementById('labMount');
+      mount.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
+          '<h2 style="margin:0;font-family:var(--display);font-size:22px;">' + esc(lab.title) + '</h2>' +
+          '<span style="font-family:var(--mono);font-size:12px;color:var(--tangerine);font-weight:700;">VIRTUAL LAB</span>' +
+        '</div>' +
+        '<div class="lab-banner">' +
+          '<p style="margin:0;flex:1;min-width:220px;font-size:14px;line-height:1.5;color:#334155;">' + esc(lab.objective) + '</p>' +
+          '<a href="' + esc(lab.url) + '" target="_blank" rel="noopener noreferrer" class="ceramic-btn tangerine">Open PhET Sim</a>' +
+        '</div>' +
+        '<div class="lab-checks">' +
+          lab.checklist.map(function (c) {
+            var checked = !!state.labChecks[c.id];
+            return '<label class="lab-check ' + (checked ? 'done' : '') + '">' +
+              '<input type="checkbox" data-cid="' + esc(c.id) + '" ' + (checked ? 'checked' : '') + '>' +
+              '<span>' + esc(c.text) + '</span>' +
+            '</label>';
+          }).join('') +
+        '</div>';
+
+      mount.querySelectorAll('input[type="checkbox"]').forEach(function (box) {
+        box.addEventListener('change', function () {
+          state.labChecks[box.getAttribute('data-cid')] = box.checked;
+          renderLab();
+        });
+      });
+    }
+
+    /* ---- INIT ---- */
+    switchTab(state.tab);
+    renderLearn();
+    renderGroups();
+    renderQuiz();
+    renderLab();
+    R2Kit.mountBar('F06');
+  })();
+  </script>
+</body>
+</html>
