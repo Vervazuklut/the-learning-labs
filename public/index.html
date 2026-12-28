@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Learning Labs</title>
+<meta name="description" content="A cozy pixel-art science town to learn physics, chemistry, and biology with AI explanations, PhET labs, an open-access library, and live campfire study groups.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233d2f52'/%3E%3Crect x='12' y='4' width='8' height='8' fill='%23c9eef0'/%3E%3Cpolygon points='12,12 20,12 27,26 5,26' fill='%2345b8ac'/%3E%3Crect x='11' y='19' width='4' height='4' fill='%23ffd877'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Jersey+10&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#3d2f52">
+<!-- Two looks, one page: js/skin.js switches which of these two applies. swap.css is shared. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&amp;text=0123456789:.&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="swap.css">
+<link rel="stylesheet" href="town.css" id="cssTown">
+<link rel="stylesheet" href="study.css" id="cssStudy" media="not all">
+<script>{let s='town';try{s=localStorage.getItem('tll-skin')==='study'?'study':'town'}catch{}document.documentElement.dataset.skin=s;if(s==='study'){cssTown.media='not all';cssStudy.media='all'}}</script>
+</head>
+<body data-view="gate">
+
+<!-- THE TOWN (also the backdrop of the sign-up) -->
+<div id="town">
+  <canvas id="world" aria-label="A pixel town with a school, a lab, your house, a library and a campsite. Use the menu at the bottom to go straight to a place."></canvas>
+  <b id="who" hidden></b>
+  <div id="tag" hidden><span></span><kbd>E</kbd></div>
+  <a id="resume" href="#lesson"><span>Carry on with</span><b></b><i class="bar"><i></i></i></a>
+  <button id="sky" class="btn small" type="button">Sky: day</button>
+  <p id="hint">Walk with <kbd>A</kbd> <kbd>D</kbd>, jump with <kbd>W</kbd>, or click where you want to go</p>
+  <div id="pad"><button type="button" data-k="padl" aria-label="Walk left"></button><button type="button" data-k="padr" aria-label="Walk right"></button><button type="button" data-k="padu" aria-label="Jump"></button></div>
+</div>
+
+<!-- HOME: shown instead of the town in the study look (filled by js/skin.js) -->
+<main id="home">
+  <section class="now" id="homeHero"><h1 id="homeHi"></h1><div id="homeNow"></div></section>
+  <form id="homeAsk"><label for="homeTopic">Learn something new</label><input id="homeTopic" placeholder="Type any science topic" autocomplete="off"><button class="btn big">Teach me</button></form>
+  <div class="homegrid">
+    <section><h2 id="homeRecent">Recent lessons</h2><div id="homeSheets"></div></section>
+    <section class="homeweek"><h2>This week</h2><b id="homeTotal"></b><div id="homeWeek"></div></section>
+  </div>
+  <section class="homegroup"><div><h2>Study group</h2><div id="homeGroup"></div><p id="homeFriends"></p></div><a class="btn" href="#campfire">Open focus timer</a></section>
+</main>
+
+<!-- SIGN-UP / LOG-IN: account, then character -->
+<main id="gate">
+  <div id="gateArt" aria-hidden="true"></div>
+  <h1 id="logo">The Learning Labs</h1>
+  <form id="account" class="panel">
+    <h2 id="authTitle">Move into town</h2>
+    <p id="authSub">A small place to learn physics, chemistry and biology, on your own or around the fire with friends.</p>
+    <p id="authErr" class="errbox" hidden role="alert"></p>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@school.edu" required>
+    <label for="pass">Password</label><input id="pass" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
+    <button class="btn big" id="authSubmit" type="submit">Create account</button>
+    <div class="auth-links">
+      <button class="link" type="button" id="toggleAuth">I already live here</button>
+      <button class="link" type="button" id="guestBtn">Visit as guest</button>
+    </div>
+  </form>
+  <section id="maker" class="panel" hidden>
+    <div class="mirror"><canvas id="mirror1"></canvas></div>
+    <div class="makerside">
+      <h2>Who's moving in?</h2>
+      <label for="newname">Your name in town</label><input id="newname" maxlength="16" autocomplete="off">
+      <span class="lab">What are you studying?</span><div class="levels" role="group" aria-label="Your level"></div>
+      <div class="editor"></div>
+      <div class="row foot"><button class="btn big" type="button" id="enter">Step off the tram</button><button class="btn plain" type="button" data-shuffle>Surprise me</button></div>
+    </div>
+  </section>
+</main>
+
+<!-- THE CLASSROOM -->
+<main class="room" id="classroom" hidden>
+  <div class="hero">
+    <canvas class="scene" id="classScene" aria-hidden="true"></canvas>
+    <form class="board" id="ask">
+      <div class="boardhead">
+        <h1>What do you want to learn today?</h1>
+        <span class="aibadge" id="aiBadge">Checking AI...</span>
+      </div>
+      <div class="chalkline"><input id="topic" aria-label="Topic" placeholder="Type any science topic (e.g. buffer solutions, refraction, mitosis)" autocomplete="off"><button class="btn" id="teachBtn" type="submit">Teach me</button></div>
+      <p id="writing" role="status">Or pick one from the board:</p>
+      <div class="chalkpicks" id="picks"></div>
+      <i class="tray"></i>
+    </form>
+  </div>
+  <div class="desk">
+    <section><h2>Sheets on your desk</h2><div class="sheets" id="sheets"></div></section>
+    <section><h2>Quizzes you've handed in</h2><div class="quizzes" id="quizzes"></div></section>
+  </div>
+</main>
+
+<!-- AN EXPLANATION PAGE -->
+<main class="room" id="lesson" hidden>
+  <div class="lessonhead">
+    <div class="lessonbar">
+      <a class="btn small plain" href="#classroom">Back to the board</a>
+      <span class="lessonmeta" id="lessonSource"></span>
+    </div>
+    <h1 id="lessonTitle"></h1><p id="lessonAbout"></p>
+  </div>
+  <div class="spread" id="lessonSpread">
+    <article class="sheetpage" id="lessonBody"></article>
+    <aside class="bench" id="bench">
+      <canvas id="burette" aria-hidden="true"></canvas>
+      <div class="readout"><span><b id="mlOut"></b> mL added</span><span id="phOut"></span></div>
+      <label for="ml">Turn the tap</label><input type="range" id="ml" min="0" max="50" step="0.5" value="24">
+      <div id="curveBox"><canvas id="curve" role="img" aria-label="Titration curve: pH stays low, jumps at 25 mL, then levels off near 12.5"></canvas>
+      <p class="axis"><span>0 mL</span><span>pH vs. volume</span><span>50 mL</span></p></div>
+    </aside>
+    <aside class="bench aibench" id="aiBench" hidden>
+      <div class="exphead">
+        <div>
+          <h3 id="expTitle">Live mini-experiment</h3>
+          <p id="expCap">Build an interactive model for this topic right here on your bench.</p>
+        </div>
+        <span class="expmeta" id="expMeta">Ready</span>
+      </div>
+      <div class="expempty" id="expEmpty">
+        <p>Generate a small, hands-on interactive experiment you can drag, scrub, and test in real time. Cached once built so future runs are free.</p>
+        <button class="btn big" type="button" id="buildExpBtn">Build live experiment</button>
+      </div>
+      <div class="expstage" id="expStage" hidden>
+        <iframe id="expFrame" title="Interactive mini-experiment" sandbox="allow-scripts"></iframe>
+      </div>
+      <form class="exptweak" id="expTweakForm" hidden>
+        <input id="expTweakIn" maxlength="140" placeholder="Tweak it (e.g. add air resistance, slow down)..." aria-label="Tweak live experiment" autocomplete="off">
+        <button class="btn small" type="submit" id="expTweakBtn">Tweak</button>
+        <button class="btn small plain" type="button" id="expRegenBtn" title="Build a fresh version">Retry</button>
+      </form>
+    </aside>
+  </div>
+  <section class="questions">
+    <div class="qbar">
+      <h2 id="qhead"></h2>
+      <button class="btn small" type="button" id="handInStarter">Hand in starter quiz</button>
+    </div>
+    <div id="qs"></div>
+    <div class="pack" id="pack"><canvas id="packArt" aria-hidden="true"></canvas><div><h3>Practice pack</h3><p id="packText"></p></div><button class="btn big" type="button" id="done">I've finished reading</button></div>
+  </section>
+
+  <!-- Practice Pack Modal (8 generated exam-style questions) -->
+  <dialog id="packModal" class="panel packdialog">
+    <div class="modalhead">
+      <div>
+        <h2 id="packTitle">Practice pack</h2>
+        <p id="packSub">8 extra questions saved to your desk.</p>
+      </div>
+      <button class="btn small plain" type="button" id="closePack">Close</button>
+    </div>
+    <div id="packQs" class="packqs"></div>
+    <div class="row modalfoot">
+      <span id="packScoreLive" class="packscore"></span>
+      <button class="btn big" type="button" id="submitPack">Hand in practice pack</button>
+    </div>
+  </dialog>
+</main>
+
+<!-- THE LAB -->
+<main class="room" id="lab" hidden>
+  <div class="labwall">
+    <div class="labhead"><h1>Pick something off the shelf</h1><div class="chips" id="labcats" role="group" aria-label="Kind of experiment"></div></div>
+    <div class="jars" id="jars"></div>
+  </div>
+  <div class="labbench">
+    <div class="cabinet" id="stage">
+      <div class="simbar" id="simBar" hidden>
+        <span id="simBarTitle"></span>
+        <div class="simbar-acts">
+          <button class="btn small plain" type="button" id="simFull">Fullscreen</button>
+          <a class="btn small plain" id="simPop" target="_blank" rel="noopener">New tab</a>
+          <button class="btn small" type="button" id="simStop">Close sim</button>
+        </div>
+      </div>
+      <canvas id="stageArt" aria-hidden="true"></canvas>
+      <iframe id="simFrame" title="PhET interactive simulation" allow="fullscreen" allowfullscreen hidden></iframe>
+    </div>
+    <div class="clip">
+      <i class="clamp"></i>
+      <h2 id="simName"></h2>
+      <p id="simDesc"></p>
+      <ol id="simSteps"></ol>
+      <button class="btn big" id="simGo" type="button">Start experiment</button>
+      <a class="link simext" id="simExt" target="_blank" rel="noopener">Open directly on PhET</a>
+      <small>Simulations by PhET, University of Colorado Boulder</small>
+    </div>
+  </div>
+</main>
+
+<!-- THE LIBRARY -->
+<main class="room" id="library" hidden>
+  <div class="hero libhero"><canvas class="scene" id="libScene" aria-hidden="true"></canvas>
+    <form class="libsearch" id="libsearch">
+      <h1>Find something to read</h1>
+      <div class="chalkline">
+        <input id="q" aria-label="Search books and articles" placeholder="Title, author or topic (press Enter to search open-access web)" autocomplete="off">
+        <button class="btn" type="submit" id="webSearchBtn">Search web</button>
+      </div>
+      <p id="libStatus" class="libstatus">Curated OpenStax textbooks, Project Gutenberg classics &amp; short articles. Press Search web to look up live open-access titles.</p>
+    </form>
+  </div>
+  <div class="stacks">
+    <div class="signs" id="subjects" role="group" aria-label="Subject"></div>
+    <div class="chips" id="booklevels" role="group" aria-label="Level"></div>
+    <div class="chips" id="topics" role="group" aria-label="Topic"></div>
+    <div class="shelfgrid"><div id="shelves"></div><aside class="reading" id="reading" aria-live="polite"></aside></div>
+  </div>
+
+  <!-- Built-in Article / Excerpt Reader -->
+  <dialog id="readerModal" class="panel readerdialog">
+    <div class="modalhead">
+      <div>
+        <h2 id="readerTitle"></h2>
+        <p id="readerMeta"></p>
+      </div>
+      <button class="btn small plain" type="button" id="closeReader">Close</button>
+    </div>
+    <article id="readerBody" class="readerbody"></article>
+    <div class="row modalfoot">
+      <a class="btn plain" id="readerExt" target="_blank" rel="noopener" hidden>Read full source</a>
+      <button class="btn big" type="button" id="readerDone">Finish reading (+3 min)</button>
+    </div>
+  </dialog>
+</main>
+
+<!-- THE CAMPFIRE (timer, study groups, heatmap, friends) -->
+<main class="room" id="campfire" hidden>
+  <div class="hero camphero"><canvas class="scene" id="campScene" aria-hidden="true"></canvas>
+    <div class="timer">
+      <p id="campName"></p>
+      <div class="campmeta"><button class="codepill" id="campCodePill" type="button" hidden title="Click to copy invite code"></button></div>
+      <output id="clock">25:00</output>
+      <div class="chips" id="modes" role="group" aria-label="Timer"></div>
+      <label class="custom" id="customRow" hidden>Minutes <input type="range" id="mins" min="5" max="120" step="5" value="40"><b id="minsOut">40</b></label>
+      <div class="timer-acts">
+        <button class="btn big fire" type="button" id="light">Light the fire</button>
+        <button class="btn plain fire" type="button" id="resetFire">Reset</button>
+      </div>
+    </div>
+  </div>
+  <div class="hill">
+    <section>
+      <div class="split">
+        <h2>Camps with a seat free</h2>
+        <div class="camp-actions">
+          <form id="joinCodeForm" class="codeform">
+            <input id="joinCodeIn" maxlength="8" placeholder="Invite code" aria-label="Private camp invite code" autocomplete="off">
+            <button class="btn small plain" type="submit">Join code</button>
+          </form>
+          <button class="btn" type="button" id="host">Start your own camp</button>
+        </div>
+      </div>
+      <div class="camps" id="camps"></div>
+    </section>
+    <div class="two">
+      <section><h2>Your study garden</h2><p id="gardenSum"></p><canvas id="garden" role="img" aria-label="Study garden: one plot per day, taller plants mean longer study"></canvas><div class="gkey" id="gkey"></div></section>
+      <section>
+        <h2>Friends</h2>
+        <form id="friendForm" class="friendform">
+          <input id="friendIn" maxlength="32" placeholder="Add by code (TLL-XXXX) or name" aria-label="Friend code or name" autocomplete="off">
+          <button class="btn small" type="submit">Add</button>
+        </form>
+        <ul class="friends" id="friends"></ul>
+      </section>
+    </div>
+  </div>
+  <dialog id="hostbox" class="panel"><form method="dialog"><h2>Start your own camp</h2>
+    <label for="cname">Camp name</label><input id="cname" maxlength="24" value="Quiet corner" autocomplete="off">
+    <label for="csubj">Studying</label><input id="csubj" maxlength="24" value="Anything" autocomplete="off">
+    <span class="lab">Where</span><div class="maps" id="maps"></div>
+    <label for="seats">Seats: <b id="seatsOut">5</b></label><input type="range" id="seats" min="2" max="8" value="5">
+    <span class="lab">Who can join</span><div class="chips" id="vis"><button type="button" aria-pressed="true">Anyone</button><button type="button" aria-pressed="false">Friends with a code</button></div>
+    <div class="row"><button class="btn big" value="ok">Set up camp</button><button class="btn plain" value="no">Cancel</button></div></form></dialog>
+</main>
+
+<!-- YOUR HOUSE (profile) -->
+<main class="room" id="profile" hidden>
+  <div class="house">
+    <div class="cardside">
+      <div class="househead">
+        <h1>Your house</h1>
+        <button class="btn small plain" type="button" id="signOutBtn">Sign out</button>
+      </div>
+      <div class="namecard"><canvas id="cardArt" aria-hidden="true"></canvas><div class="plate"><b id="cardName"></b><span id="cardTitle"></span></div></div>
+      <div class="friendcodebar">
+        <span>Your friend code:</span>
+        <button class="codepill dark" id="myFriendCode" type="button" title="Click to copy friend code">TLL-0000</button>
+      </div>
+      <dl class="stats"><div><dt>This week</dt><dd id="week"></dd></div><div><dt>Days in a row</dt><dd id="streak"></dd></div><div><dt>Quizzes</dt><dd id="quizCount">0</dd></div></dl>
+      <span class="lab">Namecard</span><div class="cards" id="cards"></div>
+    </div>
+    <div class="panel wardrobe"><h2>Wardrobe</h2>
+      <div class="pair"><div><label for="pname">Display name</label><input id="pname" maxlength="16" autocomplete="off"></div><div><label for="ptitle">Title</label><select id="ptitle"></select></div></div>
+      <span class="lab">Level</span><div class="levels" role="group" aria-label="Your level"></div>
+      <div class="editor"></div><button class="btn plain" type="button" data-shuffle>Surprise me</button></div>
+  </div>
+</main>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+<nav id="dock" aria-label="Places"></nav>
+<button id="swap" type="button">Study view</button>
+
+<script src="js/art.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/town.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/app.js"></script>
+<script src="js/covers.js"></script>
+<script src="js/skin.js"></script>
+</body>
+</html>

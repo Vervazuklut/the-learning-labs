@@ -1,24 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "",
-  "outputDirectory": ".",
-  "cleanUrls": true,
+  "outputDirectory": "public",
   "rewrites": [
-    { "source": "/rooms", "destination": "/prototypes/labs/index.html" },
-    { "source": "/labs", "destination": "/prototypes/labs/index.html" }
-  ],
-  "headers": [
-    {
-      "source": "/vendor/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
-    {
-      "source": "/(.*)\\.html",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
-      ]
-    }
+    { "source": "/api/(.*)", "destination": "/api/[...path]" }
   ]
 }

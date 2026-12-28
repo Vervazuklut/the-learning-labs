@@ -1,44 +1,31 @@
-# The Learning Labs — 3D Chemistry Campus
+# The Learning Labs — Pixel Town
 
-An interactive 3D Chemistry campus paired with full-screen study rooms: structured 4-step lessons, embedded PhET virtual labs, a chemistry search index, community flashcards & mini-quizzes, and Pomodoro study rooms synced to a floating 3D skyboard.
+A cozy, functional pixel-art science learning web app for Physics, Chemistry, and Biology—zero build step, zero npm bloat, pure Node.js backend + handcrafted pixel canvas frontend.
 
-Zero build step, zero backend dependencies—pure static HTML/CSS/JS + Three.js (`vendor/three.min.js`).
+## Features
+- **Pixel Town & Accounts (`#gate`, `#town`):** Real email/password sign-up & sign-in (salted `scrypt` + `HttpOnly` session cookies), guest mode, and full character customization saved to your profile. Walk with `A`/`D`, jump with `W`/`Space`, click buildings or press `E` at doors.
+- **The Classroom + Quizroom (`#classroom`, `#lesson`):** Search any science topic at Middle School, High School, or AP / Honors level. Generates an AI explanation sheet + 3 starter exam-style questions (cached server-side so repeated topics cost $0), plus an **8-question Practice Pack** unlocked once you finish reading. Scores save to your desk and grow your study garden.
+- **The Lab (`#lab`):** 10 interactive PhET chemistry/science simulations embedded directly in the cabinet, paired with persistent checkable experiment steps.
+- **The Library (`#library`):** Curated OpenStax textbooks, Project Gutenberg classics, and built-in readable short science articles—plus live open-access web search across Project Gutenberg (Gutendex), Open Library, and Wikipedia with an in-app article reader.
+- **The Campfire (`#campfire`):** Synced Pomodoro/custom timer, Among Us-style multiplayer study group lobbies (public or private with 6-char invite codes, live SSE updates, real member pixel avatars around the fire), real **Study Garden** heatmap, and real **Friends** (add by friend code `TLL-XXXX` or display name).
+- **Your House (`#profile`):** Edit display name, title, level, namecard theme, pixel wardrobe, copy your friend code, and track real weekly study time, streaks, and quiz count.
 
-## Deploy to Vercel (recommended)
+## Quick Start (Local)
 
-1. Push this folder to a GitHub repository.
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repo.
-3. Leave **Framework Preset** as `Other`, **Build Command** empty, and **Output Directory** as `.` (preconfigured in `vercel.json`), then click **Deploy**.
+1. *(Optional — unlocks live AI lesson & practice pack generation)* Copy `.env.example` to `.env` and paste **one** API key:
+   - `DEEPSEEK_API_KEY` (`deepseek-chat`, same low-cost provider as MathTutor)
+   - or `ANTHROPIC_API_KEY` (Claude Haiku 5.5 — `claude-haiku-5-5`)
+2. Start the server:
+   ```bash
+   npm start
+   ```
+3. Open `http://localhost:3000`.
 
-Or deploy straight from your terminal without GitHub:
+*(Works out of the box even without an API key using built-in science lessons and smart fallback packs.)*
 
-```bash
-npx vercel --prod
-```
+## Deploying
 
-## Deploy to Render
-
-1. Push this folder to a GitHub repository.
-2. On [dashboard.render.com](https://dashboard.render.com):
-   - **Option A (Blueprint):** Click **New → Blueprint**, select the repo—`render.yaml` auto-configures everything.
-   - **Option B (Static Site):** Click **New → Static Site**, select the repo, leave **Build Command** empty, set **Publish Directory** to `.`, and click **Create Static Site**.
-
-## Run locally
-
-```bash
-npm run dev
-```
-
-Then open `http://localhost:8080`.
-
-## Routes
-
-- `/` — 3D Chemistry Campus with full-screen room entry (`index.html`)
-- `/rooms` or `/prototypes/labs/` — Standalone 2D study rooms (Learn, Search, Virtual Lab, Quiz & Flashcards, Study Rooms)
-
-## Controls
-
-- `WASD` / Arrow keys to move · `Shift` to run · `Space` to hop · Drag to rotate camera
-- `1`–`4` for emotes (Wave, Cheer, Dance, Spark) · `Enter` for ephemeral campus chat bubbles
-- Click **Pip** (on campus or perched inside any room) to make him fly
-- Press `E` at a building door (or click any building / floating Skyboard) to enter · `Esc` to step back outside
+- **Render (Recommended for persistent realtime Campfire lobbies & SQLite/JSON storage):**
+  Connect the GitHub repo via **New → Blueprint** (`render.yaml` auto-configures a Node Web Service). Add `DEEPSEEK_API_KEY` (or `OPENAI_API_KEY` / `GEMINI_API_KEY`) in Environment Variables.
+- **Vercel:**
+  `vercel.json` serves `public/` and routes `/api/*` to `api/[...path].js`. Add your AI key in Vercel Project Settings → Environment Variables.

@@ -1,10 +1,13 @@
 {
   "name": "the-learning-labs",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "The Learning Labs — interactive 3D Chemistry campus with structured lessons, PhET virtual labs, community flashcards & quizzes, and live study rooms.",
+  "description": "The Learning Labs — Pixel Town science learning app with AI Classroom & Practice Packs, PhET Virtual Lab, Open-Access Library, and Realtime Campfire Study Groups.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
-    "dev": "npx --yes serve . -l 8080",
-    "start": "npx --yes serve . -l 8080"
+    "dev": "node server/index.js",
+    "start": "node server/index.js"
   }
 }

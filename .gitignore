@@ -1,9 +1,12 @@
 node_modules/
 .vercel/
+.claude/
+.env
+.env.*
+!.env.example
+data/
+_handoff/
 .DS_Store
 Thumbs.db
 *.log
 tests/e2e/out/
-
-.vercel
-.env*

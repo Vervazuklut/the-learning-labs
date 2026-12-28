@@ -1,0 +1,13 @@
+/* Always loaded. The swap between the town look (town.css) and the study look (study.css). */
+#swap{position:fixed;z-index:21;cursor:pointer}
+#home,#gateArt{display:none}
+.spine small{display:none}
+/* a room's door animation must not replay in the middle of a repaint */
+html.repainting .room{animation:none!important}
+html.repainting{cursor:progress}
+#runner{position:fixed;z-index:60;left:0;top:0;width:240px;height:100%;pointer-events:none;image-rendering:pixelated;view-transition-name:runner}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-group(root){animation:none}
+::view-transition-group(runner){animation:none;z-index:2}
+::view-transition-old(runner){display:none}
+::view-transition-new(runner){animation:none;image-rendering:pixelated}
