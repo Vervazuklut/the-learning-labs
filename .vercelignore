@@ -1,3 +1,10 @@
+.env
+.env.*
+!.env.example
+.claude/
+data/
+node_modules/
+_handoff/
 tests/
 legacy-index.html
 preview-option-a.html
